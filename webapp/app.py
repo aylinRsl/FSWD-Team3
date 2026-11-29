@@ -105,7 +105,11 @@ def logout():
 @login_required
 def anfrage():
     db_con = database.get_db()
-    sql_query = 'SELECT * FROM post ORDER BY created_at DESC'
+    sql_query =(' SELECT * FROM post, category, user' 
+                ' where post.category_id = category.id '
+                'AND post.author_id = user.id'
+                ' ORDER BY post.created_at DESC ')
+    
     posts = db_con.execute(sql_query).fetchall()
     return render_template('anfragen.html', posts=posts)
 
