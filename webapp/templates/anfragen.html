@@ -51,7 +51,7 @@
 {% for post in posts %}
   <div class="card border-2 border-secondary bg-light mb-4">
     <div class="card-body p-4">
-          <h2>{{post.title}}</h2>
+          <h2 class="beitrags-titel">{{post.title}}</h2>
 
           <p class="small text-muted">
             {%if post.type == 'request'%}
@@ -63,7 +63,7 @@
            · {{post['created_at'].strftime('%d.%m.%Y') }}
           </p>
 
-          <p> {{post.description}}</p>
+          <p>{{post.description}}</p>
 
           {% if post.reward_type != 'none' %}
           <p class="small">
