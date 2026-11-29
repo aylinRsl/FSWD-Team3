@@ -102,17 +102,20 @@ def logout():
     return redirect(url_for('login'))
     
 @app.route('/anfragen')
-#@login_required
+@login_required
 def anfrage():
-    return render_template('anfragen.html')
+    db_con = database.get_db()
+    sql_query = 'SELECT * FROM post ORDER BY created_at DESC'
+    posts = db_con.execute(sql_query).fetchall()
+    return render_template('anfragen.html', posts=posts)
 
 @app.route('/chat')
-#@login_required
+@login_required
 def nachrichten():
     return render_template('chat.html')
 
 @app.route('/profile')
-#@login_required
+@login_required
 def profile():
     user_id = session.get('user_id')
     if user_id is None:
