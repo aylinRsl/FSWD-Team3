@@ -121,7 +121,22 @@ def nachrichten():
 @app.route('/profile')
 @login_required
 def profile():
-    return render_template('profile.html')
+    user_id = session.get('user_id')
+    if user_id is None:
+        flash('Bitte logge dich zuerst ein.', 'warning')
+        return redirect(url_for('login'))
+
+    user = database.get_db().execute(
+        'SELECT id, username, email, bio FROM user WHERE id = ?;',
+        (user_id,)
+    ).fetchone()
+
+    if user is None:
+        session.clear()
+        flash('Dein Account ist nicht verfügbar.', 'danger')
+        return redirect(url_for('login'))
+
+    return render_template('profile.html', user=user)
 
 # Statische Seiten im Footer / Nav
 @app.route('/about')
