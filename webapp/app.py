@@ -100,7 +100,8 @@ def logout():
     session.clear()
     flash('Du wurdest ausgeloggt.', 'info')
     return redirect(url_for('login'))
-    
+
+#Todo: Kategorienfilter in Anfrageübersicht! + Anfragen die erledigt sind nicht mehr anzeigen
 @app.route('/anfragen')
 @login_required
 def anfrage():
