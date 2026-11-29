@@ -102,17 +102,17 @@ def logout():
     return redirect(url_for('login'))
     
 @app.route('/anfragen')
-#@login_required
+@login_required
 def anfrage():
     return render_template('anfragen.html')
 
 @app.route('/chat')
-#@login_required
+@login_required
 def nachrichten():
     return render_template('chat.html')
 
 @app.route('/profile')
-#@login_required
+@login_required
 def profile():
     return render_template('profile.html')
 
