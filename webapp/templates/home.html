@@ -1,21 +1,11 @@
-{# TODO: Master Layout implementieren#}
-<!DOCTYPE html>
-<html lang = "de">
-<head>
-    <meta charset = "UTF-8">
-    <meta name ="viewport" content ="width=device-width, initial-scale=1.0">
-    <title>{% block title %}StudyNet{% endblock %}</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename ='css/style.css')}}">
-</head>
+<!--  Todo: Homepage muss noch erstellt werden -->
+{% extends "layout.html" %}
 
-<body>
-    <header class="logo">
-    <a href="{{ url_for('home')}}">StudyNet</a>
-    </header>
+{% block title %}StudyNet - Startseite{% endblock %}
 
-    <main>
-        {% block content %} {% endblock %}
-    </main>
-</body>
-
-</html>
+{% block content %}
+<div class="container py-4">
+    <h1>Willkommen bei StudyNet</h1>
+    <p>Deine Community für das Studentenleben.</p>
+</div>
+{% endblock content %}

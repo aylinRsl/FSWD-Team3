@@ -5,7 +5,7 @@ import sqlite3
 import auth
 from auth import login_required
 from forms import ContactForm, RegistrationForm, LoginForm
-from flask import Flask, render_template, url_for, flash, redirect, session
+from flask import Flask, render_template, url_for, flash, redirect, session, g
 from flask_mail import Mail, Message
 from werkzeug.security import check_password_hash, generate_password_hash
 from datetime import timedelta
@@ -100,21 +100,29 @@ def logout():
     session.clear()
     flash('Du wurdest ausgeloggt.', 'info')
     return redirect(url_for('login'))
-    
+
+#Todo: Kategorienfilter in Anfrageübersicht! + Anfragen die erledigt sind nicht mehr anzeigen
 @app.route('/anfragen')
-#@login_required
+@login_required
 def anfrage():
-    return render_template('anfragen.html')
+    db_con = database.get_db()
+    sql_query =(' SELECT * FROM post, category, user' 
+                ' where post.category_id = category.id '
+                'AND post.author_id = user.id'
+                ' ORDER BY post.created_at DESC ')
+    
+    posts = db_con.execute(sql_query).fetchall()
+    return render_template('anfragen.html', posts=posts)
 
 @app.route('/chat')
-#@login_required
+@login_required
 def nachrichten():
     return render_template('chat.html')
 
 @app.route('/profile')
-#@login_required
+@login_required
 def profile():
-    return render_template('profile.html')
+    return render_template('profile.html', user=g.user)
 
 # Statische Seiten im Footer / Nav
 @app.route('/about')
@@ -130,7 +138,7 @@ def kontaktformular():
         message = form.message.data
 
         # E-Mail an den Administrator senden
-        #TODO: E-Mail-Adresse des Administrators anpassen, zur Überlegung ob E-Mail der Admins direkt in Code schreiben
+        #TODO: allgemeine E-Mail-Adresse erstellen - bzw. allgemeine Admin Zugriff für alle Admins
         msg = Message(subject=subject, 
                       recipients=['admin@example.com'],
                       body=f""""
