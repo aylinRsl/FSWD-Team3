@@ -11,7 +11,7 @@ INSERT INTO dormitory (name, verification_code) VALUES
     ('Wohnheim Haus Unger', 'scrypt:32768:8:1$C2k4N8FkrXTidjFi$8e87ea5b5a9a0f49880d8d6078b04d2099e1e3c71997f3ac8bbf4da63274758836d733cd0c8d486be15c4a5ddede0094e9942816089412e3520bf6929f4fe6d6'),
     ('Wohnheim Hoppestraße', 'scrypt:32768:8:1$fCkGk2DJCVmNtTPe$f7a92a1d67e790cc314202ccf296d91c788eb66250a188d8023e3c76b85cdc76494618c949e66e8179536758e549dc22f72b5a13b74d4610ba18c4338c4c443d'),
     ('Wohnheim Neue Hochstraße', 'scrypt:32768:8:1$Be5fwf51KipHNvb7$41a3b31979c08db0bc7ef9d00b89e96c6ba8db53401ef58dd0d14e373b7f8c74667d9402062298738c9287cc7abbe62cf66a0c37b2024ad0bbe0a0371a0706f9'),
-    ('Wohnheim Oberfeldstraße (Vicror Jara)', 'scrypt:32768:8:1$7jotiLhhXArK2AqI$7a30fd1171848080075da33c7da277d8cb2693fa5fd0809c1c86850e7877c020477f57c356a2ec2b6162db72f9ba2ac11515b76b1a83243e300ddc0a0b577430'),
+    ('Wohnheim Oberfeldstraße (Victor Jara)', 'scrypt:32768:8:1$7jotiLhhXArK2AqI$7a30fd1171848080075da33c7da277d8cb2693fa5fd0809c1c86850e7877c020477f57c356a2ec2b6162db72f9ba2ac11515b76b1a83243e300ddc0a0b577430'),
     ('Wohnheim Pfalzburger Straße', 'scrypt:32768:8:1$4KrMuxJCzTQZUvGW$14aefb4a739b7845c97cb1b5f02deba535ae35d1171db7cab8b9f21216d91233e6d7ace2b52e5b653fdc5a327ec55976272041ab6fc1e8dd184431a310267e4a'),
     ('Wohnheim Wassertorplatz', 'scrypt:32768:8:1$g1jtJGJ1FwqXfMz8$9aa7873e99f81a14c770780b06b543bcd4627fadbc1ea15cb480a2ca6b06c39b72d2ec9d80578632415af4146ec3aee53bf37e46a008012a8f45c3bd75a9690d');
 
