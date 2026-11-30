@@ -119,6 +119,7 @@ def anfrage():
 def nachrichten():
     return render_template('chat.html')
 
+# TODO : profile mit auth.py anpassen
 @app.route('/profile')
 @login_required
 def profile():
