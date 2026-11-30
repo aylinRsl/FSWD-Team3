@@ -31,6 +31,7 @@ We considered the following options:
 
 + Suchleiste
 + Umfangreicher Filtermaske
++ feste Kategorien
 
 | Criterion | Umfangreiche Filtermaske | Suchleiste | Kategorien |
 | --- | --- | --- | --- |
