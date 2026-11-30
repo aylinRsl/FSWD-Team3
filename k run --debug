@@ -1,0 +1,22 @@
+[1mdiff --git a/webapp/templates/profile.html b/webapp/templates/profile.html[m
+[1mindex 15ad137..5ea74ed 100644[m
+[1m--- a/webapp/templates/profile.html[m
+[1m+++ b/webapp/templates/profile.html[m
+[36m@@ -35,7 +35,7 @@[m
+                     <hr>[m
+                     <p>Hilfe beim Umzug am Samstag</p>[m
+                     <p>Suche Lerngruppe für Mathematik</p>[m
+[31m-                    <a href="anfragenerstellen">+ Neue Anfrage</a>[m
+[32m+[m[32m                    <a href="{{ url_for('posts.create', typ='request') }}">+ Neue Anfrage</a>[m
+                 </div>[m
+             </div>[m
+         [m
+[36m@@ -45,7 +45,7 @@[m
+                     <hr>[m
+                     <p>Fahrrad-Reparatur</p>[m
+                     <p>Englisch-Nachhilfe</p>[m
+[31m-                    <a href="anfragenerstellen">+ Neues Angebot</a>[m
+[32m+[m[32m                    <a href="{{ url_for('posts.create', typ='offer') }}">+ Neues Angebot</a>[m
+                 </div>[m
+             </div>[m
+ [m

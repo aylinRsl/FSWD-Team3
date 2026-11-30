@@ -3,6 +3,3 @@ __pycache__/
 
 # Ignore venv folder
 venv/
-
-# Ignore instance folder
-instance/
