@@ -5,7 +5,7 @@ import sqlite3
 import auth
 from auth import login_required
 from forms import ContactForm, RegistrationForm, LoginForm
-from flask import Flask, render_template, url_for, flash, redirect, session
+from flask import Flask, render_template, url_for, flash, redirect, session, g
 from flask_mail import Mail, Message
 from werkzeug.security import check_password_hash, generate_password_hash
 from datetime import timedelta
@@ -119,26 +119,10 @@ def anfrage():
 def nachrichten():
     return render_template('chat.html')
 
-# TODO : profile mit auth.py anpassen
 @app.route('/profile')
 @login_required
 def profile():
-    user_id = session.get('user_id')
-    if user_id is None:
-        flash('Bitte logge dich zuerst ein.', 'warning')
-        return redirect(url_for('login'))
-
-    user = database.get_db().execute(
-        'SELECT id, username, email, bio FROM user WHERE id = ?;',
-        (user_id,)
-    ).fetchone()
-
-    if user is None:
-        session.clear()
-        flash('Dein Account ist nicht verfügbar.', 'danger')
-        return redirect(url_for('login'))
-
-    return render_template('profile.html', user=user)
+    return render_template('profile.html', user=g.user)
 
 # Statische Seiten im Footer / Nav
 @app.route('/about')
