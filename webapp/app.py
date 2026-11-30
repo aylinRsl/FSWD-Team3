@@ -138,7 +138,7 @@ def kontaktformular():
         message = form.message.data
 
         # E-Mail an den Administrator senden
-        #TODO: E-Mail-Adresse des Administrators anpassen, zur Überlegung ob E-Mail der Admins direkt in Code schreiben
+        #TODO: allgemeine E-Mail-Adresse erstellen - bzw. allgemeine Admin Zugriff für alle Admins
         msg = Message(subject=subject, 
                       recipients=['admin@example.com'],
                       body=f""""
