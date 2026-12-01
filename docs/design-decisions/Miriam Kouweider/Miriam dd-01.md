@@ -1,6 +1,6 @@
 [← Design Decisions](README.md)
 
-# 01: Kategorien statt Suchleiste und umfangreicher Filtermaske
+# 01: Kategorien statt Suchleiste
 | Property | Value |
 |--:|:--|
 | **Status** | 🟢 Decided |
@@ -13,11 +13,9 @@ Bei der Gestaltung der Beitragsübersicht stellte sich die Frage, wie Nutzer\*in
 
 ## Decision
 
-Wir entschieden uns für wenige, direkt sichtbare Kategorien, der den Großteil der erwarteten Anfragen abdecken sollen. Beim Erstellen eines Beitrags wählen Nutzer\*innen eine passende Kategorie aus. Für Beiträge, die sich keiner der vorgegebenen Kategorien zuordnen lassen, steht "Sonstiges“ zur Verfügung.
+Wir entschieden uns für wenige, direkt sichtbare Kategorien, der den Großteil der erwarteten Anfragen abdecken sollen (siehe Umfrage und Einzelinterview). Beim Erstellen eines Beitrags wählen Nutzer\*innen eine passende Kategorie aus. Für Beiträge, die sich keiner der vorgegebenen Kategorien zuordnen lassen, steht "Sonstiges“ zur Verfügung.
 
 In der Übersicht können Nutzer\*innen mit einem Klick die Beiträge einer Kategorie anzeigen lassen. Über "Alle“ gelangen sie zurück zur vollständigen Übersicht.
-
-Diese Lösung benötigt wenige Bedienschritte und vermeidet eine umfangreiche Filtermaske mit mehreren Auswahlmöglichkeiten. Die vorgegebenen Kategorien sorgen außerdem für eine einheitliche Zuordnung der Beiträge und erleichtern die Orientierung.
 
 Im ursprünglichen UI-Entwurf war eine Suchleiste vorgesehen. Wir entschieden uns dagegen, da wir davon ausgehen, dass Nutzer\*innen die Plattform auch ohne konkreten Suchbegriff besuchen, um aktuelle Beiträge anzusehen und mögliche Unterstützung anzubieten. Kategorien ermöglichen ihnen einen Einstieg, ohne vorher genau wissen zu müssen, wonach sie suchen.
 
@@ -30,11 +28,10 @@ Außerdem können ähnliche Anfragen unterschiedlich beschrieben werden, beispie
 We considered the following options:
 
 + Suchleiste
-+ Umfangreicher Filtermaske
 + feste Kategorien
 
-| Criterion | Umfangreiche Filtermaske | Suchleiste | Kategorien |
-| --- | --- | --- | --- |
-| **UI-Design** | ❌ Mehrere Auswahlfelder oder separater Filterbereich erforderlich | ❌ Zusätzliches Eingabefeld und gegebenenfalls Suchbutton | ✔️ Direkt sichtbare Themenauswahl |
-| **Implementation** | ❌ Mehrere Filter und deren Kombinationen verarbeiten und testen | ❌ Zusätzliche Verarbeitung von Suchbegriffen erforderlich | ✔️ Abfrage anhand einer vorgegebenen Kategorie |
-| **Search interaction** | ✔️ Präzise Eingrenzung | ✔️ Konkrete Suche möglich (passender Suchbegriff nötig) | ❌ Themenauswahl mit einem Klick, aber nur grobe Eingrenzung |
+| Criterion | Suchleiste | Kategorien |
+| --- | --- | --- |
+| **UI-Design** | ❌ Zusätzliches Eingabefeld und gegebenenfalls Suchbutton | ✔️ Direkt sichtbare Themenauswahl |
+| **Implementation** |❌ Zusätzliche Verarbeitung von Suchbegriffen erforderlich |✔️ Abfrage anhand einer vorgegebenen Kategorie |
+| **Search interaction** |✔️ Konkrete Suche möglich (passender Suchbegriff nötig) | ❌ Themenauswahl mit einem Klick, aber nur grobe Eingrenzung |

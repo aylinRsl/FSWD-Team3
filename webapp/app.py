@@ -5,7 +5,7 @@ import sqlite3
 import auth
 from auth import login_required
 from forms import ContactForm, RegistrationForm, LoginForm
-from flask import Flask, render_template, url_for, flash, redirect, session, g
+from flask import Flask, render_template, url_for, flash, redirect, session, g, request
 from flask_mail import Mail, Message
 from werkzeug.security import check_password_hash, generate_password_hash
 from datetime import timedelta
@@ -101,18 +101,30 @@ def logout():
     flash('Du wurdest ausgeloggt.', 'info')
     return redirect(url_for('login'))
 
-#Todo: Kategorienfilter in Anfrageübersicht! + Anfragen die erledigt sind nicht mehr anzeigen
 @app.route('/anfragen')
 @login_required
 def anfrage():
     db_con = database.get_db()
-    sql_query =(' SELECT * FROM post, category, user' 
-                ' where post.category_id = category.id '
-                'AND post.author_id = user.id'
-                ' ORDER BY post.created_at DESC ')
-    
-    posts = db_con.execute(sql_query).fetchall()
-    return render_template('anfragen.html', posts=posts)
+  
+    sql_query =""" SELECT * 
+                    FROM post
+                    JOIN category ON post.category_id = category.id
+                    JOIN user ON post.author_id = user.id
+                    WHERE post.status !='done'
+                    AND post.dormitory_id = ?
+                """
+    kategorie = request.args.get('kategorie')
+    parameter = [g.user['dormitory_id']]
+
+    if kategorie:
+       sql_query += ' AND category.name = ?'
+       parameter.append(kategorie)
+
+    sql_query += ' ORDER BY post.created_at DESC'
+
+    posts = db_con.execute(sql_query, parameter).fetchall()
+
+    return render_template('anfragen.html', posts=posts, kategorie= kategorie)
 
 @app.route('/chat')
 @login_required

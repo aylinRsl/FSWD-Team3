@@ -10,34 +10,34 @@
 </p>
 
 <!-- Filtern mit Kategorien, kann sich noch ändern-->
-{% set kategorie = request.args.get('kategorie', '') %}
+
 <div class="d-flex flex-wrap gap-2 mb-4 kategorien">
-    <a href="/anfragen"
-       class="{{ 'active' if kategorie == '' else '' }}">
+    <a href="{{ url_for('anfrage') }}"
+       class="{{ 'active' if not kategorie else '' }}">
        Alle
     </a>
-    <a href="/anfragen?kategorie=alltagshilfe"
-       class="{{ 'active' if kategorie == 'alltagshilfe' else '' }}">
-        Alltag & Unterstützung
+    <a href="{{ url_for('anfrage', kategorie='Alltag & Unterstützung') }}"
+       class="{{ 'active' if kategorie == 'Alltag & Unterstützung' else '' }}">
+        Alltag &amp; Unterstützung
     </a>
-    <a href="/anfragen?kategorie=lernen"
-        class="{{ 'active' if kategorie == 'lernen' else '' }}">
-        Lernen & Nachhilfe
+    <a href="{{ url_for('anfrage', kategorie= 'Lernen & Nachhilfe') }}"
+        class="{{ 'active' if kategorie == 'Lernen & Nachhilfe' else '' }}">
+        Lernen &amp; Nachhilfe
     </a>
-    <a href="/anfragen?kategorie=wohnen"
-        class="{{ 'active' if kategorie == 'wohnen' else '' }}">
-     Wohnen & WG
+    <a href= "{{ url_for('anfrage', kategorie= 'Wohnen & WG') }}"
+        class="{{ 'active' if kategorie == 'Wohnen & WG' else '' }}">
+     Wohnen &amp; WG
      </a>
-    <a href="/anfragen?kategorie=fundsachen"
-        class="{{ 'active' if kategorie == 'fundsachen' else '' }}">
+    <a href= "{{ url_for('anfrage', kategorie= 'Fundsachen') }}"
+        class="{{ 'active' if kategorie == 'Fundsachen' else '' }}">
         Fundsachen
     </a>
-    <a href="/anfragen?kategorie=tools"
-        class="{{ 'active' if kategorie == 'tools' else '' }}">
+    <a href= "{{ url_for('anfrage', kategorie= 'Tools & Skills') }}"
+        class="{{ 'active' if kategorie == 'Tools & Skills' else '' }}">
         Tools &amp; Skills
     </a>
-    <a href="/anfragen?kategorie=sonstiges"
-     class="{{ 'active' if kategorie == 'sonstiges' else '' }}">
+    <a href="{{ url_for('anfrage', kategorie= 'Sonstiges') }}"
+     class="{{ 'active' if kategorie == 'Sonstiges' else '' }}">
         Sonstiges
     </a>
 </div>
@@ -70,7 +70,7 @@
              Gegenleistung: {{ post.reward_note}}
             </p>
         {%endif%}
-    <div class="border-top pt-3 d-flex justify-content-between align-items-center">
+    <div class="border-top pt-3 d-flex justify-content-between align-items-center kategorien">
         <p class="mb-0"> {{post.username}}</p>
         <a href= "{{url_for('nachrichten') }}">Jetzt chatten</a>
     </div>

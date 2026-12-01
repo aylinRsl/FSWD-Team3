@@ -145,7 +145,7 @@ input, button {
     text-decoration: none;
 }
 
-.kategorien a:hover {
+.kategorien a:hover{
     background-color: var(--color-accent1);
 }
 
@@ -156,5 +156,11 @@ input, button {
 }
 
 .beitrags-titel {
+    color: var(--color-main);
     font-size: 1.5rem;
+}
+
+.beitrags-karte a {
+    color: var(--color-main);
+    font-weight: 600;
 }
