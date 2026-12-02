@@ -1,46 +1,39 @@
 [← Design Decisions](README.md)
 
-
-# 001: Username für gelöschte Konto bleibt unique
+# 001: Username für gelöschte Konten bleibt eindeutig
 
 | Property | Value |
 |--:|:--|
 | **Status** | 🟢 Decided |
 | **Updated** | 30.11.2026 |
-| **Lead** | [Nastasya Bernadette] (docs/contributors/nastasya-bernadette.md) |
+| **Lead** | [Nastasya Bernadette] (docs/contributors/nastasya-bernadette.md)
 
 ## Problem Statement
 
-Should we perform database CRUD (create, read, update, delete) operations by writing plain SQL or by using SQLAlchemy as object-relational mapper?
+Beim Löschen eines Benutzerkontos sollen die persönlichen Daten des Nutzers aus Datenschutzgründen entfernt werden. Der zugehörige Datensatz soll jedoch weiterhin in der Datenbank bestehen bleiben.
 
-Our web application is written in Python with Flask and connects to an SQLite database. To complete the current project, this setup is sufficient.
+Dadurch bleiben auch die mit dem Nutzer verknüpften Daten, beispielsweise die Chatverläufe und erstellten Anfragen oder Angebote, erhalten. So müssen keine abhängigen Datensätze gelöscht werden, nur weil ein Benutzer sein Konto löscht.
 
-We intend to scale up the application later on, since we see substantial business value in it.
-
-Therefore, we will likely:
-
-+ Change the database schema multiple times along the way, and
-+ Switch to a more capable database system at some point.
+Eine Herausforderung besteht dabei in der Eindeutigkeit des Usernames. Da der Username in der Datenbank als `UNIQUE` definiert ist, kann er nicht einfach geleert werden. Würden alle gelöschten Konten denselben leeren Username erhalten, wäre die Eindeutigkeitsbedingung nicht mehr erfüllt.
 
 ## Decision
 
-We stick with plain SQL.
+Wir entschieden uns dafür, den Username eines gelöschten Kontos durch `deleted_<id>` zu ersetzen. Dabei wird die jeweilige User-ID an den Präfix `deleted_` angehängt, sodass jeder gelöschte Account einen individuellen und weiterhin eindeutigen Username erhält.
 
-Our team still has to come to grips with various technologies new to us, like Python and CSS. Adding another element to our stack will slow us down at the moment.
+Die übrigen persönlichen Daten des Nutzers, wie E-Mail-Adresse und Passwort, werden ebenfalls gelöscht. Der Datensatz selbst bleibt jedoch in der Datenbank bestehen. Dadurch bleiben bestehende Verknüpfungen zu anderen Datensätzen, beispielsweise Chatverläufe, Anfragen und Angebote, erhalten.
 
-Also, it is likely we will completely re-write the app after MVP validation. This will create the opportunity to revise tech choices in roughly 4-6 months from now.
-
-*Decision was taken by:* Jane Dane, John Doe
+*Decision was taken by:* Nastasya Bernadette
 
 ## Regarded options
 
-We regarded two alternative options:
+We considered the following options:
 
-+ Plain SQL
-+ SQLAlchemy
++ Datensatz vollständig aus der Datenbank löschen
++ Username durch einen eindeutigen Platzhalter ersetzen
 
-| Criterion | Plain SQL | SQLAlchemy |
+| Criterion | Datensatz löschen | Datensatz beibehalten und Username ersetzen |
 | --- | --- | --- |
-| **Know-how** | ✔️ We know how to write SQL | ❌ We must learn ORM concept & SQLAlchemy |
-| **Change DB schema** | ❌ SQL scattered across code | ❔ Good: classes, bad: need Alembic on top |
-| **Switch DB engine** | ❌ Different SQL dialect | ✔️ Abstracts away DB engine |
+| **Data retention** | ❌ Verknüpfte Daten könnten ebenfalls betroffen sein | ✔️ Bestehende Datensätze bleiben erhalten |
+| **Privacy** | ✔️ Persönliche Daten werden vollständig mit dem Datensatz entfernt | ✔️ Persönliche Daten können gezielt entfernt werden. Username wird anonymisiert |
+| **Implementation** | ❌ Abhängige Datensätze und Foreign Keys müssen berücksichtigt werden | ✔️ Eindeutiger Platzhalter kann automatisch anhand der User-ID erstellt werden |
+| **Username uniqueness** | ✔️ Username wird mit dem Datensatz entfernt | ✔️ Jeder gelöschte Account erhält einen individuellen Username |
