@@ -1,4 +1,4 @@
-[← Design Decisions](README.md)
+[← Design Decisions](../README.md)
 
 # 001: Username für gelöschte Konten bleibt eindeutig
 

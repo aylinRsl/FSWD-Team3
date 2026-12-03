@@ -3,3 +3,5 @@ __pycache__/
 
 # Ignore venv folder
 venv/
+
+.DS_Store

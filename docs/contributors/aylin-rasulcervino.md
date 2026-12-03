@@ -47,9 +47,10 @@ Ich habe das Feature "Konto" vertikal von der DB bis ins Frontend umgesetzt.
 - **Zugriffsschutz:** `auth.py` mit `load_logged_in_user` und dem Decorator `@login_required`
 - **Frontend:** Templates für meine jeweiligen Routen `register.html`, `login.html`, Mitwirken am Master-Layout `layout.html`, statische Seiten `datenschutz.html`, `impressum.html`
 
+### Walkthrough
 Next, provide a **step-by-step walkthrough** of owned vertical feature(s) that examiner can follow in app. Ensure this matches actually implemented functionality.
 
-**In addition**, supply ample proof of ownership, primarily through exemplary git commit traces. For every vertical feature you owned, maintain a table like this.]
+### Proof of Ownership
 
 | Activities | Proof, e.g., git commits | Sources used |
 | :-- | :-- | :-- |
@@ -58,30 +59,48 @@ Next, provide a **step-by-step walkthrough** of owned vertical feature(s) that e
 | Wohnheim-Codes als scrypt-Hashes  | [d922aa9](https://github.com/aylinRsl/FSWD-Team3/commit/d922aa9) | [Video: How NOT to Store Passwords!](https://www.youtube.com/watch?v=8ZtInClXe1Q), [DD03 Wohnheim-Codes](../design-decisions/AylinRC/dd-03.md), [Werkzeug - Security Helpers](https://werkzeug.palletsprojects.com/en/stable/utils/#module-werkzeug.security) |
 | Master-Layout angefangen, Formulare (WTForms, Bootstrap) | [477422b](https://github.com/aylinRsl/FSWD-Team3/commit/477422b), [e59bd61](https://github.com/aylinRsl/FSWD-Team3/commit/e59bd61) | [FSWD Notebook User interfaces](https://hwrberlin.github.io/fswd/user-interfaces.html), [Flask Tutorial Videoreih Part 3 - Forms and User Input](https://www.youtube.com/watch?v=UIJKdCIEXUQ&list=PL-osiE80TeTs4UjLw5MM6OjgkjFeUxCYH&index=3&t=2327s) |
 | Uni Domain validator | [71d2d0a](https://github.com/aylinRsl/FSWD-Team3/commit/71d2d0ad6e01fc4d41bcc9d0cb409fbec6c6b273) | KI-Verzeichnis Nr. 2 - Liste der Domains, [Flask Tutorial Videoreihe Part 6 User Authentication](https://www.youtube.com/watch?v=CSHx6eCkmv0&list=PL-osiE80TeTs4UjLw5MM6OjgkjFeUxCYH&index=6&t=2093s) |
-| Logout, Templates, CSS | [caffafb](https://github.com/aylinRsl/FSWD-Team3/commit/caffafb797b3cf504831dc15890737763057fa36) | [Flask Documentation - Blueprints and Views](https://flask.palletsprojects.com/en/stable/tutorial/views/) |
+| Logout, Templates | [caffafb](https://github.com/aylinRsl/FSWD-Team3/commit/caffafb797b3cf504831dc15890737763057fa36) | [Flask Documentation - Blueprints and Views](https://flask.palletsprojects.com/en/stable/tutorial/views/) |
 | Login-Validierung, `login_required` | [46c945a](https://github.com/aylinRsl/FSWD-Team3/commit/46c945a15f20ad8fda5e278f78e32a3b512b6a35), [7b1e01d](https://github.com/aylinRsl/FSWD-Team3/commit/7b1e01d66f1fcc39f9c41a5a2af8206feabcaa06) | [Auch Flask Documentation - Blueprints and Views](https://flask.palletsprojects.com/en/stable/tutorial/views/), [Python Decorators Guide](https://www.geeksforgeeks.org/python/python-decorators-a-complete-guide/)   |
 | `auth.py`ausgelagert | [964ef5b](https://github.com/aylinRsl/FSWD-Team3/commit/964ef5be03f7661df003e32db2f2cd793ad8f62e) | -- |
 | Leerzeichen-Filter für Email (nach Fehlern beim Testen) | [a3aecd8](https://github.com/aylinRsl/FSWD-Team3/commit/a3aecd84ecffb80f903b0815becc7686836b2c05) | [WTForms Documentation - Fields](https://wtforms.readthedocs.io/en/main/fields/), [FSWD Notebook, Abschnitt 2.1 Lambda](https://hwrberlin.github.io/fswd/python-pt2.html#21-lambda-expressions-functions-without-a-name) |
+| "Anmeldung Speichern" session Persistence | [5305ece](https://github.com/aylinRsl/FSWD-Team3/commit/5305ece95ed5b3a84e12227fdea58720580599e6) | [Flask Documentation - API ](https://flask.palletsprojects.com/en/stable/api/#flask.session.permanent)|
 |  |  |  |
 
+### Other Activities
+| Activities | Proof, e.g., git commits | Sources used |
+| :-- | :-- | :-- |
+| Statische Seiten Datenschutz, Impressum | [05a3217](https://github.com/aylinRsl/FSWD-Team3/commit/05a32173c3221b8d68e584433d8d1b006b70de71) | [eRecht 24 Impressumspflicht](https://www.e-recht24.de/artikel/datenschutz/209.html#2), [Datenschutz Generator](https://datenschutz-generator.de/) |
+| `colors.css` Farbschema, Footer mit Links für statische Seiten | [caffafb](https://github.com/aylinRsl/FSWD-Team3/commit/caffafb797b3cf504831dc15890737763057fa36) | KI Verzeichnis Nr. 3  |
+| `app.py` aufgeräumt, kommentiert  | [2f18b54](https://github.com/aylinRsl/FSWD-Team3/commit/2f18b54af14ddff464b4ef3a229d47f8f8639779) | -- |
+| `posts.py` angepasst, doppelte Login Logik entfernt | selber Commit wie oben [964ef5b](https://github.com/aylinRsl/FSWD-Team3/commit/964ef5be03f7661df003e32db2f2cd793ad8f62e) | -- |
 ---
 
 ## Portfolio Ownership
 
-[Indicate your [Portfolio Ownership](https://hwrberlin.github.io/fswd/assessment.html#vertical-feature-and-portfolio-ownership). Usually, it will be sufficicent to just write something like: "I owned Portfolio **B** in our **4-person** team."
+"I owned Portfolio **D** in our **4-person** team."
 
-**In addition**, supply ample proof of ownership, primarily through work diary entries, git commit traces, and other useful artifacts. Maintain a table like this.]
+## Portfolio Ownership
+
+I owned Portfolio **D** in our **4-person** team.
 
 | Portfolio Task | Proof |
 | :-- | :-- |
-| **Discovery Process** | |
-| Plan discovery activities | [Discovery Plan](../product-discovery/material/02-up/.todo) |
-| Maintain discovery evidence | *01.11.:* I reminded everybody to upload their discovery evidence |
-| | *05.11.:* I checked all uploads for completeness |
-**API** | |
-| Integrate API behavior | [74a6b7](https://github.com/hwrberlin/fswd/commit/74a6b7) |
-| | |
-| | |
+| **Product Rules** | |
+| Regeln für die Registrierung: nur Uni-E-Mail-Adressen, Wohnheim-Code pro Wohnheim | [71d2d0a](https://github.com/aylinRsl/FSWD-Team3/commit/71d2d0a), [d922aa9](https://github.com/aylinRsl/FSWD-Team3/commit/d922aa9), [DD-03 Wohnheim-Codes](../design-decisions/AylinRC/dd-03.md) |
+| Rechtliche Seiten: Datenschutzerklärung und Impressum | [05a3217](https://github.com/aylinRsl/FSWD-Team3/commit/05a3217) |
+| Community-Richtlinien angelegt | [caffafb](https://github.com/aylinRsl/FSWD-Team3/commit/caffafb) |
+| Regeln für Helfer\*innen und Privatchat festgelegt | [DD-01 Privatchat](../design-decisions/AylinRC/dd-01.md), [DD-02 post_helper](../design-decisions/AylinRC/dd-02.md) |
+|  |  |
+| **Documentation Quality** | |
+| Datenmodell beschrieben, ERD als Mermaid-Diagramm, an Implementierung angepasst | [494728e](https://github.com/aylinRsl/FSWD-Team3/commit/494728e), [55c0cf1](https://github.com/aylinRsl/FSWD-Team3/commit/55c0cf1), [71d2d0a](https://github.com/aylinRsl/FSWD-Team3/commit/71d2d0a) |
+| Design-Decision-Struktur und -Übersicht gepflegt | [494728e](https://github.com/aylinRsl/FSWD-Team3/commit/494728e), [46b73ec](https://github.com/aylinRsl/FSWD-Team3/commit/46b73ec), [2fd8f9a](https://github.com/aylinRsl/FSWD-Team3/commit/2fd8f9a) |
+| Assets-Übersicht und KI-Prompt-Verzeichnis angelegt | [71d2d0a](https://github.com/aylinRsl/FSWD-Team3/commit/71d2d0a), [bd634c9](https://github.com/aylinRsl/FSWD-Team3/commit/bd634c9), [c4e4194](https://github.com/aylinRsl/FSWD-Team3/commit/c4e4194) |
+| Product Discovery: Umfrage-Auswertung, Solution Elements, Tests-Vorlage | [35384a7](https://github.com/aylinRsl/FSWD-Team3/commit/35384a7), [b067bb6](https://github.com/aylinRsl/FSWD-Team3/commit/b067bb6), [9b57bcf](https://github.com/aylinRsl/FSWD-Team3/commit/9b57bcf) |
+|  |  |
+| **Repository Delivery** | |
+| Genau eine SQLite-Datei ins Repo eingecheckt (`.gitignore` angepasst), Test-User angelegt | [04af84f](https://github.com/aylinRsl/FSWD-Team3/commit/04af84f), [9754ff9](https://github.com/aylinRsl/FSWD-Team3/commit/9754ff9) |
+| Abhängigkeiten in `requirements.txt` gepflegt | [d922aa9](https://github.com/aylinRsl/FSWD-Team3/commit/d922aa9) |
+| Repo aufgeräumt: versehentlich committete Datei entfernt, fehlerhaften Commit rückgängig gemacht | [8b31e09](https://github.com/aylinRsl/FSWD-Team3/commit/8b31e09), [7bad1fd](https://github.com/aylinRsl/FSWD-Team3/commit/7bad1fd) |
 
 ---
 

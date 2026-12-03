@@ -1,4 +1,4 @@
-[← Design Decisions](README.md)
+[← Design Decisions](../README.md)
 
 # 01: Kategorien statt Suchleiste
 | Property | Value |

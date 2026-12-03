@@ -1,4 +1,4 @@
-[← Design Decisions](README.md)
+[← Design Decisions](../README.md)
 
 # 01: Bei Plain SQL bleiben oder auf SQL Alchemy wechseln.
 | Property | Value |

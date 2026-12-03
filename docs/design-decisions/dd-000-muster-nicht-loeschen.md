@@ -1,4 +1,4 @@
-[← Design Decisions](README.md)
+[← Design Decisions](../README.md)
 
 > [!WARNING]
 > This is an illustrative Design Decision; replace with your own content.

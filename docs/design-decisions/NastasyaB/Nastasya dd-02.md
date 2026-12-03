@@ -1,4 +1,4 @@
-[← Design Decisions](README.md)
+[← Design Decisions](../README.md)
 
 # 002: Gemeinsames Admin-Konto
 
