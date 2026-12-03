@@ -35,9 +35,6 @@ class RegistrationForm(FlaskForm):
     dormitory = SelectField('Wohnheim', coerce=int,
                         validators=[InputRequired()])
     
-    verification_code = StringField('Wohnheim Code', 
-                        validators=[InputRequired()] )
-    
     password = PasswordField('Password',
                         validators=[InputRequired(), Length(min=8)])
     

@@ -53,14 +53,7 @@ def register():
     form.dormitory.choices = [(d['id'], d['name']) for d in dorms]
     
     if form.validate_on_submit():
-        dorm = db_con.execute(
-            'SELECT verification_code FROM dormitory WHERE id = ?;',
-            [form.dormitory.data]
-        ).fetchone()
-        
-        if not check_password_hash(dorm['verification_code'], form.verification_code.data):
-            form.verification_code.errors.append('Falscher Wohnheim-Code.')
-        else:
+        # Option: Nur Domain prüfen, nicht die Wohnheim-Codes
             try:
                 db_con.execute(
                     'INSERT INTO user (username, email, password_hash, is_verified, dormitory_id) '

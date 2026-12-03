@@ -48,15 +48,6 @@
                     {% endfor %}
                 </div>
 
-                {# ===== Wohnheim-Code (wird in der Route gegen den Hash des gewählten Wohnheims geprüft) ===== #}
-                <div class="mb-3">
-                    {{ form.verification_code.label(class="form-label") }}
-                    {{ form.verification_code(class="form-control form-control-lg") }}
-                    {% for error in form.verification_code.errors %}
-                        <div class="text-danger small">{{ error }}</div>
-                    {% endfor %}
-                </div>
-
                 {# ===== Passwort (PasswordField: Eingabe als Punkte, wird nach Fehlern nicht wieder ausgefüllt) ===== #}
                 <div class="mb-3">
                     {{ form.password.label(class="form-label") }}
