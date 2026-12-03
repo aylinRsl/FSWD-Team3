@@ -79,13 +79,13 @@ input, button {
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
-.btn-profile-edit {
+.btn-konto-löschen {
     background-color: var(--color-button);
     color: white;
     border: 1px solid var(--color-button);
 }
 
-.btn-profile-edit:hover {
+.btn-konto-löschen:hover {
     background-color: var(--color-button-hover);
     color: white;
     opacity: 0.85;
