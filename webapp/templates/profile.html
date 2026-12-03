@@ -11,11 +11,8 @@
         <div class="card-body p-4">
              <div class="d-flex justify-content-between align-items-center">
                 <div>
-                    <!-- TODO: Bildrahmen ergänzen und dadurch Bild später ersetzen--> 
                     <h2>{{ user.username }}</h2>
-                    <!-- domrmitory_id anpassen -->
-                    <p class="small text-muted">{{ user.dormitory_id }}</p>
-                    <!TODO: statischen Text später ersetzen>    
+                    <p class="small text-muted">{{ user.dormitory_name }}</p>
                     <p class="small text-success mb-0">
                         ● E-Mail-Adresse bestätigt
                     </p>
@@ -34,8 +31,11 @@
                 <div class="profile-box">
                     <h5>Meine Anfragen</h5>
                     <hr>
-                    <p>Hilfe beim Umzug am Samstag</p>
-                    <p>Suche Lerngruppe für Mathematik</p>
+                    {% for post in requests %}
+                        <p>{{ post['title'] }}</p>
+                    {% else %}
+                        <p>Du hast noch keine Anfragen erstellt.</p>
+                    {% endfor %}
                     <a href="{{ url_for('posts.create', typ='request') }}">+ Neue Anfrage</a>
                 </div>
             </div>
@@ -44,8 +44,11 @@
                 <div class="profile-box">
                     <h5>Meine Angebote</h5>
                     <hr>
-                    <p>Fahrrad-Reparatur</p>
-                    <p>Englisch-Nachhilfe</p>
+                    {% for post in offers %}
+                        <p>{{ post['title'] }}</p>
+                    {% else %}
+                        <p>Du hast noch keine Angebote erstellt.</p>
+                    {% endfor %}
                     <a href="{{ url_for('posts.create', typ='offer') }}">+ Neues Angebot</a>
                 </div>
             </div>

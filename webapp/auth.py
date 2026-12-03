@@ -11,10 +11,20 @@ def load_logged_in_user():
         g.user = None
     else:
         g.user = database.get_db().execute(
-            'SELECT id, username, email, dormitory_id FROM user WHERE id = ?;',
+            """SELECT 
+                user.id,
+                user.username,
+                user.email,
+                user.dormitory_id,
+                user.status,
+                dormitory.name AS dormitory_name
+            FROM user
+            JOIN dormitory ON user.dormitory_id = dormitory.id
+            WHERE user.id = ?;
+            """,
             [user_id]
         ).fetchone()
-        
+
 # neuer decorator, sodass nur eingeloggte User die Route verwenden können
 def login_required(view):
     @functools.wraps(view)
