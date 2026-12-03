@@ -1,6 +1,5 @@
 import os
 import database 
-import functools
 import sqlite3
 import auth
 from auth import login_required
@@ -22,9 +21,9 @@ app.config['MAIL_DEFAULT_SENDER'] = None
 
 mail = Mail(app)
 
-#TODO: überprüfen, secret key auslagern
-app.config['SECRET_KEY'] = 'secret-key'
-app.secret_key = "studynet-secret-key"
+#echter Key steht in instance/config.py -> nicht öffentlich im Repo
+app.config['SECRET_KEY'] = 'dev'
+app.config.from_pyfile('config.py', silent=True)
 
 app.config.from_mapping(
     DATABASE=os.path.join(app.instance_path, 'studynet.sqlite'),

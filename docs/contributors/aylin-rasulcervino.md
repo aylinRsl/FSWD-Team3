@@ -77,10 +77,6 @@ Next, provide a **step-by-step walkthrough** of owned vertical feature(s) that e
 
 ## Portfolio Ownership
 
-"I owned Portfolio **D** in our **4-person** team."
-
-## Portfolio Ownership
-
 I owned Portfolio **D** in our **4-person** team.
 
 | Portfolio Task | Proof |
@@ -107,7 +103,7 @@ I owned Portfolio **D** in our **4-person** team.
 ## Design Decisions that I led
 
 - [01: Privatchat](../design-decisions/AylinRC/dd-01.md)
-- [02: Speicherung der post_helper in der DB](../design-decisions/AylinRC/dd-01.md)
+- [02: Speicherung der post_helper in der DB](../design-decisions/AylinRC/dd-02.md)
 - [03: Wohnheim-Codes](../design-decisions/AylinRC/dd-03.md)
 
 ---
