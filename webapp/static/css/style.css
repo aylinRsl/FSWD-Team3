@@ -91,6 +91,22 @@ input, button {
     opacity: 0.85;
 }
 
+.btn-startseite {
+    background-color: var(--color-button);
+    border: 1px solid white;
+    color: var(--color-main);
+    padding: 0.3rem 0.65rem;
+    font-size: 0.8rem;
+    border-radius: 4px;
+    font-weight: 300; 
+}
+
+.schritt-nummer {
+    width: 32px;
+    height: 32px;
+    background-color: var(--color-button);
+}
+
 .contact-form {
     background-color: var(--color-highlight);
     border: 1px solid var(--color-accent1);

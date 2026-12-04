@@ -18,7 +18,7 @@
 
 <body>
      <!-- Navigationbar aus Bootstrap kopiert (Nav)  -->
-<nav class="navbar navbar-expand-lg studynet-navigation">
+<nav class="navbar navbar-expand-lg studynet-navigation {% if request.endpoint == 'home' %} mb-0{%endif%}">
   <a class="navbar-brand" href="{{ url_for('home') }}">
   <img src="{{ url_for('static', filename='css/Images/StudyNetLogo.png') }}"
        alt="StudyNet"
