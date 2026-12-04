@@ -1,1 +1,81 @@
-{# @aylinRsl #}
+{# @miriamKou #}
+{% extends "layout.html" %}
+{% block title %}StudyNet - Community-Richtlinien{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <h1 class="mb-4">Community-Richtlinien</h1>
+
+<p class="text-muted small">
+            StudyNet ist dafür gedacht, dass sich Studierende gegenseitig unterstützen. 
+            Diese  Regeln helfen uns, eine sichere und angenehme Atmosphäre zu schaffen.
+        </p>
+
+        <h2 class="h5 mt-4">1. Respektvoll miteinander umgehen</h2>
+        <p>
+         Behandle andere so, wie du selbst behandelt werden möchtest. Bleibe in Beiträgen und privaten Nachrichten freundlich und sachlich. 
+         Beleidigungen, Diskriminierung, Belästigung und Drohungen haben keinen Platz auf Studynet.
+        </p>
+
+        <h2 class="h5 mt-4">2. Passende und ehrliche Beiträge</h2>
+        <p>
+            Veröffentliche passende Anfragen und Angebote für dein Wohnheim.
+            Wähle eine passende Kategorie und beschreibe dein Anliegen klar und erhlich, keine irreführenden Anzeigen!
+            Nicht ernstgemeinte Beiträge, Spam und absichtlich falsche Angaben sind nicht erlaubt.
+        </p>
+          <ul>
+            <li>Verwende einen aussagekräftigen Titel.</li>
+            <li>Gib bei Bedarf an, wann und wobei du Hilfe brauchst.</li>
+            <li>Vermeide mehrfache Beiträge zum gleichen Anliegen.</li>
+            <li>Veröffentliche keine Werbung oder Spam.</li>
+        </ul>
+            <h2 class="h5 mt-4">3. Absprachen zuverlässig einhalten</h2>
+        <p>
+            Wenn du Hilfe zusagst oder ein Treffen vereinbarst, halte dich
+            möglichst an die Absprache. Falls etwas dazwischenkommt,
+            informiere die andere Person rechtzeitig. Markiere deinen Beitrag als erledigt, sobald dein Anliegen
+            abgeschlossen ist.
+        </p>
+
+        <h2 class="h5 mt-4">4. Gegenleistungen vorher absprechen</h2>
+        <p>
+           StudyNet soll gegenseitige Unterstützung erleichtern.
+            Falls du eine Gegenleistung anbietest oder erwartest,
+            beschreibe sie transparent und kläre die Einzelheiten
+            vorab mit der anderen Person. Hilfe bleibt freiwillig.
+            Setze niemanden unter Druck.
+        </p>
+
+         <h2 class="h5 mt-4">5. Privatsphäre schützen</h2>
+        <p>
+        Gehe sorgfältig mit deinen eigenen Daten und den Daten anderer um. Veröffentliche keine Telefonnummern, Zimmernummern oder anderen
+            persönlichen Informationen anderer Personen ohne deren Zustimmung. Teile private Nachrichten nicht ohne Einverständnis.
+        </p>
+        <p> <strong>
+            Gib dein Passwort und den Verifizierungscode deines Wohnheims nicht weiter.
+         </strong> </p>
+
+        <h3 class="h5 mt-4">6. Verantwortungsbewusst handeln</h3>
+        
+        <p>
+            Veröffentliche keine rechtswidrigen, gewaltverherrlichenden oder diskriminierenden Inhalte. Biete keine gefährlichen oder
+            rechtswidrigen Tätigkeiten an und fordere andere nicht dazu auf Verwende nur Texte und Bilder, die du selbst erstellt hast
+            oder verwenden darfst.
+        </p>
+        <p>
+            Achte bei persönlichen Treffen auf deine Sicherheit.
+            Vereinbare ein erstes Treffen bei Bedarf in einem
+            gemeinschaftlich genutzten Bereich des Wohnheims.
+        </p>
+
+        <h2 class="h5 mt-4">7. Probleme ansprechen</h2>
+        <p>
+            Wenn dir unangemessene Beiträge oder Nachrichten auffallen,
+            kannst du dich über unser <a href="{{ url_for('kontaktformular') }}">Kontaktformular</a> an das StudyNet-Team wenden.
+            Beschreibe möglichst genau, um welchen Beitrag oder Vorfalles geht. Übermittle dabei nur die Informationen, die zur
+            Klärung erforderlich sind.
+        </p>
+        <p class="text-muted small mt-5">Stand: Dezember 2026</p>
+    </div>
+</div>
+{% endblock content %}

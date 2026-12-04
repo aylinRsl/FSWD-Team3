@@ -1,6 +1,47 @@
-{# @aylinRsl #}
-{# Infoseite über StudyNet, FAQs, Kontaktformular? #}
+{# @miriamKou #}
 {% extends "layout.html" %}
+{% block title %}StudyNet - Über uns{% endblock %}
 {% block content %}
-    <h1>Über StudyNet</h1>
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <h1 class="mb-4">Über StudyNet</h1>
+
+<p class="text-muted small">
+           Ein studentisches Projekt für gegenseitige Unterstützung im Wohnheim.
+        </p>
+
+        <h2 class="h5 mt-4">Unsere Idee</h2>
+           <p>
+            Unterstützung findet sich manchmal direkt nebenan.  Mit StudyNet möchten wir Studierende im selben Wohnheim
+            zusammenbringen, die Hilfe suchen oder anderen etwas anbieten können.
+        </p>
+
+        <h2 class="h5 mt-4">Was du auf StudyNet machen kannst</h2>
+        <ul>
+            <li>Hilfe suchen oder anbieten.</li>
+            <li>Beiträge aus deinem Wohnheim nach Kategorien filtern.</li>
+            <li>Andere Studierende über private Nachrichten kontaktieren.</li>
+        </ul>
+
+            <h2 class="h5 mt-4">Das Projekt dahiner</h2>
+        <p>
+            StudyNet entsteht als studentisches Gruppenprojekt im Kurs Full-Stack Web Development an der HWR Berlin.
+            Die Plattform wird im Rahmen des Hochschulprojekts entwickelt und nicht kommerziell betrieben.
+        </p>
+
+        <h2 class="h5 mt-4">Ein gutes Miteinander</h2>
+        <p>
+            Gegenseitige Hilfe braucht Respekt und Verlässlichkeit.
+            Wie wir uns das Zusammenleben auf StudyNet vorstellen, erfährst du in unseren
+            <a href="{{ url_for('community_richtlinien') }}">Community-Richtlinien</a>.
+        </p>
+
+        <h2 class="h5 mt-4">Fragen oder Feedback?</h2>
+        <p>
+            Du hast eine Frage oder einen Verbesserungsvorschlag? Schreib uns gerne über unser
+            <a href="{{ url_for('kontaktformular') }}">Kontaktformular</a>.
+        </p>
+        <p class="text-muted small mt-5">Stand: Dezember 2026</p>
+    </div>
+</div>
 {% endblock content %}
