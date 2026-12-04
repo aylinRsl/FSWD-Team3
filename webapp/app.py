@@ -133,7 +133,27 @@ def nachrichten():
 @app.route('/profile')
 @login_required
 def profile():
-    return render_template('profile.html', user=g.user)
+    print("PROFILE ROUTE REACHED!")
+    
+    sql_query = (
+        'SELECT post.id, post.title, post.type '
+        'FROM post '
+        'WHERE post.author_id = ?'
+    )
+    parameters = [g.user['id']]
+
+    sql_query += ' ORDER BY post.created_at DESC, post.id DESC'
+
+    posts = database.get_db().execute(sql_query, parameters).fetchall()
+
+    print("Logged-in user ID:", g.user['id'])
+    print("Posts found:", len(posts))
+    print("Posts:", [dict(post) for post in posts])
+
+    requests = [post for post in posts if post['type'] == 'request']
+    offers = [post for post in posts if post['type'] == 'offer']
+
+    return render_template('profile.html', user=g.user, requests=requests,offers=offers)
 
 # Statische Seiten im Footer / Nav
 @app.route('/about')
