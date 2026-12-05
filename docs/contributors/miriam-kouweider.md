@@ -72,8 +72,8 @@ Next, provide a **step-by-step walkthrough** of owned vertical feature(s) that e
 
 ## Design Decisions that I led
 
-- [00: Title](../design-decisions/dd-00.md)
-- [01: How to access the database - SQL or SQLAlchemy](../design-decisions/dd-01.md)
+- [01: Kategorien statt Suchleiste](docs/design-decisions/Miriam Kouweider/Miriam dd-01.md)
+- [02: Bei Plain SQL bleiben oder auf SQL Alchemy wechseln](docs/design-decisions/Miriam Kouweider/Miriam dd-02.md)
 
 ---
 
