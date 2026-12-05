@@ -21,11 +21,14 @@
 
 /* Einzelner Chat-Kontakt */
 .chat-contact {
-    padding: 1rem;
-    border-radius: 8px;
-    margin-top: 1rem;
-    cursor: pointer;
+    display: block;
+    padding: 15px;
+    margin-bottom: 8px;
+    color: var(--color-main);
+    background-color: var(--color-accent1);
+    border-radius: 10px;
     transition: background-color 0.2s ease;
+    text-decoration: none;
 }
 
 /* Hover-Effekt */
@@ -42,7 +45,7 @@
     margin-bottom: 0;
     margin-top: 0.4rem;
     color: var(--color-shadow);
-    font-size: 0.9rem;
+    font-size: 13px;
 }
 
 /* Nachrichtenbereich */

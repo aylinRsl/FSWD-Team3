@@ -55,10 +55,18 @@ CREATE TABLE message (
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     is_read BOOLEAN NOT NULL DEFAULT 0,
     sender_id INTEGER NOT NULL,
-    recipient_id INTEGER NOT NULL,
-    post_id INTEGER NOT NULL,
+    chat_id INTEGER NOT NULL,
     FOREIGN KEY (sender_id) REFERENCES user (id) ON DELETE CASCADE,
-    FOREIGN KEY (recipient_id) REFERENCES user (id) ON DELETE CASCADE,
-    FOREIGN KEY (post_id) REFERENCES post (id) ON DELETE CASCADE
+    FOREIGN KEY (chat_id) REFERENCES chat (id) ON DELETE CASCADE
+);
 
+CREATE TABLE chat (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user1_id INTEGER NOT NULL,
+    user2_id INTEGER NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user1_id) REFERENCES user (id) ON DELETE CASCADE,
+    FOREIGN KEY (user2_id) REFERENCES user (id) ON DELETE CASCADE,
+    UNIQUE (user1_id, user2_id),
+    CHECK (user1_id < user2_id)
 );

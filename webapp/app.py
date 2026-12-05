@@ -1,7 +1,7 @@
 import os
 import database 
 import sqlite3
-import auth
+import auth, chat
 from auth import login_required
 from forms import ContactForm, RegistrationForm, LoginForm
 from flask import Flask, render_template, url_for, flash, redirect, session, g, request
@@ -128,7 +128,21 @@ def anfrage():
 @app.route('/chat')
 @login_required
 def nachrichten():
-    return render_template('chat.html')
+    chats = chat.get_user_chats(g.user['id'])
+    return render_template('chat.html', chats=chats)
+
+@app.route('/chat/<int:chat_id>')
+@login_required
+def chat_detail(chat_id):
+    if not chat.is_chat_participant(chat_id, g.user['id']):
+        flash('Du hast keinen Zugriff auf diesen Chat.', 'danger')
+        return redirect(url_for('nachrichten'))
+
+    chats = chat.get_user_chats(g.user['id'])
+    messages = chat.get_messages(chat_id)
+    partner = chat.get_chat_partner(chat_id, g.user['id'])
+
+    return render_template('chat.html', chats=chats, messages=messages, partner=partner, active_chat_id=chat_id)
 
 @app.route('/profile')
 @login_required
