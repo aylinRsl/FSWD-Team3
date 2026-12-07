@@ -200,14 +200,11 @@ def profile():
 
     posts = database.get_db().execute(sql_query, parameters).fetchall()
 
-    print("Logged-in user ID:", g.user['id'])
-    print("Posts found:", len(posts))
-    print("Posts:", [dict(post) for post in posts])
+    requests = [post for post in posts if post['type'] == 'request'][:3]
+    offers = [post for post in posts if post['type'] == 'offer'][:3]
+    chats = chat.get_user_chats(g.user['id'])[:3]
 
-    requests = [post for post in posts if post['type'] == 'request']
-    offers = [post for post in posts if post['type'] == 'offer']
-
-    return render_template('profile.html', user=g.user, requests=requests,offers=offers)
+    return render_template('profile.html', user=g.user, requests=requests, offers=offers, chats=chats)
 
 # Statische Seiten im Footer / Nav
 @app.route('/about')
