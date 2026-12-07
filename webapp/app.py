@@ -144,6 +144,22 @@ def chat_detail(chat_id):
 
     return render_template('chat.html', chats=chats, messages=messages, partner=partner, active_chat_id=chat_id)
 
+@app.route('/chat/<int:chat_id>/send', methods=['POST'])
+@login_required
+def send_chat_message(chat_id):
+    if not chat.is_chat_participant(chat_id, g.user['id']):
+        flash('Du hast keinen Zugriff auf diesen Chat.', 'danger')
+        return redirect(url_for('nachrichten'))
+
+    body = request.form['body'].strip()
+    if not body:
+        flash('Deine Nachricht darf nicht leer sein.', 'warning')
+        return redirect(url_for('chat_detail', chat_id=chat_id))
+
+    chat.send_message(chat_id, g.user['id'], body)
+
+    return redirect(url_for('chat_detail', chat_id=chat_id))
+
 @app.route('/profile')
 @login_required
 def profile():

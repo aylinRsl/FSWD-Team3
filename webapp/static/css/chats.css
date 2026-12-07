@@ -25,7 +25,7 @@
     padding: 15px;
     margin-bottom: 8px;
     color: var(--color-main);
-    background-color: var(--color-accent1);
+    background-color: var(--color-highlight);
     border-radius: 10px;
     transition: background-color 0.2s ease;
     text-decoration: none;
