@@ -2,6 +2,7 @@ import os
 import database 
 import sqlite3
 import auth, chat
+from dotenv import load_dotenv
 from auth import login_required
 from forms import ContactForm, RegistrationForm, LoginForm
 from flask import Flask, render_template, url_for, flash, redirect, session, g, request
@@ -9,15 +10,18 @@ from flask_mail import Mail, Message
 from werkzeug.security import check_password_hash, generate_password_hash
 from datetime import timedelta
 
+load_dotenv()
+
 app = Flask(__name__)
-#TODO: Mail server und port hier als platzhälter
-app.config['MAIL_SERVER'] = 'localhost'
-app.config['MAIL_PORT'] = 25
-app.config['MAIL_USE_TLS'] = False
+
+app.config['MAIL_SERVER'] = 'smtp.gmail.com'
+app.config['MAIL_PORT'] = 587
+app.config['MAIL_USE_TLS'] = True
 app.config['MAIL_USE_SSL'] = False
-app.config['MAIL_USERNAME'] = None
-app.config['MAIL_PASSWORD'] = None
-app.config['MAIL_DEFAULT_SENDER'] = None
+
+app.config['MAIL_USERNAME'] = os.getenv('MAIL_USERNAME')
+app.config['MAIL_PASSWORD'] = os.getenv('MAIL_PASSWORD')
+app.config['MAIL_DEFAULT_SENDER'] = os.getenv('MAIL_USERNAME')
 
 mail = Mail(app)
 
@@ -217,11 +221,23 @@ def kontaktformular():
         email = form.email.data
         subject = form.subject.data
         message = form.message.data
+        
+        admin = database.get_db().execute(
+            """
+            SELECT email
+            FROM user
+            WHERE status = 'admin';
+            """
+        ).fetchone()
+
+        if admin is None:
+            flash('Der Administrator konnte nicht gefunden werden.', 'danger')
+            return redirect(url_for('kontaktformular'))
 
         # E-Mail an den Administrator senden
-        #TODO: allgemeine E-Mail-Adresse erstellen - bzw. allgemeine Admin Zugriff für alle Admins
         msg = Message(subject=subject, 
-                      recipients=['admin@example.com'],
+                      recipients=[admin['email']],
+                      reply_to=email,
                       body=f""""
                         Von: {email}
                         Betreff: {subject}
