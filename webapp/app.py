@@ -206,6 +206,16 @@ def profile():
 
     return render_template('profile.html', user=g.user, requests=requests, offers=offers, chats=chats)
 
+@app.route('/delete-account', methods=['POST'])
+@login_required
+def delete_account():
+    user_id = g.user['id']
+    database.anonymize_user(user_id)
+    session.clear()
+
+    flash('Dein Konto wurde erfolgreich gelöscht.', 'success')
+    return redirect(url_for('home'))
+
 # Statische Seiten im Footer / Nav
 @app.route('/about')
 def about():

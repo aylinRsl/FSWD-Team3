@@ -17,11 +17,6 @@
                         ● E-Mail-Adresse bestätigt
                     </p>
                 </div>
-                <div>
-                    <a href="#" class="btn btn-konto-löschen">
-                        Konto löschen
-                    </a>
-                </div>
             </div>
         </div>
     </div>  
@@ -68,6 +63,17 @@
             </div>
         </div>
      </div>    
+
+     <div class="profile-delete-section">
+        <hr>
+        <form action="{{ url_for('delete_account') }}" method="POST"
+            onsubmit="return confirm('Möchtest du dein Konto wirklich löschen? Diese Aktion kann nicht rückgängig gemacht werden.');">
+            <button type="submit" class="btn btn-danger">
+                Konto löschen
+            </button>
+        </form>
+    </div>
+
 </div>
 
 {% endblock content %}
