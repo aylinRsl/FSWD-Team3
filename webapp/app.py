@@ -160,6 +160,26 @@ def send_chat_message(chat_id):
 
     return redirect(url_for('chat_detail', chat_id=chat_id))
 
+@app.route('/chat/start/<int:post_id>')
+@login_required
+def start_chat(post_id):
+    post = database.get_db().execute(
+        'SELECT author_id FROM post WHERE id = ?;',
+        (post_id,)
+    ).fetchone()
+    if post is None:
+        flash('Diese Anfrage existiert nicht mehr.', 'warning')
+        return redirect(url_for('home'))
+
+    partner_id = post['author_id']
+
+    if partner_id == g.user['id']:
+        flash('Du kannst dich nicht selbst kontaktieren.', 'warning')
+        return redirect(url_for('home'))
+    conversation = chat.get_or_create_chat(g.user['id'], partner_id)
+
+    return redirect(url_for('chat_detail', chat_id=conversation['id']))
+
 @app.route('/profile')
 @login_required
 def profile():
