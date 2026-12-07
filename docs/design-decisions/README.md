@@ -8,4 +8,5 @@
 - [01: Privatchat](AylinRC/dd-01.md) (Aylin Rasul C.)
 - [02: Speicherung der post_helper in der DB](AylinRC/dd-02.md) (Aylin Rasul C.)
 - [03: Wohnheim-Codes](AylinRC/dd-03.md) (Aylin Rasul C.)
+- [04: E-Mail Verifizierung beim Registrieren](AylinRC/dd-04.md) (Aylin Rasul C.)
 
