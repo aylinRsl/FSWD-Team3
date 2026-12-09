@@ -34,7 +34,6 @@ def my_posts(seite):
     if seite < 1:
         abort(404)
 
-def my_posts():
     post_type = request.args.get('typ')
     sql = ('SELECT p.id, p.title, p.description, p.type, p.status, '
            '       p.reward_type, p.reward_note, p.created_at, '
@@ -46,6 +45,10 @@ def my_posts():
         sql += ' AND p.type = ?'
         params.append(post_type)
     sql += ' ORDER BY p.created_at DESC, p.id DESC'
+    sql += ' LIMIT ? OFFSET ?'
+    params.append(PER_PAGE + 1)
+    params.append((seite - 1) * PER_PAGE)
+
 
     posts = get_db().execute(sql, params).fetchall()
     return render_template('posts/my_posts.html', posts=posts,
