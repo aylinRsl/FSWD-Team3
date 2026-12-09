@@ -117,7 +117,10 @@ I owned Portfolio **D** in our **4-person** team.
 | 03  | Claude | Hex Codes für Farben | colors.css | Bitte verschiedene Grüntöne als Hex ausgeben |
 | 04  | Claude | Überprüfen, ob der DB Entwurf richtig ist | ursprüngliches RM | [Tabellen eingefügt] ist das richtig (abgesehen von unvollständig) wenn ja/nein, warum? |
 | 05  | Claude | Suchanzeigen erstellen | Anzeigen-Feed | bitte 15 beispielhafte Suchanzeigen für folgende Kategorien erstellen: [Screenshot der Kategorien]  |
-| 06  | Claude | "Ich biete" Anzeigen erstellen | Anzeigen-Feed | 15 "ich biete" anzeigen |
+| 06  | Claude | "Ich biete" Anzeigen erstellen | Anfragen-Feed | 15 "ich biete" anzeigen |
+| 07  | Claude | Aufbau der Uni-Emails | Test-User Accounts| zeige mir bitte kurz den aufbau der email adressen der verschiedenen uni-domains, die in STW Wohnheimen wohnen können. z.B. vorname.nachname@zedat.fu-berlin.de oder so|
+| 08 | Claude | Weitere Anfragen für Test-User erstellen | Anfragen-Feed  | Bitte mehr "ich suche" und "ich biete" Anfragen in unterschiedlichen Stilen |
+| ... | | | | |
 | ... | | | | |
 
 ## Other sources
@@ -128,3 +131,9 @@ https://flask.palletsprojects.com/en/stable/tutorial/views/
 https://www.youtube.com/watch?v=8ZtInClXe1Q
 https://wtforms.readthedocs.io/en/main/fields/ für filter login, register
 https://flask.palletsprojects.com/en/stable/api/#flask.session.permanent session persistence
+
+https://itsdangerous.palletsprojects.com/en/stable/timed/
+https://flask-mail.readthedocs.io/en/latest/
+https://exploreflask.readthedocs.io/en/latest/users.html
+https://www.youtube.com/watch?v=OlVwN2THs3U
+- alles zu flask mail
