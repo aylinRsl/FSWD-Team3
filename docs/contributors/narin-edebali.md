@@ -33,12 +33,34 @@ Mir ist weiterhin bewusst, dass ich, sofern ich zur Erstellung dieser Arbeit KI-
 ---
 
 ## Vertical Feature Ownership
+### Feature: Beiträge erstellen, bearbeiten und löschen (CRUD für Beiträge)
 
-[First, briefly describe the vertical feature(s) that you owned.
+Ich habe das Feature umgesetzt, mit dem Bewohner eigene Beiträge verwalten. Über das Formular „Anfrage erstellen“ kann man auswählen, ob man Hilfe sucht oder etwas anbietet, und gibt Titel, Beschreibung, Kategorie und eine mögliche Gegenleistung an. Unter „Meine Beiträge“ sieht man alle eigenen Beiträge, kann sie nach Anfragen und Angeboten filtern, bearbeiten, als „erledigt“ markieren und löschen.
 
-Next, provide a **step-by-step walkthrough** of owned vertical feature(s) that examiner can follow in app. Ensure this matches actually implemented functionality.
+Nur die Person, die einen Beitrag erstellt hat, darf ihn ändern oder löschen. Beiträge, zu denen es schon Chatnachrichten gibt, können nicht gelöscht werden, sondern nur auf „erledigt“ gesetzt werden.
 
-**In addition**, supply ample proof of ownership, primarily through exemplary git commit traces. For every vertical feature you owned, maintain a table like this.]
+Das Feature umfasst:
+- das Formular `PostForm` in `webapp/forms.py`,
+- die Routen im Blueprint `webapp/posts.py`,
+- die Templates in `webapp/templates/posts/` (`form.html`, `my_posts.html`, `delete.html`),
+- die Datenbankzugriffe auf die Tabelle `post` (INSERT, SELECT, UPDATE, DELETE).
+
+### Walkthrough
+
+1. 1. App wie in der README beschrieben starten, unter http://127.0.0.1:5000/register ein Konto anlegen (mit Wohnheim-Code) und unter `/login` einloggen.
+2. In der Navigationsleiste auf **„+ Anfrage erstellen“** klicken (Adresse: `/beitraege/neu?typ=request`).
+3. Ohne Eingaben auf **„Anfrage veröffentlichen“** klicken → unter dem Feld „Titel“ erscheint rot „Bitte gib einen Titel ein.“
+4. Bei „Gegenleistung“ **„Kleiner Geldbetrag“** wählen und „Details“ leer lassen → Fehlermeldung „Bitte gib bei Geld kurz an, wie viel du anbietest.“
+5. Formular vollständig ausfüllen (z. B. „Ich suche …“, Titel „Hilfe beim Möbelaufbau“, Kategorie „Wohnen & WG“) und absenden → grüne Meldung „Dein Beitrag wurde veröffentlicht.“, Weiterleitung zu **„Meine Beiträge“** (`/beitraege/meine`). Der Beitrag steht dort mit grünem Badge **„offen“**.
+6. Einen zweiten Beitrag mit **„Ich biete an …“** anlegen. Dann oben auf **„Ich suche“** bzw. **„Ich biete an“** klicken → die Liste zeigt nur Anfragen bzw. nur Angebote.
+7. Bei einem Beitrag auf **„Bearbeiten“** klicken → das Formular ist mit den alten Werten ausgefüllt. Titel ändern, **„Änderungen speichern“** → Meldung „Dein Beitrag wurde aktualisiert.“, der neue Titel ist sichtbar.
+8. Auf **„Als erledigt markieren“** klicken → Meldung „Status wurde geändert.“, Badge wird grau **„erledigt“**, der Button heißt jetzt **„Wieder öffnen“**.
+9. Auf **„Löschen“** klicken → Seite „Beitrag wirklich löschen?“. **„Abbrechen“** führt zurück, **„Ja, endgültig löschen“** löscht den Beitrag → Meldung „Dein Beitrag wurde gelöscht.“
+10. Mit einem zweiten Konto die Adresse `/beitraege/<id>/bearbeiten` eines fremden Beitrags aufrufen → Fehler **403 Forbidden**.
+11. Zu einem eigenen Beitrag eine Chatnachricht schreiben lassen (zweites Konto) und dann auf **„Löschen“** klicken → keine Löschseite, sondern gelbe Meldung „Zu diesem Beitrag gibt es schon Nachrichten. Setze ihn bitte auf "erledigt", statt ihn zu löschen.“
+
+
+
 
 | Activities | Proof, e.g., git commits | Sources used |
 | :-- | :-- | :-- |
