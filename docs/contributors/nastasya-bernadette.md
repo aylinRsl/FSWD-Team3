@@ -73,8 +73,10 @@ Next, provide a **step-by-step walkthrough** of owned vertical feature(s) that e
 
 ## Design Decisions that I led
 
-- [00: Title](../design-decisions/dd-00.md)
-- [01: How to access the database - SQL or SQLAlchemy](../design-decisions/dd-01.md)
+## Design Decisions that I led
+
+- [01: Username für gelöschte Konten bleibt eindeutig](../design-decisions/NastasyaB/dd-01.md)
+- [02: Gemeinsames Admin-Konto](../design-decisions/NastasyaB/dd-02.md)
 
 ---
 
