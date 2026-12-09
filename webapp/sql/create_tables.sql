@@ -37,7 +37,6 @@ CREATE TABLE post (
     FOREIGN KEY (author_id) REFERENCES user(id) ON DELETE CASCADE,
     FOREIGN KEY (dormitory_id) REFERENCES dormitory (id),
     FOREIGN KEY (category_id) REFERENCES category (id)
-
 );
 
 CREATE TABLE post_helper (

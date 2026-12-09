@@ -2,6 +2,7 @@ import os
 import database 
 import sqlite3
 import auth, chat
+from dotenv import load_dotenv
 from auth import login_required
 from forms import ContactForm, RegistrationForm, LoginForm
 from flask import Flask, render_template, url_for, flash, redirect, session, g, request
@@ -9,15 +10,18 @@ from flask_mail import Mail, Message
 from werkzeug.security import check_password_hash, generate_password_hash
 from datetime import timedelta
 
+load_dotenv()
+
 app = Flask(__name__)
-#TODO: Mail server und port hier als platzhälter
-app.config['MAIL_SERVER'] = 'localhost'
-app.config['MAIL_PORT'] = 25
-app.config['MAIL_USE_TLS'] = False
+
+app.config['MAIL_SERVER'] = 'smtp.gmail.com'
+app.config['MAIL_PORT'] = 587
+app.config['MAIL_USE_TLS'] = True
 app.config['MAIL_USE_SSL'] = False
-app.config['MAIL_USERNAME'] = None
-app.config['MAIL_PASSWORD'] = None
-app.config['MAIL_DEFAULT_SENDER'] = None
+
+app.config['MAIL_USERNAME'] = os.getenv('MAIL_USERNAME')
+app.config['MAIL_PASSWORD'] = os.getenv('MAIL_PASSWORD')
+app.config['MAIL_DEFAULT_SENDER'] = os.getenv('MAIL_USERNAME')
 
 mail = Mail(app)
 
@@ -144,6 +148,42 @@ def chat_detail(chat_id):
 
     return render_template('chat.html', chats=chats, messages=messages, partner=partner, active_chat_id=chat_id)
 
+@app.route('/chat/<int:chat_id>/send', methods=['POST'])
+@login_required
+def send_chat_message(chat_id):
+    if not chat.is_chat_participant(chat_id, g.user['id']):
+        flash('Du hast keinen Zugriff auf diesen Chat.', 'danger')
+        return redirect(url_for('nachrichten'))
+
+    body = request.form['body'].strip()
+    if not body:
+        flash('Deine Nachricht darf nicht leer sein.', 'warning')
+        return redirect(url_for('chat_detail', chat_id=chat_id))
+
+    chat.send_message(chat_id, g.user['id'], body)
+
+    return redirect(url_for('chat_detail', chat_id=chat_id))
+
+@app.route('/chat/start/<int:post_id>')
+@login_required
+def start_chat(post_id):
+    post = database.get_db().execute(
+        'SELECT author_id FROM post WHERE id = ?;',
+        (post_id,)
+    ).fetchone()
+    if post is None:
+        flash('Diese Anfrage existiert nicht mehr.', 'warning')
+        return redirect(url_for('home'))
+
+    partner_id = post['author_id']
+
+    if partner_id == g.user['id']:
+        flash('Du kannst dich nicht selbst kontaktieren.', 'warning')
+        return redirect(url_for('home'))
+    conversation = chat.get_or_create_chat(g.user['id'], partner_id)
+
+    return redirect(url_for('chat_detail', chat_id=conversation['id']))
+
 @app.route('/profile')
 @login_required
 def profile():
@@ -160,14 +200,21 @@ def profile():
 
     posts = database.get_db().execute(sql_query, parameters).fetchall()
 
-    print("Logged-in user ID:", g.user['id'])
-    print("Posts found:", len(posts))
-    print("Posts:", [dict(post) for post in posts])
+    requests = [post for post in posts if post['type'] == 'request'][:3]
+    offers = [post for post in posts if post['type'] == 'offer'][:3]
+    chats = chat.get_user_chats(g.user['id'])[:3]
 
-    requests = [post for post in posts if post['type'] == 'request']
-    offers = [post for post in posts if post['type'] == 'offer']
+    return render_template('profile.html', user=g.user, requests=requests, offers=offers, chats=chats)
 
-    return render_template('profile.html', user=g.user, requests=requests,offers=offers)
+@app.route('/delete-account', methods=['POST'])
+@login_required
+def delete_account():
+    user_id = g.user['id']
+    database.anonymize_user(user_id)
+    session.clear()
+
+    flash('Dein Konto wurde erfolgreich gelöscht.', 'success')
+    return redirect(url_for('home'))
 
 # Statische Seiten im Footer / Nav
 @app.route('/about')
@@ -181,11 +228,23 @@ def kontaktformular():
         email = form.email.data
         subject = form.subject.data
         message = form.message.data
+        
+        admin = database.get_db().execute(
+            """
+            SELECT email
+            FROM user
+            WHERE status = 'admin';
+            """
+        ).fetchone()
+
+        if admin is None:
+            flash('Der Administrator konnte nicht gefunden werden.', 'danger')
+            return redirect(url_for('kontaktformular'))
 
         # E-Mail an den Administrator senden
-        #TODO: allgemeine E-Mail-Adresse erstellen - bzw. allgemeine Admin Zugriff für alle Admins
         msg = Message(subject=subject, 
-                      recipients=['admin@example.com'],
+                      recipients=[admin['email']],
+                      reply_to=email,
                       body=f""""
                         Von: {email}
                         Betreff: {subject}

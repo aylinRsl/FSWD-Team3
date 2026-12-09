@@ -14,7 +14,10 @@
 
             {% for conversation in chats %}
                 <a href="{{ url_for('chat_detail', chat_id=conversation['chat_id']) }}"
-                class="chat-contact">
+                class="chat-contact 
+                    {% if active_chat_id is defined and active_chat_id == conversation['chat_id'] %}
+                    active
+                    {% endif %}">
                     <strong>{{ conversation['partner_name'] }}</strong>
                     <p>
                         {{ conversation['last_message'] or 'Noch keine Nachrichten' }}
@@ -60,10 +63,21 @@
             </div>
 
             <!-- Nachrichten-Eingabe -->
-            <div class="message-input">
-                <input type="text" placeholder="Nachricht schreiben...">
-                <button type="button">Senden</button>
-            </div>
+            {% if active_chat_id is defined %}
+                <form class="message-input"
+                    method="POST"
+                    action="{{ url_for('send_chat_message', chat_id=active_chat_id) }}">
+
+                    <input
+                        type="text"
+                        name="body"
+                        placeholder="Nachricht schreiben..."
+                        required
+                    >
+
+                    <button type="submit">Senden</button>
+                </form>
+            {% endif %}
         </div>
 
     </div>

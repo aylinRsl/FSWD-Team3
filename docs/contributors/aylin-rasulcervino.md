@@ -115,8 +115,11 @@ I owned Portfolio **D** in our **4-person** team.
 | 01  | Claude | Liste der Studierendenwohnheime | database.py | "Liste aller berliner STW Studiwohnheimen." |
 | 02  | Claude | Liste der Uni-Domains | forms.py | "Gebe mir eine Liste der Uni-Domains von berliner Unis deren Studentinnen in STW Studierendenwohnheimen wohnen können aus" |
 | 03  | Claude | Hex Codes für Farben | colors.css | Bitte verschiedene Grüntöne als Hex ausgeben |
-| 04  |         |                |                                 |                             |
-| ... |         |                |                                 |                             |
+| 04  | Claude | Überprüfen, ob der DB Entwurf richtig ist | ursprüngliches RM | [Tabellen eingefügt] ist das richtig (abgesehen von unvollständig) wenn ja/nein, warum? |
+| 05  | Claude | Suchanzeigen erstellen | Anzeigen-Feed | bitte 15 beispielhafte Suchanzeigen für folgende Kategorien erstellen: [Screenshot der Kategorien]  |
+| 06  | Claude | "Ich biete" Anzeigen erstellen | Anzeigen-Feed | 15 "ich biete" anzeigen |
+| ... | | | | |
+
 ## Other sources
 TODO ordnen, labeln
 https://www.youtube.com/watch?v=UIJKdCIEXUQ&t=2302s
