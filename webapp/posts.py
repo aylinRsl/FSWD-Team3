@@ -26,6 +26,7 @@ def get_own_post(post_id):
         abort(403)
     return post
 
+PER_PAGE = 10
 # READ: eigene Beiträge (optional gefiltert: ?typ=request oder ?typ=offer)
 @bp.route('/meine', defaults={'seite': 1})
 @bp.route('/meine/seite/<int:seite>')
@@ -49,11 +50,12 @@ def my_posts(seite):
     params.append(PER_PAGE + 1)
     params.append((seite - 1) * PER_PAGE)
 
-
     posts = get_db().execute(sql, params).fetchall()
+    has_next = len(posts) > PER_PAGE
+    posts = posts[:PER_PAGE]
     return render_template('posts/my_posts.html', posts=posts,
-                           post_type=post_type, csrf_form=ConfirmForm())
-
+                           post_type=post_type, csrf_form=ConfirmForm(),
+                           seite=seite, has_next=has_next)
 
 # CREATE: neuen Beitrag anlegen
 @bp.route('/neu', methods=['GET', 'POST'])
@@ -137,18 +139,6 @@ def toggle_status(post_id):
 def delete(post_id):
     post = get_own_post(post_id)
     db = get_db()
-
-  
-    # Beiträge mit Nachrichten nicht löschen (ON DELETE CASCADE
-    # würde sonst alle Chats mitlöschen), stattdessen auf "erledigt" setzen.
-    message = db.execute('SELECT id FROM message WHERE post_id = ?',
-                         (post_id,)).fetchone()
-    if message is not None:
-
-
-        flash('Zu diesem Beitrag gibt es schon Nachrichten. '
-              'Setze ihn bitte auf "erledigt", statt ihn zu löschen.', 'warning')
-        return redirect(url_for('posts.my_posts'))
 
     form = ConfirmForm()
     if form.validate_on_submit():
