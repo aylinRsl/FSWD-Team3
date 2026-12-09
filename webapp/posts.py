@@ -27,8 +27,13 @@ def get_own_post(post_id):
     return post
 
 # READ: eigene Beiträge (optional gefiltert: ?typ=request oder ?typ=offer)
-@bp.route('/meine')
+@bp.route('/meine', defaults={'seite': 1})
+@bp.route('/meine/seite/<int:seite>')
 @login_required
+def my_posts(seite):
+    if seite < 1:
+        abort(404)
+
 def my_posts():
     post_type = request.args.get('typ')
     sql = ('SELECT p.id, p.title, p.description, p.type, p.status, '
