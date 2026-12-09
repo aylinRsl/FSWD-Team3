@@ -9,6 +9,7 @@ from flask import Flask, render_template, url_for, flash, redirect, session, g, 
 from flask_mail import Mail, Message
 from werkzeug.security import check_password_hash, generate_password_hash
 from datetime import timedelta
+from itsdangerous import URLSafeTimedSerializer, BadSignature
 
 load_dotenv()
 
@@ -48,58 +49,103 @@ app.before_request(auth.load_logged_in_user)
 def home():
     return render_template('home.html')
 
+# Hilfsfunktion für Verifizierungslink (zeitlich begrenzter Token)
+def email_serializer():
+    return URLSafeTimedSerializer(app.config['SECRET_KEY'])
+
 @app.route('/register', methods=['GET', 'POST'])
 def register():
     form = RegistrationForm()
     db_con = database.get_db()
-    
+
+    # Wohnheime für das Dropdown laden
     dorms = db_con.execute('SELECT id, name FROM dormitory ORDER BY name;').fetchall()
     form.dormitory.choices = [(d['id'], d['name']) for d in dorms]
-    
+
     if form.validate_on_submit():
+        # gehashten Code des Wohnheims holen; ? als Platzhalter gegen SQLi
         dorm = db_con.execute(
             'SELECT verification_code FROM dormitory WHERE id = ?;',
             [form.dormitory.data]
         ).fetchone()
-        
+
+        # Wohnheim-Code gegen den gespeicherten Hash prüfen (DD-03)
         if not check_password_hash(dorm['verification_code'], form.verification_code.data):
             form.verification_code.errors.append('Falscher Wohnheim-Code.')
         else:
+            email = form.email.data.lower() # einheitlich kleingeschrieben speichern
             try:
+                # Account zunächst unverifiziert speichern (DD-04)
                 db_con.execute(
                     'INSERT INTO user (username, email, password_hash, is_verified, dormitory_id) '
-                    'VALUES (?, ?, ?, 1, ?);',
-                    [form.username.data, form.email.data.lower(),
-                    generate_password_hash(form.password.data), form.dormitory.data]
+                    'VALUES (?, ?, ?, 0, ?);',
+                    [form.username.data, email,
+                     generate_password_hash(form.password.data), form.dormitory.data]
                 )
                 db_con.commit()
-                flash('Registrierung erfolgreich. Bitte einloggen.', 'success')
-                return redirect(url_for('login'))
-            except sqlite3.IntegrityError:
+            except sqlite3.IntegrityError: # da username, email in der DB UNIQUE
                 flash('Username oder Email ist bereits vergeben', 'warning')
-                
+            else:
+                # Bestätigungslink mit signiertem Token verschicken
+                token = email_serializer().dumps(email, salt='email-verify')
+                # external=True: vollständige URL, damit mail Link direkt funktioniert
+                link = url_for('verify_email', token=token, _external=True)
+                msg = Message('StudyNet: E-Mail bestätigen',
+                              recipients=[email],
+                              body=f'Bitte bestätige deine E-Mail-Adresse: {link}')
+                try:
+                    mail.send(msg)
+                except Exception:
+                    # ohne Mail-Zugangsdaten: Link im Terminal ausgeben
+                    print('Verifizierungslink:', link)
+                flash('Registrierung erfolgreich. Bitte bestätige deine E-Mail über den Link.', 'success')
+                return redirect(url_for('login'))
+    #GET Anfrage oder fehlerhafte Eingabe: Formular mit Fehlermeldungen nochmal anzeigen
     return render_template('register.html', title='Registrieren', form=form)
 
 @app.route('/login', methods=['GET', 'POST'])
 def login():
     form = LoginForm()
     if form.validate_on_submit():
+        # User über email suchen
         user = database.get_db().execute(
-            'SELECT id, password_hash FROM user WHERE email = ?;',
+            'SELECT id, password_hash, is_verified FROM user WHERE email = ?;',
             [form.email.data.lower()]
         ).fetchone()
+        # gleiche Fehlermeldung wenn nicht existiert oder PW falsch: man weiß nicht, welche Mails registriert sind aus Sicherheitsgründen
         if user is None or not check_password_hash(user['password_hash'], form.password.data):
             flash('E-Mail oder Passwort ist falsch.', 'danger')
+        # Passwort stimmt, aber Link wurde noch nicht geklickt
+        elif not user['is_verified']:
+            flash('Bitte bestätige deine E-Mail Adresse.', 'warning')
         else:
-            session.clear()
-            session['user_id'] = user['id']
-            session.permanent = form.remember.data
+            session.clear()                             # alte Session-Daten verwerfen
+            session['user_id'] = user['id']             # nur die ID in das signierte Cookie schreiben
+            session.permanent = form.remember.data      # Häkchen -> 14 Tage, sonst bis Browser schließt
             flash('Erfolgreich eingeloggt.', 'success')
             return redirect(url_for('home'))
     return render_template('login.html', form=form)
 
+#Wird aufgerufen, wenn jemand Link aus Mail öffnet
+@app.route('/verify/<token>')
+def verify_email(token):
+    try:
+        # Signatur und Alter (86400 = 24 Stunden), gibt Email zurück
+        email = email_serializer().loads(token, salt='email-verify', max_age=86400)
+    except BadSignature:
+        #falscher oder abgelaufener Token
+        flash('Link ungültig oder abgelaufen.', 'danger')
+        return redirect(url_for('login'))
+    # Wenn Token gültig ist: Account freischalten
+    db_con = database.get_db()
+    db_con.execute('UPDATE user SET is_verified = 1 WHERE email = ?;', [email])
+    db_con.commit()
+    flash('E-Mail bestätigt. Du kannst dich jetzt einloggen.', 'success')
+    return redirect(url_for('login'))
+
 @app.route('/logout')
 def logout():
+    # Session-Cookie leeren, beim nächsten Request ist g.user = None
     session.clear()
     flash('Du wurdest ausgeloggt.', 'info')
     return redirect(url_for('login'))
