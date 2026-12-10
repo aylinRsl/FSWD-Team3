@@ -70,5 +70,19 @@
             </div>
         </div>
     {% endfor %}
+    {% if seite > 1 or has_next %}
+    <nav aria-label="Seiten">
+        <ul class="pagination">
+            {% if seite > 1 %}
+            <li class="page-item"><a class="page-link" href="{{ url_for('posts.my_posts', typ=post_type, seite=seite - 1) }}">« Zurück</a></li>
+            {% endif %}
+            <li class="page-item active"><span class="page-link">Seite {{ seite }}</span></li>
+            {% if has_next %}
+            <li class="page-item"><a class="page-link" href="{{ url_for('posts.my_posts', typ=post_type, seite=seite + 1) }}">Weiter »</a></li>
+            {% endif %}
+        </ul>
+    </nav>
+    {% endif %}
+
 </div>
 {% endblock content %}

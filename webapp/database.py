@@ -1,7 +1,9 @@
 import os
 import sqlite3
 import click
+import secrets
 from flask import current_app, g
+from werkzeug.security import generate_password_hash
 
 def get_db():
     if 'db' not in g:
@@ -33,3 +35,28 @@ def init_db():
 
     with current_app.open_resource('sql/insert_base_data.sql') as f:
         db.executescript(f.read().decode('utf8'))
+        
+def anonymize_user(user_id):
+    db = get_db()
+
+    new_username = f"deleted_{user_id}"
+    new_email = f"deleted_{user_id}@studynet.de"
+
+    random_password = secrets.token_urlsafe(32)
+    new_password_hash = generate_password_hash(random_password)
+
+    db.execute(
+        """
+        UPDATE user
+        SET
+            username = ?,
+            email = ?,
+            password_hash = ?,
+            bio = NULL,
+            is_verified = 0
+        WHERE id = ?;
+        """,
+        (new_username, new_email, new_password_hash, user_id)
+    )
+
+    db.commit()

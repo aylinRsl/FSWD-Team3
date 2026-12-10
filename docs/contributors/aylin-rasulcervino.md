@@ -48,7 +48,36 @@ Ich habe das Feature "Konto" vertikal von der DB bis ins Frontend umgesetzt.
 - **Frontend:** Templates für meine jeweiligen Routen `register.html`, `login.html`, Mitwirken am Master-Layout `layout.html`, statische Seiten `datenschutz.html`, `impressum.html`
 
 ### Walkthrough
-Next, provide a **step-by-step walkthrough** of owned vertical feature(s) that examiner can follow in app. Ensure this matches actually implemented functionality.
+**Voraussetzung:** App läuft lokal (siehe [README](../../README.md#setup))
+
+**1. Zugriffsschutz**
+1. Ohne Login `http://127.0.0.1:5000/anfragen` aufrufen
+2. -> Weiterleitung zum Login mit der Meldung "Bitte zuerst einloggen". In der Navigation stehen nur "Login" und "Registrieren"
+
+**2. Registrierung: Unhappy**
+1. Auf "Registrieren" klicken
+2. Als Username **deleted_user1** eingeben
+3. Mit einer privaten E-Mail (**test@gmail.com**) absenden
+4. Einen falschen Wohnheim-Code eingeben (**Eich-MtW3-2UöO**)
+5. Unterschiedliche Passwörter oder ein Passwort mit weniger als 8 Zeichen eingeben
+
+**3. Registrierung: Happy**
+1. Gültigen usernamen eingeben
+2. Uni-Email eingeben (**@hwr-berlin.de** ist explizit erlaubt)
+3. Als Wohnheim z.B. **Wohnheim Oberfeldstraße (Victor Jara)** auswählen
+4. Wohnheim-Code eingeben **Ober-ahWJ-4rTd** (*weitere Wohnheim-Codes [hier](../../README.md#test-zugänge))
+5. Gültige Passwörter eingeben
+6. Email-Postfach prüfen, Verifizierungslink klicken
+7. Mit den angelegten Daten erfolgreich einloggen
+
+**4. Login**
+1. Mit falschem Passwort einloggen
+2. Mit korrekten Daten einloggen und Häkchen bei "Anmeldung Speichern" setzen
+3. Browser schließen und wieder öffnen (bei gesetztem Häkchen)
+
+**5. Logout**
+1. Auf "Logout" klicken
+2. `/anfragen` erneut aufrufen
 
 ### Proof of Ownership
 
@@ -58,12 +87,13 @@ Next, provide a **step-by-step walkthrough** of owned vertical feature(s) that e
 | Stammdaten (Dorms, Kategorien), Wohnheim Dropdown bei Register  | [e3feb46](https://github.com/aylinRsl/FSWD-Team3/commit/e3feb469f644036d359623136ed90a777f4cce33) | [FSWD Notebook, Abschnitt 2.3](https://hwrberlin.github.io/fswd/user-interfaces.html#23-another-example-form-to-edit-a-to-do-item), [Idee aus Reddit r/flask: Populating select field in forms](https://www.reddit.com/r/flask/comments/semnrv/populating_select_field_in_forms/) |
 | Wohnheim-Codes als scrypt-Hashes  | [d922aa9](https://github.com/aylinRsl/FSWD-Team3/commit/d922aa9) | [Video: How NOT to Store Passwords!](https://www.youtube.com/watch?v=8ZtInClXe1Q), [DD03 Wohnheim-Codes](../design-decisions/AylinRC/dd-03.md), [Werkzeug - Security Helpers](https://werkzeug.palletsprojects.com/en/stable/utils/#module-werkzeug.security) |
 | Master-Layout angefangen, Formulare (WTForms, Bootstrap) | [477422b](https://github.com/aylinRsl/FSWD-Team3/commit/477422b), [e59bd61](https://github.com/aylinRsl/FSWD-Team3/commit/e59bd61) | [FSWD Notebook User interfaces](https://hwrberlin.github.io/fswd/user-interfaces.html), [Flask Tutorial Videoreih Part 3 - Forms and User Input](https://www.youtube.com/watch?v=UIJKdCIEXUQ&list=PL-osiE80TeTs4UjLw5MM6OjgkjFeUxCYH&index=3&t=2327s) |
-| Uni Domain validator | [71d2d0a](https://github.com/aylinRsl/FSWD-Team3/commit/71d2d0ad6e01fc4d41bcc9d0cb409fbec6c6b273) | KI-Verzeichnis Nr. 2 - Liste der Domains, [Flask Tutorial Videoreihe Part 6 User Authentication](https://www.youtube.com/watch?v=CSHx6eCkmv0&list=PL-osiE80TeTs4UjLw5MM6OjgkjFeUxCYH&index=6&t=2093s) |
+| Uni Domain validator | [71d2d0a](https://github.com/aylinRsl/FSWD-Team3/commit/71d2d0ad6e01fc4d41bcc9d0cb409fbec6c6b273) | KI-Verzeichnis Nr. 2, 7 - Liste der Domains, [Flask Tutorial Videoreihe Part 6 User Authentication](https://www.youtube.com/watch?v=CSHx6eCkmv0&list=PL-osiE80TeTs4UjLw5MM6OjgkjFeUxCYH&index=6&t=2093s) |
 | Logout, Templates | [caffafb](https://github.com/aylinRsl/FSWD-Team3/commit/caffafb797b3cf504831dc15890737763057fa36) | [Flask Documentation - Blueprints and Views](https://flask.palletsprojects.com/en/stable/tutorial/views/) |
 | Login-Validierung, `login_required` | [46c945a](https://github.com/aylinRsl/FSWD-Team3/commit/46c945a15f20ad8fda5e278f78e32a3b512b6a35), [7b1e01d](https://github.com/aylinRsl/FSWD-Team3/commit/7b1e01d66f1fcc39f9c41a5a2af8206feabcaa06) | [Auch Flask Documentation - Blueprints and Views](https://flask.palletsprojects.com/en/stable/tutorial/views/), [Python Decorators Guide](https://www.geeksforgeeks.org/python/python-decorators-a-complete-guide/)   |
 | `auth.py`ausgelagert | [964ef5b](https://github.com/aylinRsl/FSWD-Team3/commit/964ef5be03f7661df003e32db2f2cd793ad8f62e) | -- |
 | Leerzeichen-Filter für Email (nach Fehlern beim Testen) | [a3aecd8](https://github.com/aylinRsl/FSWD-Team3/commit/a3aecd84ecffb80f903b0815becc7686836b2c05) | [WTForms Documentation - Fields](https://wtforms.readthedocs.io/en/main/fields/), [FSWD Notebook, Abschnitt 2.1 Lambda](https://hwrberlin.github.io/fswd/python-pt2.html#21-lambda-expressions-functions-without-a-name) |
 | "Anmeldung Speichern" session Persistence | [5305ece](https://github.com/aylinRsl/FSWD-Team3/commit/5305ece95ed5b3a84e12227fdea58720580599e6) | [Flask Documentation - API ](https://flask.palletsprojects.com/en/stable/api/#flask.session.permanent)|
+| Email-verification bei der Registrierung | [c8366c1](https://github.com/aylinRsl/FSWD-Team3/commit/c8366c1f69eed14d12e5119b0d946400e0c9b8a2) | [ItsDangerous Dokumentation - Signing With Timestamps](https://itsdangerous.palletsprojects.com/en/stable/timed/), [Flask Mail Dokumentation](https://flask-mail.readthedocs.io/en/latest/), [Flask Dokumentation - handling users](https://exploreflask.readthedocs.io/en/latest/users.html),  [Video: Flask-Mail Tutorial](https://www.youtube.com/watch?v=OlVwN2THs3U) |
 |  |  |  |
 
 ### Other Activities
@@ -94,7 +124,7 @@ I owned Portfolio **D** in our **4-person** team.
 | Product Discovery: Umfrage-Auswertung, Solution Elements, Tests-Vorlage | [35384a7](https://github.com/aylinRsl/FSWD-Team3/commit/35384a7), [b067bb6](https://github.com/aylinRsl/FSWD-Team3/commit/b067bb6), [9b57bcf](https://github.com/aylinRsl/FSWD-Team3/commit/9b57bcf) |
 |  |  |
 | **Repository Delivery** | |
-| Genau eine SQLite-Datei ins Repo eingecheckt (`.gitignore` angepasst), Test-User angelegt | [04af84f](https://github.com/aylinRsl/FSWD-Team3/commit/04af84f), [9754ff9](https://github.com/aylinRsl/FSWD-Team3/commit/9754ff9) |
+| Genau eine SQLite-Datei in Repo hinzugefügt (`.gitignore` angepasst), Test-User angelegt | [04af84f](https://github.com/aylinRsl/FSWD-Team3/commit/04af84f), [9754ff9](https://github.com/aylinRsl/FSWD-Team3/commit/9754ff9) |
 | Abhängigkeiten in `requirements.txt` gepflegt | [d922aa9](https://github.com/aylinRsl/FSWD-Team3/commit/d922aa9) |
 | Repo aufgeräumt: versehentlich committete Datei entfernt, fehlerhaften Commit rückgängig gemacht | [8b31e09](https://github.com/aylinRsl/FSWD-Team3/commit/8b31e09), [7bad1fd](https://github.com/aylinRsl/FSWD-Team3/commit/7bad1fd) |
 
@@ -115,8 +145,13 @@ I owned Portfolio **D** in our **4-person** team.
 | 01  | Claude | Liste der Studierendenwohnheime | database.py | "Liste aller berliner STW Studiwohnheimen." |
 | 02  | Claude | Liste der Uni-Domains | forms.py | "Gebe mir eine Liste der Uni-Domains von berliner Unis deren Studentinnen in STW Studierendenwohnheimen wohnen können aus" |
 | 03  | Claude | Hex Codes für Farben | colors.css | Bitte verschiedene Grüntöne als Hex ausgeben |
-| 04  |         |                |                                 |                             |
-| ... |         |                |                                 |                             |
+| 04  | Claude | Überprüfen, ob der DB Entwurf richtig ist | ursprüngliches RM | [Tabellen eingefügt] ist das richtig (abgesehen von unvollständig) wenn ja/nein, warum? |
+| 05  | Claude | Suchanzeigen erstellen | Anzeigen-Feed | bitte 15 beispielhafte Suchanzeigen für folgende Kategorien erstellen: [Screenshot der Kategorien]  |
+| 06  | Claude | "Ich biete" Anzeigen erstellen | Anfragen-Feed | 15 "ich biete" anzeigen |
+| 07  | Claude | Aufbau der Uni-Emails | Test-User Accounts| zeige mir bitte kurz den aufbau der email adressen der verschiedenen uni-domains, die in STW Wohnheimen wohnen können. z.B. vorname.nachname@zedat.fu-berlin.de oder so|
+| 08 | Claude | Weitere Anfragen für Test-User erstellen | Anfragen-Feed  | Bitte mehr "ich suche" und "ich biete" Anfragen in unterschiedlichen Stilen |
+| ... | | | | |
+
 ## Other sources
 TODO ordnen, labeln
 https://www.youtube.com/watch?v=UIJKdCIEXUQ&t=2302s
@@ -125,3 +160,9 @@ https://flask.palletsprojects.com/en/stable/tutorial/views/
 https://www.youtube.com/watch?v=8ZtInClXe1Q
 https://wtforms.readthedocs.io/en/main/fields/ für filter login, register
 https://flask.palletsprojects.com/en/stable/api/#flask.session.permanent session persistence
+
+https://itsdangerous.palletsprojects.com/en/stable/timed/
+https://flask-mail.readthedocs.io/en/latest/
+https://exploreflask.readthedocs.io/en/latest/users.html
+https://www.youtube.com/watch?v=OlVwN2THs3U
+- alles zu flask mail

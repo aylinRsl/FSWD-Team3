@@ -12,16 +12,20 @@
         <div class="col-md-4 chat-sidebar">
             <h5>Deine Chats</h5>
 
-            <!-- Beispielkontakt 1 -->
-            <div class="chat-contact active">
-                <strong>Anna Müller</strong>
-                <p>Hey, wie geht's dir?</p>
-            </div>
-            <!-- Beispielkontakt 2 -->
-            <div class="chat-contact">
-                <strong>Max Schmidt</strong>
-                <p>Bis später! </p>
-            </div>
+            {% for conversation in chats %}
+                <a href="{{ url_for('chat_detail', chat_id=conversation['chat_id']) }}"
+                class="chat-contact 
+                    {% if active_chat_id is defined and active_chat_id == conversation['chat_id'] %}
+                    active
+                    {% endif %}">
+                    <strong>{{ conversation['partner_name'] }}</strong>
+                    <p>
+                        {{ conversation['last_message'] or 'Noch keine Nachrichten' }}
+                    </p>
+                </a>
+            {% else %}
+                <p>Du hast noch keine Chats.</p>
+            {% endfor %}
 
         </div>
 
@@ -29,30 +33,51 @@
         <div class="col-md-8 chat-main">
             <div class="chat-header">
                 <div>
-                    <h5>Anna Müller</h5>
-                    <small>Chat</small>
+                    {% if partner %}
+                        <h5>{{ partner['username'] }}</h5>
+                        <small>Chat</small>
+                    {% endif %}
                 </div>
             </div>
 
             <div class="chat-window">
 
-                <!-- Empfangene Nachricht -->
-                <div class="message received">
-                    Hey! Wie geht's dir?
-                </div>
-
-                <!-- Gesendete Nachricht -->
-                <div class="message sent">
-                    Mir geht's gut, danke! Und dir?
-                </div>
+                {% if active_chat_id is defined %}
+                    {% for message in messages %}
+                        {% if message['sender_id'] == g.user['id'] %}
+                            <div class="message sent">
+                                {{ message['body'] }}
+                            </div>
+                        {% else %}
+                            <div class="message received">
+                                {{ message['body'] }}
+                            </div>
+                        {% endif %}
+                    {% else %}
+                        <p>Noch keine Nachrichten in diesem Chat.</p>
+                    {% endfor %}
+                {% else %}
+                    <p>Wähle einen Chat aus, um deine Nachrichten zu sehen.</p>
+                {% endif %}
 
             </div>
 
             <!-- Nachrichten-Eingabe -->
-            <div class="message-input">
-                <input type="text" placeholder="Nachricht schreiben...">
-                <button type="button">Senden</button>
-            </div>
+            {% if active_chat_id is defined %}
+                <form class="message-input"
+                    method="POST"
+                    action="{{ url_for('send_chat_message', chat_id=active_chat_id) }}">
+
+                    <input
+                        type="text"
+                        name="body"
+                        placeholder="Nachricht schreiben..."
+                        required
+                    >
+
+                    <button type="submit">Senden</button>
+                </form>
+            {% endif %}
         </div>
 
     </div>
