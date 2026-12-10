@@ -1,14 +1,4 @@
-<<<<<<< HEAD
 ![StudyNet-Logo](webapp/static/css/Images/StudyNetLogo.png)
-=======
-# FSWD-Team4
-## Repository der Gruppe 04
-### Gruppenmitglieder:
-* Aylin Rasul Cervino
-* Miriam Kouweider
-* Nastasya Bernadette
-* Narin Edebali
->>>>>>> parent of 974afb3 (update Readme)
 
 Eine Plattform für gegenseitige Unterstützung, Vernetzung und Gemeinschaft in Studierendenwohnheimen.
 
