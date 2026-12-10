@@ -118,5 +118,5 @@ I owned Portfolio **B** in our **4-person** team.
 | 04 | ChatGPT | Abstand entfernen | layout.html | "wie kann ich den unteren Abstand von der navbar zum Inhalt nur auf der Startseite entfernen, obwohl ich sie vom master layout Erbe" |
 | 05 | Claude | Logo erstellen | Images |"Generiere mir dieses Logo (UI-Design), verwende dafür grüne Farben"|
 | 06 | Claude |BildHomepage | Images |"Generiere mir eine Anfragenansicht für meine Homepage"|
-
+| 07 | ChatGPT |Wohnheimfiltern | app.py |"Wie kann ich in Flask die Beiträge aus meiner Datenbank so filtern, dass nur Beiträge aus dem Wohnheim des angemeldeten Nutzers angezeigt werden?"|
 
