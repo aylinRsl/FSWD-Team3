@@ -1,3 +1,4 @@
+[← Contributors](README.md)
 
 # Miriam Kouweider
 
@@ -72,9 +73,10 @@ Next, provide a **step-by-step walkthrough** of owned vertical feature(s) that e
 
 ## Design Decisions that I led
 
-- [01: Kategorien statt Suchleiste](docs/design-decisions/Miriam Kouweider/Miriam dd-01.md)
-- [02: Bei Plain SQL bleiben oder auf SQL Alchemy wechseln](docs/design-decisions/Miriam Kouweider/Miriam dd-02.md)
+## Design Decisions that I led
 
+- [01: Kategorien statt Suchleiste](../design-decisions/MiriamK/dd-01.md)
+- [02: Bei Plain SQL bleiben oder auf SQLAlchemy wechseln](../design-decisions/MiriamK/dd-02.md)
 ---
 
 ## AI Directory

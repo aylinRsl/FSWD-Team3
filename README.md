@@ -17,72 +17,118 @@ Mehr dazu in der [Dokumentation](docs/README.md) sowie in der  [Value Propositio
 
 ## Features
 
-* Registrierung und Login
-* Identitätsprüfung für Wohnheim-Bewohner\*Innen
-* Beiträge erstellen und kategorisieren
-* Beiträge Suchen
-* Privatnachrichten verschicken
-* Statusverwaltung (offen / erledigt)
-
-> TODO: Liste mit dem tatsächlich umgesetzten Stand abgleichen/laufend aktualisieren.
+* Registrierung nur mit Uni-E-Mail und Wohnheim-Code (Identitätsprüfung)
+* Login, Logout, „Anmeldung speichern“ (14 Tage)
+* Beiträge („Ich suche“ / „Ich biete an“) erstellen, bearbeiten, löschen
+* Status offen / erledigt
+* Beiträge des eigenen Wohnheims nach Kategorie filtern
+* Privatchat zwischen zwei Bewohner\*Innen
+* Profil mit eigenen Anfragen, Angeboten und Chats, Konto löschen
+* Kontaktformular
 
 ## Tech Stack
 
-* __Frontend:__
-* __Backend:__
-* __Database:__
-* __Other:__
-
-> TODO: eintragen wenn fertig
+* __Frontend:__ Jinja2-Templates, Bootstrap 5.3 (CDN), CSS
+* __Backend:__ Python, Flask 3.1, Flask-WTF / WTForms, Flask-Mail
+* __Database:__ SQLite mit Plain SQL (siehe [DD Plain SQL](docs/design-decisions/MiriamK/dd-02.md))
+* __Other:__ Werkzeug (Passwort- und Code-Hashing mit scrypt), python-dotenv
 
 ## Setup
 
-**Voraussetzungen:** Python 3.x, Git
+**Voraussetzungen:** Python 3.10 oder neuer, Git
 
 1. Repository klonen:
    ```
    git clone https://github.com/aylinRsl/FSWD-Team3.git
-   cd FSWD-Team4
+   cd FSWD-Team3
    ```
 2. Virtuelle Umgebung erstellen und aktivieren:
+
+   Windows (CMD):
    ```
    python -m venv venv
    venv\Scripts\activate
+   ```
+   Windows (PowerShell):
+   ```
+   python -m venv venv
+   venv\Scripts\Activate.ps1
+   ```
+   macOS:
+   ```
+   python3 -m venv venv
+   source venv/bin/activate
    ```
 3. Abhängigkeiten installieren:
    ```
    pip install -r requirements.txt
    ```
-4. App starten:
+4. In den App-Ordner wechseln:
    ```
-   flask run --reload
+   cd webapp
    ```
-5. Im Browser öffnen: http://127.0.0.1:5000/
+5. Datenbank: Die Datei `webapp/instance/studynet.sqlite` ist bereits mit Testdaten im Repository enthalten. Es ist **kein** weiterer Schritt nötig.
 
-> TODO: wenn fertig nochmal überprüfen
+   Optional, um die Datenbank neu aufzusetzen (**löscht alle Testdaten und Test-Accounts**):
+   ```
+   flask init-db
+   ```
+6. Optional, nur für das Kontaktformular: Datei `webapp/.env` anlegen:
+   ```
+   SECRET_KEY=beliebiger-langer-zufallswert
+   MAIL_USERNAME=adresse@gmail.com
+   MAIL_PASSWORD=app-passwort
+   ```
+   Ohne `.env` läuft die App, nur das Kontaktformular kann keine E-Mails versenden.
+7. App starten:
+   ```
+   flask run
+   ```
+8. Im Browser öffnen: http://127.0.0.1:5000/
 
-## Usage
+## Test-Zugänge
 
-> TODO: Kurz beschreiben, wie man die App nutzt wenn fertig (das hier ist generisch)
-> 1. Registrieren und einloggen
-> 2. Beitrag erstellen
-> 3. Beiträge suchen und filtern
-> 4. Per Privatnachricht Kontakt aufnehmen
-> 5. Beitrag als erledigt markieren
->
-> Optional: Screenshots unter `docs/assets/`.
+| E-Mail | Passwort | Wohnheim |
+| :-- | :-- | :-- |
+| [TODO] | [TODO] | [TODO] |
+| [TODO] | [TODO] | [TODO] |
+
+Wohnheim-Codes für eine eigene Registrierung (Projektkontext, keine echten Codes):
+
+| Wohnheim | Code |
+| :-- | :-- |
+| [TODO] | [TODO] |
+
+## Usage (Happy Path)
+
+1. Mit Test-Account 1 einloggen.
+2. Unter **„Anfragen“** die Beiträge des eigenen Wohnheims ansehen und nach Kategorie filtern.
+3. Über **„+ Anfrage erstellen“** einen Beitrag veröffentlichen, z. B. „Suche Bohrmaschine“, Kategorie „Tools & Skills“.
+4. In einem privaten Browserfenster mit Test-Account 2 (selbes Wohnheim) einloggen, den Beitrag unter „Anfragen“ finden und **„Jetzt chatten“** klicken, Nachricht senden.
+5. Als Test-Account 1 unter **„Chats“** antworten.
+6. Unter **„Meine Beiträge“** den Beitrag **„Als erledigt markieren“** → er verschwindet aus „Anfragen“.
 
 ## Projektstruktur
 
 ```
-FSWD-Team4/
-├── app.py
+FSWD-Team3/
+├── README.md
+├── LICENSE
 ├── requirements.txt
-├── docs/
-└── README.md
+├── docs/                     # Projektdokumentation
+└── webapp/
+    ├── app.py                # App, Konto-, Chat-, Profil- und statische Routen
+    ├── auth.py               # load_logged_in_user, @login_required
+    ├── chat.py               # Datenbankzugriffe für den Chat
+    ├── database.py           # DB-Verbindung, flask init-db
+    ├── forms.py              # WTForms-Formulare
+    ├── posts.py              # Blueprint: CRUD für Beiträge
+    ├── instance/
+    │   └── studynet.sqlite   # Datenbank mit Testdaten
+    ├── sql/                  # Schema und Stammdaten
+    ├── static/css/           # Stylesheets und Bilder
+    └── templates/            # Jinja2-Templates
 ```
-
-> TODO: ergänzen, muss Lizenz da auch rein? nachprüfen
 
 ## Dokumentation
 
@@ -90,4 +136,4 @@ Die komplette Projektdokumentation liegt im Ordner [`docs/`](docs/README.md).
 
 ## Lizenz
 
-Siehe [LICENSE](LICENSE)
+[MIT](LICENSE)
