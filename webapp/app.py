@@ -7,14 +7,28 @@ import auth, chat
 from dotenv import load_dotenv
 from auth import login_required
 from forms import ContactForm, RegistrationForm, LoginForm
-from flask import Flask, render_template, url_for, flash, redirect, session, g, request
+from flask import Flask, render_template, url_for, flash, redirect, session, g, request, jsonify
 from flask_mail import Mail, Message
 from werkzeug.security import check_password_hash, generate_password_hash
 from datetime import timedelta
+from pathlib import Path
+from openapi_core import OpenAPI
+from openapi_core.contrib.flask.decorators import FlaskOpenAPIViewDecorator
 
 load_dotenv()
 
 app = Flask(__name__)
+
+assert app.static_folder is not None
+
+openapi = OpenAPI.from_path(
+    Path(app.static_folder) / "api" / "openapi.yaml"
+)
+
+openapi_validated = FlaskOpenAPIViewDecorator(
+    openapi,
+    response_cls=None
+)
 
 app.config['MAIL_SERVER'] = 'smtp.gmail.com'
 app.config['MAIL_PORT'] = 587
@@ -269,126 +283,33 @@ def datenschutz():
 def community_richtlinien():
     return render_template('community-richtlinien.html')
 
-
-from flask import jsonify
-from pathlib import Path
-from openapi_core import OpenAPI
-from openapi_core.contrib.flask.decorators import FlaskOpenAPIViewDecorator
-
-assert app.static_folder is not None
-openapi = OpenAPI.from_path(Path(app.static_folder) / "api" / "openapi.yaml")
-openapi_validated = FlaskOpenAPIViewDecorator(openapi, response_cls=None)
-
-def todo_to_dict(todo):
-    return {
-        'id': todo.id,
-        'complete': todo.complete,
-        'description': todo.description,
-    }
-
-app.config.from_mapping(TODO_API_TOKEN='my-secret-token')
-
-from functools import wraps
-from hmac import compare_digest
-
-def auth_required(func):
-   @wraps(func)
-   def wrapper(*args, **kwargs):
-       scheme, _, token = request.headers.get('Authorization', '').partition(' ')
-       if (scheme.lower() != 'bearer' or not token or
-                not compare_digest(token.encode(), app.config['TODO_API_TOKEN'].encode())):
-           return api_error(
-               'Unauthorized', 401, 'Missing or invalid bearer token',
-               {'WWW-Authenticate': 'Bearer realm="todo-api"'},
-            )
-       return func(*args, **kwargs)
-   return wrapper
-
-
-def api_error(title, status, detail, headers=None):
-    return {
-        'title': title,
-        'status': status,
-        'detail': detail,
-    }, status, headers or {}
-
-@app.route('/api/todos/', methods=['POST'])
-@openapi_validated  # (1.)
-def create_todo():
-    data = request.openapi.body  # (2.)
-    todo = Todo(
-        complete=data.get('complete', False),
-        description=data['description'],
-    )
-    db.session.add(todo)
-    db.session.commit()
-
-    return todo_to_dict(todo), 201, {  # (3.)
-        'Location': url_for('get_todo', todoId=todo.id)  # (4.)
-    }
-
-@app.route('/api/todos/<int:todoId>')  # (5.)
+@app.route('/api/posts', methods=['GET'])
 @openapi_validated
-def get_todo(todoId):
-    todo = db.session.get(Todo, todoId)
-    if todo is None:
-        return api_error('Not found', 404, 'No such to-do item.')
-    return todo_to_dict(todo)
+def get_posts():
+    posts = database.get_db().execute(
+        """
+        SELECT id, title, description, type, status
+        FROM post;
+        """
+    ).fetchall()
 
-def todo_page(stmt, endpoint):
-    params = request.openapi.parameters.query
-    complete = params.get('complete')  # (1.)
-    limit = params.get('limit', 5)
-    cursor = params.get('cursor')
+    return jsonify([dict(post) for post in posts])
 
-    context = {
-        'endpoint': endpoint,
-        'complete': complete,
-        'limit': limit,
-    }
-    
-    if complete is not None:
-        stmt = stmt.where(Todo.complete == complete)
-
-    if cursor is not None:  # (2.)
-        try:
-            data = cursor_serializer.loads(cursor)
-            if data['context'] != context:
-                raise ValueError('Cursor belongs to a different query')
-            stmt = stmt.where(Todo.id > data['after'])
-        except (BadData, ValueError, KeyError, TypeError):
-            return api_error('Invalid cursor', 400,
-                             'Use a cursor from the pagination links.')
-
-    stmt = stmt.order_by(Todo.id).limit(limit + 1)  # (3.)
-    todos = db.session.execute(stmt).scalars().all()
-    has_next = len(todos) > limit
-    todos = todos[:limit]
-
-    def page_url(cursor=None):
-        args = {'limit': limit}
-        if complete is not None:
-            args['complete'] = str(complete).lower()
-        if cursor is not None:
-            args['cursor'] = cursor
-        return url_for(endpoint, _external=True, **args)  # (4.)
-
-    next_cursor = None
-    if has_next:
-        next_cursor = cursor_serializer.dumps({
-            'context': context,
-            'after': todos[-1].id,
-        })
-
-    return {  # (5.)
-        'query': {'complete': complete, 'limit': limit},
-        'items': [todo_to_dict(todo) for todo in todos],
-        'self': page_url(cursor),
-        'next': page_url(next_cursor) if has_next else None,
-        'prev': None,
-    }
-
-@app.route('/api/todos/')
+@app.route('/api/posts/<int:post_id>', methods=['GET'])
 @openapi_validated
-def list_todos():
-    return todo_page(db.select(Todo), 'list_todos')
+def get_post(post_id):
+    post = database.get_db().execute(
+        """
+        SELECT id, title, description, type, status
+        FROM post
+        WHERE id = ?;
+        """,
+        (post_id,)
+    ).fetchone()
+
+    if post is None:
+        return jsonify({
+            'error': 'Post not found'
+        }), 404
+
+    return jsonify(dict(post))
