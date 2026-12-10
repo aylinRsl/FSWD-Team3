@@ -48,7 +48,36 @@ Ich habe das Feature "Konto" vertikal von der DB bis ins Frontend umgesetzt.
 - **Frontend:** Templates für meine jeweiligen Routen `register.html`, `login.html`, Mitwirken am Master-Layout `layout.html`, statische Seiten `datenschutz.html`, `impressum.html`
 
 ### Walkthrough
-Next, provide a **step-by-step walkthrough** of owned vertical feature(s) that examiner can follow in app. Ensure this matches actually implemented functionality.
+**Voraussetzung:** App läuft lokal (siehe [README](../../README.md#setup))
+
+**1. Zugriffsschutz**
+1. Ohne Login `http://127.0.0.1:5000/anfragen` aufrufen
+2. -> Weiterleitung zum Login mit der Meldung "Bitte zuerst einloggen". In der Navigation stehen nur "Login" und "Registrieren"
+
+**2. Registrierung: Unhappy**
+1. Auf "Registrieren" klicken
+2. Als Username **deleted_user1** eingeben
+3. Mit einer privaten E-Mail (**test@gmail.com**) absenden
+4. Einen falschen Wohnheim-Code eingeben (**Eich-MtW3-2UöO**)
+5. Unterschiedliche Passwörter oder ein Passwort mit weniger als 8 Zeichen eingeben
+
+**3. Registrierung: Happy**
+1. Gültigen usernamen eingeben
+2. Uni-Email eingeben (**@hwr-berlin.de** ist explizit erlaubt)
+3. Als Wohnheim z.B. **Wohnheim Oberfeldstraße (Victor Jara)** auswählen
+4. Wohnheim-Code eingeben **Ober-ahWJ-4rTd** (*weitere Wohnheim-Codes [hier](../../README.md#test-zugänge))
+5. Gültige Passwörter eingeben
+6. Email-Postfach prüfen, Verifizierungslink klicken
+7. Mit den angelegten Daten erfolgreich einloggen
+
+**4. Login**
+1. Mit falschem Passwort einloggen
+2. Mit korrekten Daten einloggen und Häkchen bei "Anmeldung Speichern" setzen
+3. Browser schließen und wieder öffnen (bei gesetztem Häkchen)
+
+**5. Logout**
+1. Auf "Logout" klicken
+2. `/anfragen` erneut aufrufen
 
 ### Proof of Ownership
 

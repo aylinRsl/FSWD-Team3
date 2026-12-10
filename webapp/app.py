@@ -1,18 +1,34 @@
 import os
+
+from click import Path
 import database 
 import sqlite3
 import auth, chat
 from dotenv import load_dotenv
 from auth import login_required
 from forms import ContactForm, RegistrationForm, LoginForm
-from flask import Flask, render_template, url_for, flash, redirect, session, g, request
+from flask import Flask, render_template, url_for, flash, redirect, session, g, request, jsonify
 from flask_mail import Mail, Message
 from werkzeug.security import check_password_hash, generate_password_hash
 from datetime import timedelta
+from pathlib import Path
+from openapi_core import OpenAPI
+from openapi_core.contrib.flask.decorators import FlaskOpenAPIViewDecorator
 
 load_dotenv()
 
 app = Flask(__name__)
+
+assert app.static_folder is not None
+
+openapi = OpenAPI.from_path(
+    Path(app.static_folder) / "api" / "openapi.yaml"
+)
+
+openapi_validated = FlaskOpenAPIViewDecorator(
+    openapi,
+    response_cls=None
+)
 
 app.config['MAIL_SERVER'] = 'smtp.gmail.com'
 app.config['MAIL_PORT'] = 587
@@ -266,3 +282,34 @@ def datenschutz():
 @app.route('/community-richtlinien')
 def community_richtlinien():
     return render_template('community-richtlinien.html')
+
+@app.route('/api/posts', methods=['GET'])
+@openapi_validated
+def get_posts():
+    posts = database.get_db().execute(
+        """
+        SELECT id, title, description, type, status
+        FROM post;
+        """
+    ).fetchall()
+
+    return jsonify([dict(post) for post in posts])
+
+@app.route('/api/posts/<int:post_id>', methods=['GET'])
+@openapi_validated
+def get_post(post_id):
+    post = database.get_db().execute(
+        """
+        SELECT id, title, description, type, status
+        FROM post
+        WHERE id = ?;
+        """,
+        (post_id,)
+    ).fetchone()
+
+    if post is None:
+        return jsonify({
+            'error': 'Post not found'
+        }), 404
+
+    return jsonify(dict(post))
