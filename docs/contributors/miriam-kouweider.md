@@ -5,7 +5,7 @@
 
 ### Target grade
 
-Mein Ziel ist es, das Modul erfolgreich abzuschließen mit einer sehr/guten Note.
+Mein Ziel ist es, das Modul erfolgreich abzuschließen mit einer sehr guten Note.
 
 ### Personal goals
 
@@ -35,54 +35,89 @@ Mir ist weiterhin bewusst, dass ich, sofern ich zur Erstellung dieser Arbeit KI-
 
 ## Vertical Feature Ownership
 
-[First, briefly describe the vertical feature(s) that you owned.
+Ich habe das Feature "Anfragenübersicht und Filterung" vertikal von der DB bis ins Frontend umgesetzt.
 
+- **Datenbank:** Abruf der Beiträge aus der SQLite-Datenbank
+- **Backend:** Route `/anfragen`, abruf der passenden Beiträge aus der Datenbank und Übergabe dieser an das HTML-Template.
+- **Filterung:** Beschränkung der Beitragsanzeige auf das eigene Wohnheim, Filterung anhand vorgegebener Kategorien, ausblenden abgeschlossener Beiträge.
+- **Frontend:** Erstellung des Templates `anfragen.html, dynamische Darstellung der Beiträge mittels Jinja.
+
+### Walkthrough
 Next, provide a **step-by-step walkthrough** of owned vertical feature(s) that examiner can follow in app. Ensure this matches actually implemented functionality.
 
-**In addition**, supply ample proof of ownership, primarily through exemplary git commit traces. For every vertical feature you owned, maintain a table like this.]
-
-| Activities | Proof, e.g., git commits | Sources used |
+| Activities | Proof, e.g., git commits | Sources used | 
 | :-- | :-- | :-- |
-| [Design Challenge research] | [Research traces](../product-discovery/01-design-challenge.md#raw-materia) | See left |
-| [Refactor to use Flask Blueprints] | [d816e4](https://github.com/hwrberlin/fswd/commit/d816e4), [75a6c1](https://github.com/hwrberlin/fswd/commit/75a6c1) | [Flask Documentation](https://flask.palletsprojects.com/en/stable/blueprints/#the-concept-of-blueprints) |
-|  |  |  |
-|  |  |  |
-|  |  |  |
+|HTML-Grundgerüst Anfrageseite (hardcodiert) | [4abe449](https://github.com/aylinRsl/FSWD-Team3/commit/4abe44994770ff727875a3a9cefb3f0895965d1e), [5b44c9](https://github.com/aylinRsl/FSWD-Team3/commit/5b44c9de20db736c68a998a0fdb92eda39e70e1b), [2dcf820](https://github.com/aylinRsl/FSWD-Team3/commit/2dcf820e79a0f58f7674ff12c9c0fd84569cde5b)|[Bootstrap Dokumentation (Card, Flex, Spacing, Borders, Background, Containers)](https://getbootstrap.com/docs/5.2/getting-started/introduction/), [Bootstrap Crash Kurs](https://www.youtube.com/watch?v=Jyvffr3aCp0)|
+|CSS und Hervorhebung der ausgewählten Kategorie | [b41232d](https://github.com/aylinRsl/FSWD-Team3/commit/b41232d76827b5748ec3c388964142887958e493), [b578f38](https://github.com/aylinRsl/FSWD-Team3/commit/b578f389b00151e53465534776e87030130d564f)|[Jinja Dokumentation](https://jinja.palletsprojects.com/en/stable/), siehe KI-Verzeichnis 01|
+|Abruf der Anfragen aus der Datenbank, übergabe an das Template | [13d673d](https://github.com/aylinRsl/FSWD-Team3/commit/13d673d6b287c928251d335f1ad05ca28fb4dd6f)|-|
+|Abruf der weiteren Daten aus der DB| [e73572e](https://github.com/aylinRsl/FSWD-Team3/commit/e73572ecd8fda69e742930594f2f68a6113eb974) |[Jinja Schleifen und Listen](https://edu.camuka.de/informatik/flask_kurs/flask--03-jinja-schleifen-und-listen/), [Jinja date](https://paradox.helpjuice.com/en_US/integration-center/comprehensive-jinja-date-and-time-format-specifiers)|
+|Filterlogik, anpassung der SQL-Query, Kategorienlinks|[d28c171](https://github.com/aylinRsl/FSWD-Team3/commit/d28c171e7dfbc1561b8ffb6c78bb59af9145cb33) |[Filterlogik](https://www.hintstoday.com/flask-fastapi-minimal-javascript-web-app-development/6/), [Bootstrap Dokumentation](https://getbootstrap.com/docs/5.2/getting-started/introduction/), siehe KI-Verzeichnis 03, 07|
+
+
+**Anmerkung:** Das [FSWD-Notebook](https://hwrberlin.github.io/fswd/) diente als grundlage für alle Schritte. Zusätzlich verwendete Quellen sind in der jeweiligen Tabellenzeile aufgeführt.
 
 ---
+### Other Activities
+| Activities | Proof, e.g., git commits | Sources used |
+| :-- | :-- | :-- |
+| Statische Seiten Über uns, Community Richtlinien| [3a3accf](https://github.com/aylinRsl/FSWD-Team3/commit/3a3accf57a0a7023c2fb0f58d311a7bb83403f0b) | datenschutz.html|
+|Einzelinterview mit Aron geführt| [7954705](https://github.com/aylinRsl/FSWD-Team3/commit/7954705958f8b325850fd6d6e9824eeac57eb86f) | |
+|Delete .DS_Store| [1e79524](https://github.com/aylinRsl/FSWD-Team3/commit/1e7952429f9f97df81b087ac9b49d4f7cf89c21f) | |
+|DS_Store in gitignore hinzufügen| [8ad329e](https://github.com/aylinRsl/FSWD-Team3/commit/8ad329e5d56c593a4d8f5a4da43fcacd0a92030e) | |
+|Create Tables vervollständigt + Datenbankanbindung angefangen| [c08019a](https://github.com/aylinRsl/FSWD-Team3/commit/c08019a6ba3e497b8f89213034afa9f98bcdd7b5) | [FSWD-Notebook](https://hwrberlin.github.io/fswd/), [Flask-Dokumentation](https://flask.palletsprojects.com/en/stable/tutorial/database/)|
+|Datenbankanbindung, app.py & database.py vervollständigt| [d629045](https://github.com/aylinRsl/FSWD-Team3/commit/d6290450aa7b51bfc1098f744e4cf9a76300319a) | [FSWD-Notebook](https://hwrberlin.github.io/fswd/), Siehe KI-Verzeichnis 02|
+|Logo hinzugefügt| [3750743](https://github.com/aylinRsl/FSWD-Team3/commit/3750743c29e1724e675e576b21b82ceae56a1a3a) | Siehe KI-Verzeichnis 05|
+|Navigationbar im Master Layout angepasst| [046ec37](https://github.com/aylinRsl/FSWD-Team3/commit/046ec37580ac2f65b855d26fb654352f7d7b619b) |[Bootstrap Dokumentation](https://getbootstrap.com/docs/5.2/getting-started/introduction/)|
+|CSS-Gestaltung des Master-Layouts| [4c828f5](https://github.com/aylinRsl/FSWD-Team3/commit/4c828f52d35f107713354477c29f8092a7b9b3f3) |[FSWD-Notebook](https://hwrberlin.github.io/fswd/), siehe KI Verzeichnis 01|
+|Erstellung der Homepage| [1d91032](https://github.com/aylinRsl/FSWD-Team3/commit/1d9103226c214db7ce0ec69e35bc1b3a0cdc0fd0) |[FSWD-Notebook](https://hwrberlin.github.io/fswd/), [Bootstrap Dokumentation](https://getbootstrap.com/docs/5.2/getting-started/introduction/), siehe KI Verzeichnis 04, 06|
+
 
 ## Portfolio Ownership
 
-[Indicate your [Portfolio Ownership](https://hwrberlin.github.io/fswd/assessment.html#vertical-feature-and-portfolio-ownership). Usually, it will be sufficicent to just write something like: "I owned Portfolio **B** in our **4-person** team."
+I owned Portfolio **B** in our **4-person** team.
 
-**In addition**, supply ample proof of ownership, primarily through work diary entries, git commit traces, and other useful artifacts. Maintain a table like this.]
+**In addition**, supply ample proof of ownership, primarily through work diary entries, git commit traces, and other useful artifacts. Maintain a table like this.
 
 | Portfolio Task | Proof |
-| :-- | :-- |
-| **Discovery Process** | |
-| Plan discovery activities | [Discovery Plan](../product-discovery/material/02-up/.todo) |
+| :-- | :-- | 
+| **App Scope**| |
+|UI-Design aller Screens hochgeladen, vorher abgestimmt (am 30.10.) **Narin Edebali hat hauptsächlich das Ui-Design erstellt** | [db0fdcf](https://github.com/aylinRsl/FSWD-Team3/commit/db0fdcfc5b88eb0f9405aa934c6f08fd52759d42), [35941df](https://github.com/aylinRsl/FSWD-Team3/commit/35941dffb4185b3c8b8b11f7a3ce25a2a2994e7c) |
+|Kategorien statt Suchleiste (Abweichung vom ursprünglichen UI-Entwurf) | [f2b12dc](https://github.com/aylinRsl/FSWD-Team3/commit/f2b12dc00aa2987267cf3d68c398c7dfc3b341e2), [d28c171](https://github.com/aylinRsl/FSWD-Team3/commit/d28c171e7dfbc1561b8ffb6c78bb59af9145cb33), [DD 01](../design-decisions/MiriamK/dd-01.md)| 
+|ToDos festgelegt | [ebedd97](https://github.com/aylinRsl/FSWD-Team3/commit/ebedd9735b1bc270f790ac928e01df8e2709515d) |
+|Technischen Umfang festgelegt: bei Plain SQL bleiben, kein Umstieg auf SQLAlchemy, um keine zusätzliche Technologie einzuführen | [f594f71](https://github.com/aylinRsl/FSWD-Team3/commit/f594f711962223773148ae0c731b448092c37ce8), [DD 02](../design-decisions/MiriamK/dd-02.md) |
+|Doch für eine öffentliche Startseite entschieden  | [1d91032](https://github.com/aylinRsl/FSWD-Team3/commit/1d9103226c214db7ce0ec69e35bc1b3a0cdc0fd0), [DD 03](../design-decisions/MiriamK/dd-03.md)|
 | Maintain discovery evidence | *01.11.:* I reminded everybody to upload their discovery evidence |
 | | *05.11.:* I checked all uploads for completeness |
-**API** | |
-| Integrate API behavior | [74a6b7](https://github.com/hwrberlin/fswd/commit/74a6b7) |
-| | |
-| | |
+|**Data Integration**| |
+| Projekt-Setup (venv, Flask) eingerichtet | [225830f](https://github.com/aylinRsl/FSWD-Team3/commit/225830fd8dd825cb8f98072aa3a1d55fb0716eac) |
+| `database.py` erstellt, `create_tables.sql` vervollständigt | [c08019a](https://github.com/aylinRsl/FSWD-Team3/commit/c08019a6ba3e497b8f89213034afa9f98bcdd7b5) |
+| Datenbank angebunden| [d629045](https://github.com/aylinRsl/FSWD-Team3/commit/d6290450aa7b51bfc1098f744e4cf9a76300319a) |
+| Entscheidung für Plain SQL statt SQLAlchemy |[f594f71](https://github.com/aylinRsl/FSWD-Team3/commit/f594f711962223773148ae0c731b448092c37ce8), [DD 02](../design-decisions/MiriamK/dd-02.md)|
+|Beiträge aus der Datenbank geladen und ans Frontend übergeben | [197446e](https://github.com/aylinRsl/FSWD-Team3/commit/197446e), [13d673d](https://github.com/aylinRsl/FSWD-Team3/commit/13d673d) |
+|Filter nach eigenem Wohnheim, Kategorie und Status (done ausgeblendet) | [d28c171](https://github.com/aylinRsl/FSWD-Team3/commit/d28c171) |
+|JOINs auf `category` und `user` (Kategorie, Ersteller, Gegenleistung in Anfragen) | [e73572e](https://github.com/aylinRsl/FSWD-Team3/commit/e73572e) |
+|Testdaten in die SQLite-Datenbank eingepflegt | [f594f71](https://github.com/aylinRsl/FSWD-Team3/commit/f594f71), [7ecdcde](https://github.com/aylinRsl/FSWD-Team3/commit/7ecdcde) |
 
 ---
 
 ## Design Decisions that I led
 
-- [01: Kategorien statt Suchleiste](docs/design-decisions/Miriam Kouweider/Miriam dd-01.md)
-- [02: Bei Plain SQL bleiben oder auf SQL Alchemy wechseln](docs/design-decisions/Miriam Kouweider/Miriam dd-02.md)
+- [01: Kategorien statt Suchleiste](../design-decisions/MiriamK/dd-01.md)
+- [02: Bei Plain SQL bleiben oder auf SQL Alchemy wechseln](../design-decisions/MiriamK/dd-02.md)
+- [03: Einführung der Startseite vor dem Login](../design-decisions/MiriamK/dd-03.md)
 
 ---
 
-## AI Directory
 
-[You must maintain a comprehensive AI Directory, as per [FB1 Regulations on Generative AI Use](../assets/pdf/FB1_KI_Regelung_DE_ENG.pdf). "Catch-all" disclosure (like "AI Tool used for bugfixing") is generally not sufficient. You may list an *AI Tool* multiple times, e.g., if you have used it for different purposes / in different parts of your project. Any use of Agentic AI is **strictly prohibited**.]
+## AI Directory
 
 | #   | AI Tool | Purpose of Use | Affected Sections (Code + Docs) | Remarks, Procedure, Prompts |
 | :-- | :--     | :--            | :--                             | :--                         |
-| 01  |         |                |                                 |                             |
-| 02  |         |                |                                 |                             |
-| ... |         |                |                                 |                             |
+| 01  | ChatGPT | Farben für CSS |colors.css  | "Gebe mir verschiedene Grüntöne und eine Cremefarbige Farbe für mein CSS aus" |
+| 02  | ChatGPT | Secret-Key | app.py| "Ist es jetzt schon während der Datenbankanbindung sinnvoll einen secret key in app.py festzulegen (flask-anwendung) --> app. secret_key = "dev-secret-key" " |
+| 03 | ChatGPT | Quelle für Filterlogik gesucht (Quelle: [HintsToday](https://www.hintstoday.com/flask-fastapi-minimal-javascript-web-app-development/6/))| app.py | "Kannst du mir ein paar Webseiten oder youtube videos empfehlen die erklären wie man eine dynamische Filterfunktion mit Python, Flask und SQLite implementiert? Ich verwende außerdem plain sql" |
+| 04 | ChatGPT | Abstand entfernen | layout.html | "wie kann ich den unteren Abstand von der navbar zum Inhalt nur auf der Startseite entfernen, obwohl ich sie vom master layout Erbe" |
+| 05 | Claude | Logo erstellen | Images |"Generiere mir dieses Logo (UI-Design), verwende dafür grüne Farben"|
+| 06 | Claude |BildHomepage | Images |"Generiere mir eine Anfragenansicht für meine Homepage"|
+| 07 | ChatGPT |Wohnheimfiltern | app.py |"Wie kann ich in Flask die Beiträge aus meiner Datenbank so filtern, dass nur Beiträge aus dem Wohnheim des angemeldeten Nutzers angezeigt werden?"|
+
