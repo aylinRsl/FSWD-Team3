@@ -78,16 +78,15 @@ input, button {
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
-.btn-konto-löschen {
-    background-color: var(--color-button);
-    color: white;
-    border: 1px solid var(--color-button);
+.dormitory-selection {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
 }
 
-.btn-konto-löschen:hover {
-    background-color: var(--color-button-hover);
-    color: white;
-    opacity: 0.85;
+.dormitory-selection .form-select {
+    width: 200px;
 }
 
 .btn-startseite {

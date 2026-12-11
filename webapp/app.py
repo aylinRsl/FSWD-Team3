@@ -226,11 +226,15 @@ def profile():
 
     posts = database.get_db().execute(sql_query, parameters).fetchall()
 
+    dormitories = database.get_db().execute(
+        'SELECT id, name FROM dormitory ORDER BY name;'
+    ).fetchall()
+
     requests = [post for post in posts if post['type'] == 'request'][:3]
     offers = [post for post in posts if post['type'] == 'offer'][:3]
     chats = chat.get_user_chats(g.user['id'])[:3]
 
-    return render_template('profile.html', user=g.user, requests=requests, offers=offers, chats=chats)
+    return render_template('profile.html', user=g.user, requests=requests, offers=offers, chats=chats, dormitories=dormitories)
 
 @app.route('/delete-account', methods=['POST'])
 @login_required
