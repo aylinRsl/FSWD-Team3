@@ -36,7 +36,7 @@ def init_db():
     with current_app.open_resource('sql/insert_base_data.sql') as f:
         db.executescript(f.read().decode('utf8'))
         
-def anonymize_user(user_id):
+def delete_user(user_id):
     db = get_db()
 
     new_username = f"deleted_{user_id}"
