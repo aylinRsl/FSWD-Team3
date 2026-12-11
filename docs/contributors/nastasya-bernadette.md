@@ -36,9 +36,36 @@ Mir ist weiterhin bewusst, dass ich, sofern ich zur Erstellung dieser Arbeit KI-
 
 ## Vertical Feature Ownership
 
-[First, briefly describe the vertical feature(s) that you owned.
+### Feature: Benutzerprofil und Private Chats
 
-Next, provide a **step-by-step walkthrough** of owned vertical feature(s) that examiner can follow in app. Ensure this matches actually implemented functionality.
+Ich habe die Profilseite und die private Chat-Funktion erweitert. Angemeldete Nutzer können über ihr Profil ihre eigenen Beiträge und letzten Unterhaltungen einsehen und über die Chat-Übersicht private Nachrichten mit anderen Bewohnern austauschen. Zusätzlich können Nutzer direkt über die Anfragenübersicht mit dem Ersteller einer Anfrage Kontakt aufnehmen. Dabei wird automatisch eine neue Unterhaltung erstellt oder eine bereits bestehende geöffnet.
+
+- **Datenbank:** Speicherung der Unterhaltungen in `chat` und der Nachrichten in `message`. Verknüpfung der Chats mit den jeweiligen Nutzern.
+- **Backend:** Abruf der Profilinformationen, eigenen Beiträge und letzten Chats über `/profile`. Chat-Verwaltung über `chat.py` und die Routen `/chat`, `/chat/<chat_id>` und `/chat/start/<post_id>`. Erstellung oder Wiederverwendung von Unterhaltungen anhand der Nutzer-IDs.
+- **Frontend:** Dynamische Darstellung der Profilinformationen und letzten Chats in `profile.html`. Chat-Übersicht, Nachrichtenverlauf und Nachrichtenformular in `chat.html`. Integration des Buttons **„Jetzt chatten“** in der Anfragenübersicht.
+
+### Walkthrough
+
+**Voraussetzung:** App läuft lokal. (siehe [README](../../README.md#setup))
+
+**1. Profil aufrufen**
+1. `http://127.0.0.1:5000/profile` ohne Login aufrufen.
+2. Weiterleitung zum Login -> Mit einem Account anmelden und das Profil öffnen.
+
+**2. Chat-Übersicht öffnen**
+1. Im Profil auf **„Alle Chats öffnen“** klicken.
+2. Die Chat-Seite (`/chat`) wird geöffnet.
+3. Bestehende Unterhaltungen werden angezeigt oder ein Hinweis erscheint, falls noch keine Chats vorhanden sind.
+
+**3. Chat über eine Anfrage starten**
+1. Über die Navigationsleiste zu **„Anfragen“** wechseln.
+2. Eine Anfrage eines anderen Nutzers auswählen.
+3. Auf **„Jetzt chatten“** klicken.
+4. Eine neue Unterhaltung zwischen beiden Nutzern wird erstellt und geöffnet. Existiert bereits eine Unterhaltung, wird diese wiederverwendet.
+
+**4. Nachrichten versenden**
+1. Eine Nachricht eingeben und auf **„Senden“** klicken.
+2. Die Nachricht wird gespeichert und im Chatverlauf angezeigt.
 
 **In addition**, supply ample proof of ownership, primarily through exemplary git commit traces. For every vertical feature you owned, maintain a table like this.]
 
@@ -70,8 +97,6 @@ Next, provide a **step-by-step walkthrough** of owned vertical feature(s) that e
 | | |
 
 ---
-
-## Design Decisions that I led
 
 ## Design Decisions that I led
 
