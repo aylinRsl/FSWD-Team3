@@ -16,7 +16,7 @@ Genauso wichtig wie die Note ist mir auch, die Inhalte wirklich zu verstehen, so
 
 ## Eidesstattliche Erklärung
 
-**[Miriam Kouweider, Matrikelnr.: 77207927994]**
+**Miriam Kouweider, Matrikelnr.: 77207927994**
 
 Ich erkläre an Eides statt:
 
@@ -36,15 +36,47 @@ Mir ist weiterhin bewusst, dass ich, sofern ich zur Erstellung dieser Arbeit KI-
 
 ## Vertical Feature Ownership
 
-Ich habe das Feature "Anfragenübersicht und Filterung" vertikal von der DB bis ins Frontend umgesetzt.
+Ich habe das Feature "Anfragenübersicht und Filterung" vertikal von der DB bis ins Frontend umgesetzt. Angemeldete Angemeldete Bewohner\*innen können alle offenen Anfragen und Angebote ihres eigenen Wohnheims einsehen, diese nach vorgegebenen Kategorien filtern und über die Anfragenübersicht Kontakt zu den Ersteller\*innen aufnehmen.
 
-- **Datenbank:** Abruf der Beiträge aus der SQLite-Datenbank
-- **Backend:** Route `/anfragen`, abruf der passenden Beiträge aus der Datenbank und Übergabe dieser an das HTML-Template.
-- **Filterung:** Beschränkung der Beitragsanzeige auf das eigene Wohnheim, Filterung anhand vorgegebener Kategorien, ausblenden abgeschlossener Beiträge.
-- **Frontend:** Erstellung des Templates `anfragen.html, dynamische Darstellung der Beiträge mittels Jinja.
+- **Datenbank:** Abruf der Beiträge aus der Tabelle `/post` mithilfe von SQL. Tabellen `/category`, `/user` werden über Joins verkünpft, damit werden die zugehörigen Kategorien und Benutzernamen abgerufen.
+- **Backend:** Implementierung der Route `/anfragen` in `/app.py`. Abruf der passenden Beiträge aus der Datenbank und Übergabe dieser an das HTML-Template.
+- **Filterung:** Beschränkung der Beitragsanzeige auf das eigene Wohnheim, Filterung anhand vorgegebener Kategorien, ausblenden abgeschlossener Beiträge. Auch werden die Beiträge chronologisch absteigend sortiert nach Erstellungsdatum.
+- **Frontend:** Erstellung des Templates `/anfragen.html`. Dynamische Darstellung der Beiträge mittels Jinja, Unterscheidung zwischen Anfragen und Angeboten, Anzeige der Gegenleistung und des Erstellungsdatums.
+- **UI-Gestaltung:** Erstellung des Templates `/anfragen.html` und `/layout.html`(diente als Grundlage für alle seiten). Gestaltung der Beitragskarten und Kategorienavigation mittels Bootstrap und CSS, dynamische Hervorhebung der ausgewählten Kategorie, Anzeige eines Hinweises bei fehlenden Beiträgen sowie Einbindung der Kontaktaufnahme über den Chat.
 
 ### Walkthrough
-Next, provide a **step-by-step walkthrough** of owned vertical feature(s) that examiner can follow in app. Ensure this matches actually implemented functionality.
+**Voraussetzung:** App läuft lokal (siehe [README](../../README.md#setup))
+
+**1. Zugriffsschutz**
+1. Ohne Login `http://127.0.0.1:5000/anfragen` aufrufen
+2. Weiterleitung zum Login mit der Meldung "Bitte zuerst einloggen".
+
+**2. Übersicht des eigenen Wohnheims**
+1. Mit Test-Account 1 einloggen und in der Navigation auf **"Anfragen"** klicken.
+2. Es erscheinen alle offemen Anfragen ("Ich suche") und Angebote ("Ich biete an") aus dem eigenen Wohnheim, die neusten werden als erstes angezeigt. 
+3. Jede Beitragskarte zeigt Titel, Art, Kategorie, Datum, Beschreibung, ggf. Gegenleistung und den Username der Ersteller\*in und über **"Jetzt chatten"* kann direkt mit dem jeweiligen Ersteller\*in kontakt aufnehmen.
+4. Falls es noch keine Beiträge gibt, erscheint der Hinweis "Es gibt noch keine Beiträge."
+
+**3. Filter nach Kategorie**
+1. Auf **"Tools & Skills"** klicken
+2. Nur Beiträge dieser Kategorie werden angezeigt, der Button wird dunkelgrün hervorgehoben. Die URL lautet `anfragen?kategorie=Tools+%26+Skills`.
+3. Falls es noch keine Beiträge in der Kategroie gibt, gibt es den Hinweis "Es gibt noch keine Beiträge."
+4. Auf **"Alle"** klicken für vollständige Übersicht, damit wird der zuvorgige Kategorienfilter zurückgesetzt.
+
+**4. Erledigte Beiträge werden ausgeblendet**
+1. Über **"+ Anfrage erstellen"** einen Beitrag anlegen, dieser erscheint dann unter "Anfragen".
+2. Unter **"Meine Beiträge"** auf **"Als erledigt markieren"** klicken.
+3. Zurück zu **"Anfragen"** und dieser Beitrag wird nicht mehr angezeigt.
+
+**5. Nur das eigene Wohnheim**
+1. In einem neuen Browserfenster mit einem Account aus einem anderen Wohnheim einloggen.
+2. Die Beiträge aus Schritt 2 sind dort nicht sichtbar.
+
+**6. Kontaktaufnahme**
+1. Als Test-Account 2 (muss aber das selbe Wohnheim sein!) bei einem Beitrag von Account 1 auf **"Jetzt chatten"** klicken
+2. Weiterleitung in den Chat mit der Ersteller\*in
+
+### Proof of Ownership
 
 | Activities | Proof, e.g., git commits | Sources used | 
 | :-- | :-- | :-- |
@@ -61,23 +93,21 @@ Next, provide a **step-by-step walkthrough** of owned vertical feature(s) that e
 ### Other Activities
 | Activities | Proof, e.g., git commits | Sources used |
 | :-- | :-- | :-- |
-| Statische Seiten Über uns, Community Richtlinien| [3a3accf](https://github.com/aylinRsl/FSWD-Team3/commit/3a3accf57a0a7023c2fb0f58d311a7bb83403f0b) | datenschutz.html|
+| Statische Seiten Über uns, Community Richtlinien| [3a3accf](https://github.com/aylinRsl/FSWD-Team3/commit/3a3accf57a0a7023c2fb0f58d311a7bb83403f0b) | Aufbau von datenschutz.html übernommen|
 |Einzelinterview mit Aron geführt| [7954705](https://github.com/aylinRsl/FSWD-Team3/commit/7954705958f8b325850fd6d6e9824eeac57eb86f) | |
 |Delete .DS_Store| [1e79524](https://github.com/aylinRsl/FSWD-Team3/commit/1e7952429f9f97df81b087ac9b49d4f7cf89c21f) | |
 |DS_Store in gitignore hinzufügen| [8ad329e](https://github.com/aylinRsl/FSWD-Team3/commit/8ad329e5d56c593a4d8f5a4da43fcacd0a92030e) | |
 |Create Tables vervollständigt + Datenbankanbindung angefangen| [c08019a](https://github.com/aylinRsl/FSWD-Team3/commit/c08019a6ba3e497b8f89213034afa9f98bcdd7b5) | [FSWD-Notebook](https://hwrberlin.github.io/fswd/), [Flask-Dokumentation](https://flask.palletsprojects.com/en/stable/tutorial/database/)|
 |Datenbankanbindung, app.py & database.py vervollständigt| [d629045](https://github.com/aylinRsl/FSWD-Team3/commit/d6290450aa7b51bfc1098f744e4cf9a76300319a) | [FSWD-Notebook](https://hwrberlin.github.io/fswd/), Siehe KI-Verzeichnis 02|
 |Logo hinzugefügt| [3750743](https://github.com/aylinRsl/FSWD-Team3/commit/3750743c29e1724e675e576b21b82ceae56a1a3a) | Siehe KI-Verzeichnis 05|
-|Navigationbar im Master Layout angepasst| [046ec37](https://github.com/aylinRsl/FSWD-Team3/commit/046ec37580ac2f65b855d26fb654352f7d7b619b) |[Bootstrap Dokumentation](https://getbootstrap.com/docs/5.2/getting-started/introduction/)|
-|CSS-Gestaltung des Master-Layouts| [4c828f5](https://github.com/aylinRsl/FSWD-Team3/commit/4c828f52d35f107713354477c29f8092a7b9b3f3) |[FSWD-Notebook](https://hwrberlin.github.io/fswd/), siehe KI Verzeichnis 01|
+|Erstellung des Master- Layout `/layout.html` Navigationbar angepasst| [046ec37](https://github.com/aylinRsl/FSWD-Team3/commit/046ec37580ac2f65b855d26fb654352f7d7b619b) |[Bootstrap Dokumentation](https://getbootstrap.com/docs/5.2/getting-started/introduction/)|
+|Erstellung des Master- Layout `/layout.html` CSS-Gestaltung| [4c828f5](https://github.com/aylinRsl/FSWD-Team3/commit/4c828f52d35f107713354477c29f8092a7b9b3f3) |[FSWD-Notebook](https://hwrberlin.github.io/fswd/), siehe KI Verzeichnis 01|
 |Erstellung der Homepage| [1d91032](https://github.com/aylinRsl/FSWD-Team3/commit/1d9103226c214db7ce0ec69e35bc1b3a0cdc0fd0) |[FSWD-Notebook](https://hwrberlin.github.io/fswd/), [Bootstrap Dokumentation](https://getbootstrap.com/docs/5.2/getting-started/introduction/), siehe KI Verzeichnis 04, 06|
 
-
+--- 
 ## Portfolio Ownership
 
 I owned Portfolio **B** in our **4-person** team.
-
-**In addition**, supply ample proof of ownership, primarily through work diary entries, git commit traces, and other useful artifacts. Maintain a table like this.
 
 | Portfolio Task | Proof |
 | :-- | :-- | 

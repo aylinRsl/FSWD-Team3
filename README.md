@@ -100,7 +100,6 @@ Wohnheim-Codes für eine eigene Registrierung (Projektkontext, keine echten Code
 | Oberfeldstraße (Victor Jara) | Ober-ahWJ-4rTd |
 | Wassertorplatz | Wass-4FkV-m9tT |
 | Haus Unger | Unge-0Yww-RZHA |
-| :-- | :-- |
 
 ## Usage (Happy Path)
 
