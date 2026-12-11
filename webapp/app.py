@@ -135,7 +135,7 @@ def anfrage():
                        post.created_at,
                        post.author_id,
                        category.name as category_name,
-                       user_username
+                       user.username
                     FROM post
                     JOIN category ON post.category_id = category.id
                     JOIN user ON post.author_id = user.id

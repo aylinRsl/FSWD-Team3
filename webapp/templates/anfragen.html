@@ -59,7 +59,7 @@
             {%else %}
               Ich biete an
         {%endif%}
-           · {{post.name}}
+           · {{post.category_name}}
            · {{post['created_at'].strftime('%d.%m.%Y') }}
           </p>
 
@@ -72,7 +72,9 @@
         {%endif%}
     <div class="border-top pt-3 d-flex justify-content-between align-items-center kategorien">
         <p class="mb-0"> {{post.username}}</p>
+     <!-- {%if post.author_id != g.user['id']%} -->
         <a href="{{ url_for('start_chat', post_id=post['id']) }}"> Jetzt chatten</a>
+      <!--  {% endif %} -->
     </div>
      </div>
     </div>
