@@ -125,7 +125,17 @@ def logout():
 def anfrage():
     db_con = database.get_db()
   
-    sql_query =""" SELECT * 
+    sql_query =""" SELECT 
+                       post.id,
+                       post.title,
+                       post.description,
+                       post.type,
+                       post.reward_type,
+                       post.reward_note,
+                       post.created_at,
+                       post.author_id,
+                       category.name as category_name,
+                       user_username
                     FROM post
                     JOIN category ON post.category_id = category.id
                     JOIN user ON post.author_id = user.id
