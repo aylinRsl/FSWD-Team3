@@ -235,8 +235,12 @@ def profile():
 @app.route('/delete-account', methods=['POST'])
 @login_required
 def delete_account():
+    if request.form.get('confirm_delete') != 'yes':
+        flash('Bitte bestätige zuerst die Kontoanonymisierung.', 'warning')
+        return redirect(url_for('profile'))
+    
     user_id = g.user['id']
-    database.anonymize_user(user_id)
+    database.delete_user(user_id)
     session.clear()
 
     flash('Dein Konto wurde erfolgreich gelöscht.', 'success')

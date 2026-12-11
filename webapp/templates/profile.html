@@ -66,12 +66,26 @@
 
      <div class="profile-delete-section">
         <hr>
-        <form action="{{ url_for('delete_account') }}" method="POST"
-            onsubmit="return confirm('Möchtest du dein Konto wirklich löschen? Diese Aktion kann nicht rückgängig gemacht werden.');">
-            <button type="submit" class="btn btn-danger">
-                Konto löschen
-            </button>
-        </form>
+            <form action="{{ url_for('delete_account') }}" method="POST">
+                <div class="form-check mb-3">
+                    <input
+                        class="form-check-input"
+                        type="checkbox"
+                        name="confirm_delete"
+                        value="yes"
+                        id="confirm_delete"
+                        required
+                    >
+
+                    <label class="form-check-label" for="confirm_delete">
+                        Ich möchte mein Konto unwiderruflich löschen.
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-danger">
+                    Konto löschen
+                </button>
+            </form>
     </div>
 
 </div>
