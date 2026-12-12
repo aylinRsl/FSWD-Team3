@@ -97,16 +97,16 @@ Ich habe das Feature "Anfragenübersicht und Filterung" vertikal von der DB bis 
 | Activities | Proof, e.g., git commits | Sources used |
 | :-- | :-- | :-- |
 | Statische Seiten Über uns, Community Richtlinien| [3a3accf](https://github.com/aylinRsl/FSWD-Team3/commit/3a3accf57a0a7023c2fb0f58d311a7bb83403f0b) | Aufbau von datenschutz.html übernommen|
-|Einzelinterview mit Aron geführt| [7954705](https://github.com/aylinRsl/FSWD-Team3/commit/7954705958f8b325850fd6d6e9824eeac57eb86f) | |
-|Delete .DS_Store| [1e79524](https://github.com/aylinRsl/FSWD-Team3/commit/1e7952429f9f97df81b087ac9b49d4f7cf89c21f) | |
-|DS_Store in gitignore hinzufügen| [8ad329e](https://github.com/aylinRsl/FSWD-Team3/commit/8ad329e5d56c593a4d8f5a4da43fcacd0a92030e) | |
+|Einzelinterview mit Aron geführt| [7954705](https://github.com/aylinRsl/FSWD-Team3/commit/7954705958f8b325850fd6d6e9824eeac57eb86f) | -|
+|Delete .DS_Store| [1e79524](https://github.com/aylinRsl/FSWD-Team3/commit/1e7952429f9f97df81b087ac9b49d4f7cf89c21f) | -|
+|DS_Store in gitignore hinzufügen| [8ad329e](https://github.com/aylinRsl/FSWD-Team3/commit/8ad329e5d56c593a4d8f5a4da43fcacd0a92030e) | -|
 |Create Tables vervollständigt + Datenbankanbindung angefangen| [c08019a](https://github.com/aylinRsl/FSWD-Team3/commit/c08019a6ba3e497b8f89213034afa9f98bcdd7b5) | [FSWD-Notebook](https://hwrberlin.github.io/fswd/), [Flask-Dokumentation](https://flask.palletsprojects.com/en/stable/tutorial/database/)|
 |Datenbankanbindung, app.py & database.py vervollständigt| [d629045](https://github.com/aylinRsl/FSWD-Team3/commit/d6290450aa7b51bfc1098f744e4cf9a76300319a) | [FSWD-Notebook](https://hwrberlin.github.io/fswd/), Siehe KI-Verzeichnis 02|
 |Logo hinzugefügt| [3750743](https://github.com/aylinRsl/FSWD-Team3/commit/3750743c29e1724e675e576b21b82ceae56a1a3a) | Siehe KI-Verzeichnis 05|
 |Erstellung des Master- Layout `/layout.html` Navigationbar angepasst| [046ec37](https://github.com/aylinRsl/FSWD-Team3/commit/046ec37580ac2f65b855d26fb654352f7d7b619b) |[Bootstrap Dokumentation](https://getbootstrap.com/docs/5.2/getting-started/introduction/)|
 |Erstellung des Master- Layout `/layout.html` CSS-Gestaltung| [4c828f5](https://github.com/aylinRsl/FSWD-Team3/commit/4c828f52d35f107713354477c29f8092a7b9b3f3) |[FSWD-Notebook](https://hwrberlin.github.io/fswd/), siehe KI Verzeichnis 01|
 |Erstellung der Homepage| [1d91032](https://github.com/aylinRsl/FSWD-Team3/commit/1d9103226c214db7ce0ec69e35bc1b3a0cdc0fd0) |[FSWD-Notebook](https://hwrberlin.github.io/fswd/), [Bootstrap Dokumentation](https://getbootstrap.com/docs/5.2/getting-started/introduction/), siehe KI Verzeichnis 04, 06|
-|Nutzertest mit einer Person, die die Anwendung zuvor nicht kannte. Auch Nutzerfeedback wurde dokumentiert| [Nutzertest](../product-discovery/04-tests.md) |
+|Nutzertest mit einer Person, die die Anwendung zuvor nicht kannte. Auch Nutzerfeedback wurde dokumentiert| [Nutzertest](../product-discovery/04-tests.md) |-|
 
 --- 
 ## Portfolio Ownership

@@ -14,6 +14,7 @@ CREATE TABLE user (
     is_verified BOOLEAN NOT NULL DEFAULT 0,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     dormitory_id INTEGER NOT NULL,
+    status Text NOT NULL DEFAULT 'user',
     FOREIGN KEY (dormitory_id) REFERENCES dormitory (id)
 );
 
