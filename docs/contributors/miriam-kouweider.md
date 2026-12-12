@@ -36,7 +36,7 @@ Mir ist weiterhin bewusst, dass ich, sofern ich zur Erstellung dieser Arbeit KI-
 
 ## Vertical Feature Ownership
 
-Ich habe das Feature "Anfragenübersicht und Filterung" vertikal von der DB bis ins Frontend umgesetzt. Angemeldete Angemeldete Bewohner\*innen können alle offenen Anfragen und Angebote ihres eigenen Wohnheims einsehen, diese nach vorgegebenen Kategorien filtern und über die Anfragenübersicht Kontakt zu den Ersteller\*innen aufnehmen.
+Ich habe das Feature "Anfragenübersicht und Filterung" vertikal von der DB bis ins Frontend umgesetzt. Angemeldete Bewohner\*innen können alle offenen Anfragen und Angebote ihres eigenen Wohnheims einsehen, diese nach vorgegebenen Kategorien filtern und über die Anfragenübersicht Kontakt zu den Ersteller\*innen aufnehmen.
 
 - **Datenbank:** Abruf der Beiträge aus der Tabelle `/post` mithilfe von SQL. Tabellen `/category`, `/user` werden über Joins verkünpft, damit werden die zugehörigen Kategorien und Benutzernamen abgerufen.
 - **Backend:** Implementierung der Route `/anfragen` in `/app.py`. Abruf der passenden Beiträge aus der Datenbank und Übergabe dieser an das HTML-Template.
@@ -44,37 +44,42 @@ Ich habe das Feature "Anfragenübersicht und Filterung" vertikal von der DB bis 
 - **Frontend:** Erstellung des Templates `/anfragen.html`. Dynamische Darstellung der Beiträge mittels Jinja, Unterscheidung zwischen Anfragen und Angeboten, Anzeige der Gegenleistung und des Erstellungsdatums.
 - **UI-Gestaltung:** Erstellung des Templates `/anfragen.html` und `/layout.html`(diente als Grundlage für alle Seiten). Gestaltung der Beitragskarten und Kategorienavigation mittels Bootstrap und CSS, dynamische Hervorhebung der ausgewählten Kategorie, Anzeige eines Hinweises bei fehlenden Beiträgen sowie Einbindung der Kontaktaufnahme über den Chat.
 
+
 ### Walkthrough
 **Voraussetzung:** App läuft lokal (siehe [README](../../README.md#setup))
 
 **1. Zugriffsschutz**
 1. Ohne Login `http://127.0.0.1:5000/anfragen` aufrufen
-2. Weiterleitung zum Login mit der Meldung "Bitte zuerst einloggen".
+2. Weiterleitung zum Login  mit der Meldung "Bitte zuerst einloggen".
 
 **2. Übersicht des eigenen Wohnheims**
-1. Mit Test-Account 1 einloggen und in der Navigation auf **"Anfragen"** klicken.
+1. Mit Test-Account 1 [siehe Testzugänge](../../README.md) einloggen und in der Navigation auf **"Anfragen"** klicken.
 2. Es erscheinen alle offenen Anfragen ("Ich suche") und Angebote ("Ich biete an") aus dem eigenen Wohnheim, die neusten werden als erstes angezeigt. 
-3. Jede Beitragskarte zeigt Titel, Art, Kategorie, Datum, Beschreibung, ggf. Gegenleistung und den Username der Ersteller\*in und über **"Jetzt chatten"* kann direkt mit dem jeweiligen Ersteller\*in Kontakt aufnehmen.
-4. Falls es noch keine Beiträge gibt, erscheint der Hinweis "Es gibt noch keine Beiträge."
+3. Jede Beitragskarte zeigt Titel, Art, Kategorie, Datum, Beschreibung, ggf. Gegenleistung und den Username der Ersteller\*in und über **"Jetzt chatten"** kann man direkt mit der jeweiligen Ersteller\*in Kontakt aufnehmen. Bei eigenen Beiträgen wird **"Jetzt chatten"** ausgeblendet.
 
 **3. Filter nach Kategorie**
-1. Auf **"Tools & Skills"** klicken
+1. Auf **"Tools & Skills"** klicken.
 2. Nur Beiträge dieser Kategorie werden angezeigt, der Button wird dunkelgrün hervorgehoben. Die URL lautet `anfragen?kategorie=Tools+%26+Skills`.
 3. Falls es noch keine Beiträge in der Kategroie gibt, gibt es den Hinweis "Es gibt noch keine Beiträge."
-4. Auf **"Alle"** klicken für vollständige Übersicht, damit wird der zuvorgige Kategorienfilter zurückgesetzt.
+4. Auf **"Alle"** klicken für die vollständige Übersicht, damit wird der vorherige Kategorienfilter zurückgesetzt.
 
-**4. Erledigte Beiträge werden ausgeblendet**
-1. Über **"+ Anfrage erstellen"** einen Beitrag anlegen, dieser erscheint dann unter "Anfragen".
-2. Unter **"Meine Beiträge"** auf **"Als erledigt markieren"** klicken.
-3. Zurück zu **"Anfragen"** und dieser Beitrag wird nicht mehr angezeigt.
+**4. Beitrag erstellen**
+1. Über **"+ Anfrage erstellen"** einen Beitrag in **"Tools & Skills"** anlegen.
+2. Der Beitrag steht unster **"Anfragen"** ganz oben.
 
-**5. Nur das eigene Wohnheim**
-1. In einem neuen Browserfenster mit einem Account aus einem anderen Wohnheim einloggen.
-2. Die Beiträge aus Schritt 2 sind dort nicht sichtbar.
+**5. Kontaktaufnahme**
+1. In einem neuen privaten Browserfenster mit Test-Account 2 [siehe Testzugänge](../../README.md) einloggen und unter **"Anfragen"** beim Beitrag aus Schritt 4 **"Jetzt chatten"** klicken. Der Account befindet sich im selben Wohnheim.
+2. Der Chat mit Test-Account 1 öffnet sich.
 
-**6. Kontaktaufnahme**
-1. Als Test-Account 2 (muss aber dasselbe Wohnheim sein!) bei einem Beitrag von Account 1 auf **"Jetzt chatten"** klicken
-2. Weiterleitung in den Chat mit der Ersteller\*in
+**6. Nur das eigene Wohnheim sichtbar**
+1. Du kannst dich dich aus dem Browser aus Schritt 5 abmelden, nun mit einem Account aus einem anderen Wohnheim einloggen, Testzugang dafür ist freiwählbar [siehe Testzugänge](../../README.md)
+2. Der Beitrag aus Schritt 4 ist dort nicht sichtbar.
+
+**7. Erledigte Beiträge werden ausgeblendet**
+1. Im Test-Account 1 unter **"Meine Beiträge"** auf **"Als erledigt markieren"** klicken.
+2. Zurück zu **"Anfragen"** und dieser Beitrag wird nicht mehr angezeigt.
+
+
 
 ### Proof of Ownership
 
@@ -87,7 +92,9 @@ Ich habe das Feature "Anfragenübersicht und Filterung" vertikal von der DB bis 
 |Filterlogik, Anpassung der SQL-Query, Kategorienlinks|[d28c171](https://github.com/aylinRsl/FSWD-Team3/commit/d28c171e7dfbc1561b8ffb6c78bb59af9145cb33) |[Filterlogik](https://www.hintstoday.com/flask-fastapi-minimal-javascript-web-app-development/6/), [Bootstrap Dokumentation](https://getbootstrap.com/docs/5.2/getting-started/introduction/), siehe KI-Verzeichnis 03, 07|
 |SQL-Query optimiert, genaue Spalten im Select ausgewählt |[9b28da7](https://github.com/aylinRsl/FSWD-Team3/commit/9b28da7c5e23261bc191b72036ef23247a9dd0c4)| -| 
 |Fehlerbehebung in der SQL-Abfrage,`/anfragen.html` anpassen, aufgefallen während eines Nutzertests |[bbae42c](https://github.com/aylinRsl/FSWD-Team3/commit/bbae42cf387b7d426acd06c5d25b7d6e70845281)| -| 
-|"Jetzt chatten" bei eigenen Beiträgen ausblenden, aufgrund von Nutzerfeedback|[be51661](https://github.com/aylinRsl/FSWD-Team3/commit/be51661e1a207b31ae75ce35eb09d38d8a2e7812)| -| 
+|"Jetzt chatten" bei eigenen Beiträgen ausblenden, aufgrund von Nutzerfeedback|[be51661](https://github.com/aylinRsl/FSWD-Team3/commit/be51661e1a207b31ae75ce35eb09d38d8a2e7812), [Nutzertest](../product-discovery/04-tests.md)| -|
+|Kategorien dynamisch aus der Datenbank laden|[39f9f75](https://github.com/aylinRsl/FSWD-Team3/commit/39f9f7521beef593c3e65f4154059d8878712581)| -| 
+
 
 
 **Anmerkung:** Das [FSWD-Notebook](https://hwrberlin.github.io/fswd/) diente als Grundlage für alle Schritte. Zusätzlich verwendete Quellen sind in der jeweiligen Tabellenzeile aufgeführt.
@@ -106,8 +113,7 @@ Ich habe das Feature "Anfragenübersicht und Filterung" vertikal von der DB bis 
 |Erstellung des Master- Layout `/layout.html` Navigationbar angepasst| [046ec37](https://github.com/aylinRsl/FSWD-Team3/commit/046ec37580ac2f65b855d26fb654352f7d7b619b) |[Bootstrap Dokumentation](https://getbootstrap.com/docs/5.2/getting-started/introduction/)|
 |Erstellung des Master- Layout `/layout.html` CSS-Gestaltung| [4c828f5](https://github.com/aylinRsl/FSWD-Team3/commit/4c828f52d35f107713354477c29f8092a7b9b3f3) |[FSWD-Notebook](https://hwrberlin.github.io/fswd/), siehe KI Verzeichnis 01|
 |Erstellung der Homepage| [1d91032](https://github.com/aylinRsl/FSWD-Team3/commit/1d9103226c214db7ce0ec69e35bc1b3a0cdc0fd0) |[FSWD-Notebook](https://hwrberlin.github.io/fswd/), [Bootstrap Dokumentation](https://getbootstrap.com/docs/5.2/getting-started/introduction/), siehe KI Verzeichnis 04, 06|
-|Nutzertest mit einer Person, die die Anwendung zuvor nicht kannte. Auch Nutzerfeedback wurde dokumentiert| [Nutzertest](../product-discovery/04-tests.md) |-|
-
+|Anpassung der Schriftgrößen in 'style.css' aufgrund von Nutzerfeedback| [Nutzertest](../product-discovery/04-tests.md), [d53a13e](https://github.com/aylinRsl/FSWD-Team3/commit/d53a13efec1688bc8d060cf19809b4c986bda11d) |-|
 --- 
 ## Portfolio Ownership
 
@@ -121,7 +127,6 @@ I owned Portfolio **B** in our **4-person** team.
 |ToDos festgelegt | [ebedd97](https://github.com/aylinRsl/FSWD-Team3/commit/ebedd9735b1bc270f790ac928e01df8e2709515d) |
 |Technischen Umfang festgelegt: bei Plain SQL bleiben, kein Umstieg auf SQLAlchemy, um keine zusätzliche Technologie einzuführen | [f594f71](https://github.com/aylinRsl/FSWD-Team3/commit/f594f711962223773148ae0c731b448092c37ce8), [DD 02](../design-decisions/MiriamK/dd-02.md) |
 |Doch für eine öffentliche Startseite entschieden  | [1d91032](https://github.com/aylinRsl/FSWD-Team3/commit/1d9103226c214db7ce0ec69e35bc1b3a0cdc0fd0), [DD 03](../design-decisions/MiriamK/dd-03.md)|
-| Maintain discovery evidence | *01.11.:* I reminded everybody to upload their discovery evidence |
 |Entscheidung für eine separate Startseite durch positives Nutzerfeedback gestützt | [Nutzertest](../product-discovery/04-tests.md)|[03: Einführung der Startseite vor dem Login](../design-decisions/MiriamK/dd-03.md) |
 |Potenzielle Erweiterung für die Zukunft durch einer "Passwort vergessen" Funktion anhand von Nutzerfeedback (Übersteigt unser App Scope)|[Nutzertest](../product-discovery/04-tests.md) |
 |**Data Integration**| |
@@ -134,7 +139,8 @@ I owned Portfolio **B** in our **4-person** team.
 |JOINs auf `category` und `user` (Kategorie, Ersteller, Gegenleistung in Anfragen) | [e73572e](https://github.com/aylinRsl/FSWD-Team3/commit/e73572e) |
 |Testdaten in die SQLite-Datenbank eingepflegt | [f594f71](https://github.com/aylinRsl/FSWD-Team3/commit/f594f71), [7ecdcde](https://github.com/aylinRsl/FSWD-Team3/commit/7ecdcde) |
 |SQL-Query optimiert, nur die benötigten Spalten aus `post`, `category` und `user` ausgewählt| [9b28da7](https://github.com/aylinRsl/FSWD-Team3/commit/9b28da7c5e23261bc191b72036ef23247a9dd0c4) |
-|`drop_tables.sql` an  `create_tables` angepasst, um eine fehlerfreie Neuinitialisierung der DB zu ermöglichen| [cc4b4a3](https://github.com/aylinRsl/FSWD-Team3/commit/2046146c1157640f0496d35bfa4f749f196a4342) |
+|`drop_tables.sql` an  `create_tables` angepasst, um eine fehlerfreie Neuinitialisierung der DB zu ermöglichen| [2046146](https://github.com/aylinRsl/FSWD-Team3/commit/2046146c1157640f0496d35bfa4f749f196a4342) |
+|Tabelle `user` in `create_tables.sql` um das Attribut `status` erweitert | [6e4170d](https://github.com/aylinRsl/FSWD-Team3/commit/6e4170d53929c138279f5b3e510919f7827f7063) |
 ---
 
 ## Design Decisions that I led

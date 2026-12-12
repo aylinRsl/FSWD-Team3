@@ -4,7 +4,6 @@ CREATE TABLE dormitory (
     verification_code TEXT NOT NULL
 );
 
---TODO: to discuss user role as admin or user
 CREATE TABLE user (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     username TEXT NOT NULL UNIQUE,
@@ -38,15 +37,6 @@ CREATE TABLE post (
     FOREIGN KEY (author_id) REFERENCES user(id) ON DELETE CASCADE,
     FOREIGN KEY (dormitory_id) REFERENCES dormitory (id),
     FOREIGN KEY (category_id) REFERENCES category (id)
-);
-
-CREATE TABLE post_helper (
-    post_id INTEGER NOT NULL,
-    user_id INTEGER NOT NULL,
-    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    PRIMARY KEY (post_id, user_id),
-    FOREIGN KEY (post_id) REFERENCES post (id) ON DELETE CASCADE,
-    FOREIGN KEY (user_id) REFERENCES user (id) ON DELETE CASCADE  
 );
 
 CREATE TABLE message (
