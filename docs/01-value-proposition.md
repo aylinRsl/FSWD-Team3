@@ -52,7 +52,7 @@ Hilfsbereite Personen sehen auf der Plattform, wo Hilfe gebraucht wird, und sie 
 
 ## Happy Paths
 
-> (TODO Screenshots ergänzen!)
+> (TODO Screenshots ergänzen!) ?
 
 ### Demand-Side Happy Path
 
@@ -74,4 +74,4 @@ Hilfsbereite Personen sehen auf der Plattform, wo Hilfe gebraucht wird, und sie 
 
 ## Initial Target Scope (as per Assignment)
 
-[Include your visual scoping of the web app (e.g., UI screens scribbles), as elaborated for your Assignment at start of the project.]
+<img src="assets/UI-Design/Ui-DesignKomplett.png" width="70%">
