@@ -124,7 +124,6 @@ I owned Portfolio **B** in our **4-person** team.
 | Maintain discovery evidence | *01.11.:* I reminded everybody to upload their discovery evidence |
 |Entscheidung für eine separate Startseite durch positives Nutzerfeedback gestützt | [Nutzertest](../product-discovery/04-tests.md)|[03: Einführung der Startseite vor dem Login](../design-decisions/MiriamK/dd-03.md) |
 |Potenzielle Erweiterung für die Zukunft durch einer "Passwort vergessen" Funktion anhand von Nutzerfeedback (Übersteigt unser App Scope)|[Nutzertest](../product-discovery/04-tests.md) |
-<br>
 |**Data Integration**| |
 | Projekt-Setup (venv, Flask) eingerichtet | [225830f](https://github.com/aylinRsl/FSWD-Team3/commit/225830fd8dd825cb8f98072aa3a1d55fb0716eac) |
 | `database.py` erstellt, `create_tables.sql` vervollständigt | [c08019a](https://github.com/aylinRsl/FSWD-Team3/commit/c08019a6ba3e497b8f89213034afa9f98bcdd7b5) |
