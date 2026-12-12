@@ -154,7 +154,9 @@ def anfrage():
 
     posts = db_con.execute(sql_query, parameter).fetchall()
 
-    return render_template('anfragen.html', posts=posts, kategorie= kategorie)
+    categories = db_con.execute('SELECT name FROM category ORDER By name').fetchall()
+
+    return render_template('anfragen.html', posts=posts, kategorie= kategorie, categories= categories)
 
 @app.route('/chat')
 @login_required

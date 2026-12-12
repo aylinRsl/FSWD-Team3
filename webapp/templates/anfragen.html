@@ -9,39 +9,20 @@
     Was gerade in deinem Wohnheim gesucht und angeboten wird.
 </p>
 
-<!-- Filtern mit Kategorien, kann sich noch ändern-->
+<!-- Kategorien dynamisch laden-->
 
 <div class="d-flex flex-wrap gap-2 mb-4 kategorien">
     <a href="{{ url_for('anfrage') }}"
        class="{{ 'active' if not kategorie else '' }}">
        Alle
     </a>
-    <a href="{{ url_for('anfrage', kategorie='Alltag & Unterstützung') }}"
-       class="{{ 'active' if kategorie == 'Alltag & Unterstützung' else '' }}">
-        Alltag &amp; Unterstützung
+    {% for category in categories %}
+    <a href="{{ url_for('anfrage', kategorie=category['name']) }}"
+       class="{{ 'active' if kategorie == category['name'] else '' }}">
+      {{ category['name']}}
     </a>
-    <a href="{{ url_for('anfrage', kategorie= 'Lernen & Nachhilfe') }}"
-        class="{{ 'active' if kategorie == 'Lernen & Nachhilfe' else '' }}">
-        Lernen &amp; Nachhilfe
-    </a>
-    <a href= "{{ url_for('anfrage', kategorie= 'Wohnen & WG') }}"
-        class="{{ 'active' if kategorie == 'Wohnen & WG' else '' }}">
-     Wohnen &amp; WG
-     </a>
-    <a href= "{{ url_for('anfrage', kategorie= 'Fundsachen') }}"
-        class="{{ 'active' if kategorie == 'Fundsachen' else '' }}">
-        Fundsachen
-    </a>
-    <a href= "{{ url_for('anfrage', kategorie= 'Tools & Skills') }}"
-        class="{{ 'active' if kategorie == 'Tools & Skills' else '' }}">
-        Tools &amp; Skills
-    </a>
-    <a href="{{ url_for('anfrage', kategorie= 'Sonstiges') }}"
-     class="{{ 'active' if kategorie == 'Sonstiges' else '' }}">
-        Sonstiges
-    </a>
+   {%endfor%}
 </div>
-
 
 <!-- Beitragskasten erstellen, Schleife -->
 {%if not posts %}
@@ -82,3 +63,4 @@
 
 </div>
 {%endblock content%}
+
