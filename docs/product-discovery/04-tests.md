@@ -5,34 +5,63 @@
 ## Testvorgehen
 
 - **Datum:** 11.12.2026
-- **Durchführende Person:** Miriam K
+- **Durchführende Person:** Miriam K.
 - **Was wurde getestet:** Funktion, Benutzerfreundlichkeit und ob alle Kernfunktionen funktionieren. 
-- **Mit wem:** Liyan K (fachfremde Person ohne Vorkenntnisse über das Projekt). Dadurch soll überprüft werden, ob die Anwendung auch für Personen, die sie zum ersten Mal nutzen, verständlich und intuitiv bedienbar ist.
+- **Mit wem:** Mohammed K. (fachfremde Person ohne Vorkenntnisse über das Projekt, verfügt über eine der er zugelassenen Uni-E-Mails). Dadurch soll überprüft werden, ob die Anwendung auch für Personen, die sie zum ersten Mal nutzen, verständlich und intuitiv bedienbar ist. 
 
-- **Aufgaben:**
+<br>
+
+**Aufgaben:**
 1. Registriere dich mit deiner Uni Email und dem Wohnheim-Code.
-2. Erstelle eine Anfrage, z.B. "Suche Bohrmaschine"
-3. Öffne die Anfragenübersicht
-4. Filtere deine Anfrage nach deiner Kategorie
-5. Probiere eine andere Kategorie aus, um die Anwendung zu überprüfen
-6. Suche eine Anfrage und schreibe der Person.
+2. Erstelle eine Anfrage, z.B. "Suche Bohrmaschine".
+3. Öffne die Anfragenübersicht.
+4. Filtere deine Beiträge nach deiner ausgewählten Kategorie.
+5. Probiere eine andere Kategorie aus, um die Anwendung zu überprüfen.
+6. Suche eine Anfrage und schreibe der Person. 
 7. Bearbeite deine Anfrage, überprüfe ob sie sich verändert hat.
-8. Markiere deine Anfrage als Erledigt.
+8. Markiere deine Anfrage als erledigt.
 9. Überprüfe ob deine Anzeige wirklich nicht mehr angezeigt wird. 
 
+<br>
 
 ## Ergebnisse
 
 | Aufgabe | Erwartetes Ergebnis |Beobachtung/ Feedback | Änderung daraufhin |
 | --- | --- | --- | --- |
-| Registrieren | [TODO] | [TODO] | [TODO] |
-| Anfrage erstellen | [TODO] | [TODO] | [TODO] |
-| Anfragenübersicht aufrufen | [TODO] | [TODO] |[TODO] |
-| Beiträge nach Kategorie filtern | [TODO] | [TODO] | [TODO] |
-| Kategoriefilter ändern| [TODO] | [TODO] | [TODO] |
-| Mit einer Person chaten | [TODO] | [TODO] | [TODO] |
-| Anfrage bearbeiten | [TODO] | [TODO] | [TODO] |
-| Anfrage als erledigt markieren| [TODO] | [TODO] | [TODO] |
-| Überprüfen ob Anfrage nicht mehr angezeigt wird| [TODO] | [TODO] | [TODO] |
+| Registrieren | Weiterleitung zum Login mit dem Hinweis: "Registrierung erfolgreich. Bitte einloggen." | Funktioniert wie erwartet | keine |
+| Anfrage erstellen | Anfrage wird erfolgreich erstellt| Funktioniert wie erwartet. Der Tester empfand das Formular als sehr übersichtlich und intuitiv. Zitat: "Ich konnte meine Anfrage schnell rausschicken"|keine |
+|Anfragenübersicht aufrufen | Alle offenen Beiträgen des Wohnheims werden angezeigt, auch die neu erstellte Anfrage. |Nach der Fehlerbehebung **(1)** funktioniert die Übersicht wie erwartet. Der Tester empfand die direkte Auswahl der Kategorien als unkomplizeirt, da die Beiträge mit einem einzigen Klick gefiltert werden können, ohne eine Umfangreiche filtermaske ausfüllen zu müssen. Kritik: "Warum kann ich mit mir selbst chatten?" | "Jetzt chatten" bei eigenen Beiträgen ausblenden|
+| Beiträge nach Kategorie filtern | Nur die Beiträge der ausgewählten Kategorie werden angezeigt | Funktioniert wie erwartet. | keine|
+| Kategoriefilter ändern| Der zuvor ersteller Beitrag wird nicht mehr angezeigt und es werden auch nur Beiträge der jeweiligen kategorie angezeigt | Funktioniert wie erwartet| keine|
+| Mit einer Person chatten | Nachricht wird erfolgreich übermittelt| Funktioniert wie erwartet | keine |
+| Anfrage bearbeiten | Veränderungen werden angezeigt |Funktioniert wie erwartet | keine |
+| Anfrage als erledigt markieren| Anfrage wird nicht mehr in der Anfragenübersicht angezeigt |Funktioniert wie erwartet. Besonders positiv empfand der Tester die Funktion, dass man die Anfrage wieder öffnen kann, falls eine Person kurzfristig abspringt, ohne das man nochmal alles neu schreiben muss. Anmerkung: "Als erledigt markieren" eine andere Farbe geben, grau geht etwas unter | Farbauswahl überdenken|
+| Anfragenübesicht erneut aufrufen| Erledigte Anfrage wird nicht mehr angezeigt. | Funktioniert wie erwartet| keine|
+
+<br>
+<br>
+
+**Weitere Anmerkungen**
+
+Der Tester konnte die Anwendung selbständig und ohne Unterstüztung bedienen. Ihm wurde lediglich der Wohnheimcode mitgeteilt und das Wohnheim vorgegeben, in dem bereits Beiträge vorhanden sind. Und wo ich selbst ein Accoutn habe, um die Chatfunktion testen zu können.
+
+<br>
+
+**Positiv aufgefallen** 
+
+Der Tester empfand die Anwendung als intuitiv und leicht verständlich. Durch die Startseite wurde schnell klar, welchen Zweck die Anwendung erfüllt. Die übersichtliche Gestaltung "ohne viel Schnick Schnack" wurde besonders gelobt. Darüber hinaus fand er die Idee der Anwendung sinnvoll.
+
+<br>
+
+**Kritik und Verbesserungsvorschläge** 
+
+1. Die Schrift in der Navigationsleiste und auf der Startseite empfand der Tester als etwas zu klein.
+
+2. Der Tester fragte nach eine "Passwort vergessen" Funktion. Diese Funktion ist bisher nicht Bestandteil des festgelegten App Scope. Die Anwendung könnte jedoch in Zukunft erweitert werden.
+
+<br>
+<br>
+
+**(1)*** Zu Beginn des Nutzertest trat eine Fehlermeldung auf, als der Tester die Anfragenübersicht öffnen wollte. Nach der ersten Korrektur fiel mir auf, dass die Kategoriennamen nicht mehr angezeigt wurden. Beide Fehler waren durch eine kurz vor dem Nutzertest vorgenommene Optimierung der SQL-Abfrage entstanden. Ich hatte die Anwendung vergessen erneut zu prüfen. Die Fehler wurden während des Nutzertests behoben (siehe [bbae42c](https://github.com/aylinRsl/FSWD-Team3/commit/bbae42cf387b7d426acd06c5d25b7d6e70845281))
 
 
