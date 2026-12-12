@@ -156,6 +156,10 @@ def anfrage():
 
     categories = db_con.execute('SELECT name FROM category ORDER By name').fetchall()
 
+    if kategorie and kategorie not in [c['name'] for c in categories]:
+        flash('Diese Kategorie existiert nicht.', 'warning')
+        return redirect(url_for('anfrage'))
+
     return render_template('anfragen.html', posts=posts, kategorie= kategorie, categories= categories)
 
 @app.route('/chat')

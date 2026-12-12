@@ -39,7 +39,7 @@ Mir ist weiterhin bewusst, dass ich, sofern ich zur Erstellung dieser Arbeit KI-
 Ich habe das Feature "Anfragenübersicht und Filterung" vertikal von der DB bis ins Frontend umgesetzt. Angemeldete Bewohner\*innen können alle offenen Anfragen und Angebote ihres eigenen Wohnheims einsehen, diese nach vorgegebenen Kategorien filtern und über die Anfragenübersicht Kontakt zu den Ersteller\*innen aufnehmen.
 
 - **Datenbank:** Abruf der Beiträge aus der Tabelle `/post` mithilfe von SQL. Tabellen `/category`, `/user` werden über Joins verkünpft, damit werden die zugehörigen Kategorien und Benutzernamen abgerufen.
-- **Backend:** Implementierung der Route `/anfragen` in `/app.py`. Abruf der passenden Beiträge aus der Datenbank und Übergabe dieser an das HTML-Template.
+- **Backend:** Implementierung der Route `/anfragen` in `/app.py`. Abruf der passenden Beiträge aus der Datenbank und Übergabe dieser an das HTML-Template. Bei ungültigen Kategorien wird man wieder zur ungefilterten Anfragenübersicht mit Warnung weitergeleitet.
 - **Filterung:** Beschränkung der Beitragsanzeige auf das eigene Wohnheim, Filterung anhand vorgegebener Kategorien, ausblenden abgeschlossener Beiträge. Auch werden die Beiträge chronologisch absteigend sortiert nach Erstellungsdatum.
 - **Frontend:** Erstellung des Templates `/anfragen.html`. Dynamische Darstellung der Beiträge mittels Jinja, Unterscheidung zwischen Anfragen und Angeboten, Anzeige der Gegenleistung und des Erstellungsdatums.
 - **UI-Gestaltung:** Erstellung des Templates `/anfragen.html` und `/layout.html`(diente als Grundlage für alle Seiten). Gestaltung der Beitragskarten und Kategorienavigation mittels Bootstrap und CSS, dynamische Hervorhebung der ausgewählten Kategorie, Anzeige eines Hinweises bei fehlenden Beiträgen sowie Einbindung der Kontaktaufnahme über den Chat.
@@ -62,17 +62,19 @@ Ich habe das Feature "Anfragenübersicht und Filterung" vertikal von der DB bis 
 2. Nur Beiträge dieser Kategorie werden angezeigt, der Button wird dunkelgrün hervorgehoben. Die URL lautet `anfragen?kategorie=Tools+%26+Skills`.
 3. Falls es noch keine Beiträge in der Kategroie gibt, gibt es den Hinweis "Es gibt noch keine Beiträge."
 4. Auf **"Alle"** klicken für die vollständige Übersicht, damit wird der vorherige Kategorienfilter zurückgesetzt.
+5. Manuell eine Kategorie eingeben die nicht existiert, zb. über die URL `127.0.0.1:5000/anfragen?kategorie=Bücher`. 
+6. Die Warnung "Diese Kategorie existiert nicht." erscheint und Nutzer wird zur ungefilterten Anfragenübersicht weitergeleitet.
 
 **4. Beitrag erstellen**
 1. Über **"+ Anfrage erstellen"** einen Beitrag in **"Tools & Skills"** anlegen.
-2. Der Beitrag steht unster **"Anfragen"** ganz oben.
+2. Der Beitrag steht unter **"Anfragen"** ganz oben.
 
 **5. Kontaktaufnahme**
 1. In einem neuen privaten Browserfenster mit Test-Account 2 [siehe Testzugänge](../../README.md) einloggen und unter **"Anfragen"** beim Beitrag aus Schritt 4 **"Jetzt chatten"** klicken. Der Account befindet sich im selben Wohnheim.
 2. Der Chat mit Test-Account 1 öffnet sich.
 
 **6. Nur das eigene Wohnheim sichtbar**
-1. Du kannst dich dich aus dem Browser aus Schritt 5 abmelden, nun mit einem Account aus einem anderen Wohnheim einloggen, Testzugang dafür ist freiwählbar [siehe Testzugänge](../../README.md)
+1. Du kannst dich aus dem Browser aus Schritt 5 abmelden, nun mit einem Account aus einem anderen Wohnheim einloggen, Testzugang dafür ist freiwählbar [siehe Testzugänge](../../README.md)
 2. Der Beitrag aus Schritt 4 ist dort nicht sichtbar.
 
 **7. Erledigte Beiträge werden ausgeblendet**
@@ -93,7 +95,9 @@ Ich habe das Feature "Anfragenübersicht und Filterung" vertikal von der DB bis 
 |SQL-Query optimiert, genaue Spalten im Select ausgewählt |[9b28da7](https://github.com/aylinRsl/FSWD-Team3/commit/9b28da7c5e23261bc191b72036ef23247a9dd0c4)| -| 
 |Fehlerbehebung in der SQL-Abfrage,`/anfragen.html` anpassen, aufgefallen während eines Nutzertests |[bbae42c](https://github.com/aylinRsl/FSWD-Team3/commit/bbae42cf387b7d426acd06c5d25b7d6e70845281)| -| 
 |"Jetzt chatten" bei eigenen Beiträgen ausblenden, aufgrund von Nutzerfeedback|[be51661](https://github.com/aylinRsl/FSWD-Team3/commit/be51661e1a207b31ae75ce35eb09d38d8a2e7812), [Nutzertest](../product-discovery/04-tests.md)| -|
-|Kategorien dynamisch aus der Datenbank laden|[39f9f75](https://github.com/aylinRsl/FSWD-Team3/commit/39f9f7521beef593c3e65f4154059d8878712581)| -| 
+|Kategorien dynamisch aus der Datenbank laden|[39f9f75](https://github.com/aylinRsl/FSWD-Team3/commit/39f9f7521beef593c3e65f4154059d8878712581)| -|
+|Bei ungültige Kategorien Warnung und weiterleitung zur ungefilterten Anfragenübersicht |[-](-)| -| 
+
 
 
 
@@ -112,10 +116,9 @@ Ich habe das Feature "Anfragenübersicht und Filterung" vertikal von der DB bis 
 |Logo hinzugefügt| [3750743](https://github.com/aylinRsl/FSWD-Team3/commit/3750743c29e1724e675e576b21b82ceae56a1a3a) | Siehe KI-Verzeichnis 05|
 |Erstellung des Master- Layout `/layout.html` Navigationbar angepasst| [046ec37](https://github.com/aylinRsl/FSWD-Team3/commit/046ec37580ac2f65b855d26fb654352f7d7b619b) |[Bootstrap Dokumentation](https://getbootstrap.com/docs/5.2/getting-started/introduction/)|
 |Erstellung des Master- Layout `/layout.html` CSS-Gestaltung| [4c828f5](https://github.com/aylinRsl/FSWD-Team3/commit/4c828f52d35f107713354477c29f8092a7b9b3f3) |[FSWD-Notebook](https://hwrberlin.github.io/fswd/), siehe KI Verzeichnis 01|
-|Erstellung der Homepage| [1d91032](https://github.com/aylinRsl/FSWD-Team3/commit/1d9103226c214db7ce0ec69e35bc1b3a0cdc0fd0) |[FSWD-Notebook](https://hwrberlin.github.io/fswd/), [Bootstrap Dokumentation](https://getbootstrap.com/docs/5.2/getting-started/introduction/), siehe KI Verzeichnis 04, 06|
+|Erstellung der Homepage| [1d91032](https://github.com/aylinRsl/FSWD-Team3/commit/1d9103226c214db7ce0ec69e35bc1b3a0cdc0fd0), [-](-) |[FSWD-Notebook](https://hwrberlin.github.io/fswd/), [Bootstrap Dokumentation](https://getbootstrap.com/docs/5.2/getting-started/introduction/), siehe KI Verzeichnis 04, 06|
 |Anpassung der Schriftgrößen in 'style.css' aufgrund von Nutzerfeedback| [Nutzertest](../product-discovery/04-tests.md), [d53a13e](https://github.com/aylinRsl/FSWD-Team3/commit/d53a13efec1688bc8d060cf19809b4c986bda11d) |-|
-|Entfernung der nicht verwendeten Tabelle `post_helper` aus `create_tables.sql` und Aktualisierung von Data-Model auf den aktuellen Implementierungsstand
-|[1baa628](https://github.com/aylinRsl/FSWD-Team3/commit/1baa6285c4b571d1c814e546a7c7be5f156e95e4) |-|
+|Entfernung der nicht verwendeten Tabelle `post_helper` aus `create_tables.sql` und Aktualisierung von Data-Model auf den aktuellen Implementierungsstand|[1baa628](https://github.com/aylinRsl/FSWD-Team3/commit/1baa6285c4b571d1c814e546a7c7be5f156e95e4) |-|
 --- 
 ## Portfolio Ownership
 
@@ -129,7 +132,7 @@ I owned Portfolio **B** in our **4-person** team.
 |ToDos festgelegt | [ebedd97](https://github.com/aylinRsl/FSWD-Team3/commit/ebedd9735b1bc270f790ac928e01df8e2709515d) |
 |Technischen Umfang festgelegt: bei Plain SQL bleiben, kein Umstieg auf SQLAlchemy, um keine zusätzliche Technologie einzuführen | [f594f71](https://github.com/aylinRsl/FSWD-Team3/commit/f594f711962223773148ae0c731b448092c37ce8), [DD 02](../design-decisions/MiriamK/dd-02.md) |
 |Doch für eine öffentliche Startseite entschieden  | [1d91032](https://github.com/aylinRsl/FSWD-Team3/commit/1d9103226c214db7ce0ec69e35bc1b3a0cdc0fd0), [DD 03](../design-decisions/MiriamK/dd-03.md)|
-|Entscheidung für eine separate Startseite durch positives Nutzerfeedback gestützt | [Nutzertest](../product-discovery/04-tests.md)|[03: Einführung der Startseite vor dem Login](../design-decisions/MiriamK/dd-03.md) |
+|Entscheidung für eine separate Startseite durch positives Nutzerfeedback gestützt | [Nutzertest](../product-discovery/04-tests.md), [03: Einführung der Startseite vor dem Login](../design-decisions/MiriamK/dd-03.md) |
 |Potenzielle Erweiterung für die Zukunft durch einer "Passwort vergessen" Funktion anhand von Nutzerfeedback (Übersteigt unser App Scope)|[Nutzertest](../product-discovery/04-tests.md) |
 |**Data Integration**| |
 | Projekt-Setup (venv, Flask) eingerichtet | [225830f](https://github.com/aylinRsl/FSWD-Team3/commit/225830fd8dd825cb8f98072aa3a1d55fb0716eac) |

@@ -21,14 +21,19 @@
                 Frag die Leute aus deinem Wohnheim und lerne dabei deine Nachbarinnen und Nachbarn kennen.
             </p>
 
-             <div class="d-flex flex-wrap gap-2 mt-4">
+            <div class="d-flex flex-wrap gap-2 mt-4">
+    {% if g.user %}
+        <a class="btn btn-startseite text-white" href="{{url_for('anfrage')}}">
+            Zu den Anfragen ➔ 
+        </a>
+    {% else %}
         <a class="btn btn-startseite text-white" href="{{url_for('register')}}">
             Jetzt registrieren ➔ 
         </a>
-
         <a class="btn btn-startseite text-white" href="{{url_for('login')}}">
-            Einloggen
+            Einloggen ➔ 
       </a>
+    {% endif %}
     </div>
  </div>
            <div class="col-lg-5 pt-lg-5">
