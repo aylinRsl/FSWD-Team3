@@ -10,7 +10,7 @@ Mein Ziel ist es, das Modul erfolgreich abzuschließen mit einer sehr guten Note
 
 ### Personal goals
 
-Genauso wichtig wie die Note ist mir auch, die Inhalte wirklich zu verstehen, sodass ich nach Abschluss des Moduls eigenständig eine Website mit Datenbankanbindung entwickeln kann. Dabei möchte ich insbesondere die technischen Zusammenhänge wirklich verstehen, da diese Kentnisse schon bereits bei mir auf der Arbeit eine wichtige Rolle spielen. Außerdem sehe ich das Modul als Chance, ein eigenes GitHub-Portfolio aufzubauen.
+Genauso wichtig wie die Note ist mir auch, die Inhalte wirklich zu verstehen, sodass ich nach Abschluss des Moduls eigenständig eine Website mit Datenbankanbindung entwickeln kann. Dabei möchte ich insbesondere die technischen Zusammenhänge wirklich verstehen, da diese Kenntnisse schon bereits bei mir auf der Arbeit eine wichtige Rolle spielen. Außerdem sehe ich das Modul als Chance, ein eigenes GitHub-Portfolio aufzubauen.
 
 ---
 
@@ -42,7 +42,7 @@ Ich habe das Feature "Anfragenübersicht und Filterung" vertikal von der DB bis 
 - **Backend:** Implementierung der Route `/anfragen` in `/app.py`. Abruf der passenden Beiträge aus der Datenbank und Übergabe dieser an das HTML-Template.
 - **Filterung:** Beschränkung der Beitragsanzeige auf das eigene Wohnheim, Filterung anhand vorgegebener Kategorien, ausblenden abgeschlossener Beiträge. Auch werden die Beiträge chronologisch absteigend sortiert nach Erstellungsdatum.
 - **Frontend:** Erstellung des Templates `/anfragen.html`. Dynamische Darstellung der Beiträge mittels Jinja, Unterscheidung zwischen Anfragen und Angeboten, Anzeige der Gegenleistung und des Erstellungsdatums.
-- **UI-Gestaltung:** Erstellung des Templates `/anfragen.html` und `/layout.html`(diente als Grundlage für alle seiten). Gestaltung der Beitragskarten und Kategorienavigation mittels Bootstrap und CSS, dynamische Hervorhebung der ausgewählten Kategorie, Anzeige eines Hinweises bei fehlenden Beiträgen sowie Einbindung der Kontaktaufnahme über den Chat.
+- **UI-Gestaltung:** Erstellung des Templates `/anfragen.html` und `/layout.html`(diente als Grundlage für alle Seiten). Gestaltung der Beitragskarten und Kategorienavigation mittels Bootstrap und CSS, dynamische Hervorhebung der ausgewählten Kategorie, Anzeige eines Hinweises bei fehlenden Beiträgen sowie Einbindung der Kontaktaufnahme über den Chat.
 
 ### Walkthrough
 **Voraussetzung:** App läuft lokal (siehe [README](../../README.md#setup))
@@ -53,8 +53,8 @@ Ich habe das Feature "Anfragenübersicht und Filterung" vertikal von der DB bis 
 
 **2. Übersicht des eigenen Wohnheims**
 1. Mit Test-Account 1 einloggen und in der Navigation auf **"Anfragen"** klicken.
-2. Es erscheinen alle offemen Anfragen ("Ich suche") und Angebote ("Ich biete an") aus dem eigenen Wohnheim, die neusten werden als erstes angezeigt. 
-3. Jede Beitragskarte zeigt Titel, Art, Kategorie, Datum, Beschreibung, ggf. Gegenleistung und den Username der Ersteller\*in und über **"Jetzt chatten"* kann direkt mit dem jeweiligen Ersteller\*in kontakt aufnehmen.
+2. Es erscheinen alle offenen Anfragen ("Ich suche") und Angebote ("Ich biete an") aus dem eigenen Wohnheim, die neusten werden als erstes angezeigt. 
+3. Jede Beitragskarte zeigt Titel, Art, Kategorie, Datum, Beschreibung, ggf. Gegenleistung und den Username der Ersteller\*in und über **"Jetzt chatten"* kann direkt mit dem jeweiligen Ersteller\*in Kontakt aufnehmen.
 4. Falls es noch keine Beiträge gibt, erscheint der Hinweis "Es gibt noch keine Beiträge."
 
 **3. Filter nach Kategorie**
@@ -73,7 +73,7 @@ Ich habe das Feature "Anfragenübersicht und Filterung" vertikal von der DB bis 
 2. Die Beiträge aus Schritt 2 sind dort nicht sichtbar.
 
 **6. Kontaktaufnahme**
-1. Als Test-Account 2 (muss aber das selbe Wohnheim sein!) bei einem Beitrag von Account 1 auf **"Jetzt chatten"** klicken
+1. Als Test-Account 2 (muss aber dasselbe Wohnheim sein!) bei einem Beitrag von Account 1 auf **"Jetzt chatten"** klicken
 2. Weiterleitung in den Chat mit der Ersteller\*in
 
 ### Proof of Ownership
@@ -82,12 +82,15 @@ Ich habe das Feature "Anfragenübersicht und Filterung" vertikal von der DB bis 
 | :-- | :-- | :-- |
 |HTML-Grundgerüst Anfrageseite (hardcodiert) | [4abe449](https://github.com/aylinRsl/FSWD-Team3/commit/4abe44994770ff727875a3a9cefb3f0895965d1e), [5b44c9](https://github.com/aylinRsl/FSWD-Team3/commit/5b44c9de20db736c68a998a0fdb92eda39e70e1b), [2dcf820](https://github.com/aylinRsl/FSWD-Team3/commit/2dcf820e79a0f58f7674ff12c9c0fd84569cde5b)|[Bootstrap Dokumentation (Card, Flex, Spacing, Borders, Background, Containers)](https://getbootstrap.com/docs/5.2/getting-started/introduction/), [Bootstrap Crash Kurs](https://www.youtube.com/watch?v=Jyvffr3aCp0)|
 |CSS und Hervorhebung der ausgewählten Kategorie | [b41232d](https://github.com/aylinRsl/FSWD-Team3/commit/b41232d76827b5748ec3c388964142887958e493), [b578f38](https://github.com/aylinRsl/FSWD-Team3/commit/b578f389b00151e53465534776e87030130d564f)|[Jinja Dokumentation](https://jinja.palletsprojects.com/en/stable/), siehe KI-Verzeichnis 01|
-|Abruf der Anfragen aus der Datenbank, übergabe an das Template | [13d673d](https://github.com/aylinRsl/FSWD-Team3/commit/13d673d6b287c928251d335f1ad05ca28fb4dd6f)|-|
+|Abruf der Anfragen aus der Datenbank, Übergabe an das Template | [13d673d](https://github.com/aylinRsl/FSWD-Team3/commit/13d673d6b287c928251d335f1ad05ca28fb4dd6f)|-|
 |Abruf der weiteren Daten aus der DB| [e73572e](https://github.com/aylinRsl/FSWD-Team3/commit/e73572ecd8fda69e742930594f2f68a6113eb974) |[Jinja Schleifen und Listen](https://edu.camuka.de/informatik/flask_kurs/flask--03-jinja-schleifen-und-listen/), [Jinja date](https://paradox.helpjuice.com/en_US/integration-center/comprehensive-jinja-date-and-time-format-specifiers)|
-|Filterlogik, anpassung der SQL-Query, Kategorienlinks|[d28c171](https://github.com/aylinRsl/FSWD-Team3/commit/d28c171e7dfbc1561b8ffb6c78bb59af9145cb33) |[Filterlogik](https://www.hintstoday.com/flask-fastapi-minimal-javascript-web-app-development/6/), [Bootstrap Dokumentation](https://getbootstrap.com/docs/5.2/getting-started/introduction/), siehe KI-Verzeichnis 03, 07|
+|Filterlogik, Anpassung der SQL-Query, Kategorienlinks|[d28c171](https://github.com/aylinRsl/FSWD-Team3/commit/d28c171e7dfbc1561b8ffb6c78bb59af9145cb33) |[Filterlogik](https://www.hintstoday.com/flask-fastapi-minimal-javascript-web-app-development/6/), [Bootstrap Dokumentation](https://getbootstrap.com/docs/5.2/getting-started/introduction/), siehe KI-Verzeichnis 03, 07|
+|SQL-Query optimiert, genaue Spalten im Select ausgewählt |[9b28da7](https://github.com/aylinRsl/FSWD-Team3/commit/9b28da7c5e23261bc191b72036ef23247a9dd0c4)| -| 
+|Fehlerbehebung in der SQL-Abfrage,`/anfragen.html` anpassen, aufgefallen während eines Nutzertests |[bbae42c](https://github.com/aylinRsl/FSWD-Team3/commit/bbae42cf387b7d426acd06c5d25b7d6e70845281)| -| 
+|"Jetzt chatten" bei eigenen Beiträgen ausblenden, aufgrund von Nutzerfeedback|[be51661](https://github.com/aylinRsl/FSWD-Team3/commit/be51661e1a207b31ae75ce35eb09d38d8a2e7812)| -| 
 
 
-**Anmerkung:** Das [FSWD-Notebook](https://hwrberlin.github.io/fswd/) diente als grundlage für alle Schritte. Zusätzlich verwendete Quellen sind in der jeweiligen Tabellenzeile aufgeführt.
+**Anmerkung:** Das [FSWD-Notebook](https://hwrberlin.github.io/fswd/) diente als Grundlage für alle Schritte. Zusätzlich verwendete Quellen sind in der jeweiligen Tabellenzeile aufgeführt.
 
 ---
 ### Other Activities
@@ -103,6 +106,7 @@ Ich habe das Feature "Anfragenübersicht und Filterung" vertikal von der DB bis 
 |Erstellung des Master- Layout `/layout.html` Navigationbar angepasst| [046ec37](https://github.com/aylinRsl/FSWD-Team3/commit/046ec37580ac2f65b855d26fb654352f7d7b619b) |[Bootstrap Dokumentation](https://getbootstrap.com/docs/5.2/getting-started/introduction/)|
 |Erstellung des Master- Layout `/layout.html` CSS-Gestaltung| [4c828f5](https://github.com/aylinRsl/FSWD-Team3/commit/4c828f52d35f107713354477c29f8092a7b9b3f3) |[FSWD-Notebook](https://hwrberlin.github.io/fswd/), siehe KI Verzeichnis 01|
 |Erstellung der Homepage| [1d91032](https://github.com/aylinRsl/FSWD-Team3/commit/1d9103226c214db7ce0ec69e35bc1b3a0cdc0fd0) |[FSWD-Notebook](https://hwrberlin.github.io/fswd/), [Bootstrap Dokumentation](https://getbootstrap.com/docs/5.2/getting-started/introduction/), siehe KI Verzeichnis 04, 06|
+|Nutzertest mit einer Person, die die Anwendung zuvor nicht kannte. Auch Nutzerfeedback wurde dokumentiert| [Nutzertest](../product-discovery/04-tests.md) |
 
 --- 
 ## Portfolio Ownership
@@ -118,7 +122,9 @@ I owned Portfolio **B** in our **4-person** team.
 |Technischen Umfang festgelegt: bei Plain SQL bleiben, kein Umstieg auf SQLAlchemy, um keine zusätzliche Technologie einzuführen | [f594f71](https://github.com/aylinRsl/FSWD-Team3/commit/f594f711962223773148ae0c731b448092c37ce8), [DD 02](../design-decisions/MiriamK/dd-02.md) |
 |Doch für eine öffentliche Startseite entschieden  | [1d91032](https://github.com/aylinRsl/FSWD-Team3/commit/1d9103226c214db7ce0ec69e35bc1b3a0cdc0fd0), [DD 03](../design-decisions/MiriamK/dd-03.md)|
 | Maintain discovery evidence | *01.11.:* I reminded everybody to upload their discovery evidence |
-| | *05.11.:* I checked all uploads for completeness |
+|Entscheidung für eine separate Startseite durch positives Nutzerfeedback gestützt | [Nutzertest](../product-discovery/04-tests.md)|[03: Einführung der Startseite vor dem Login](../design-decisions/MiriamK/dd-03.md) |
+|Potenzielle Erweiterung für die Zukunft durch einer "Passwort vergessen" Funktion anhand von Nutzerfeedback (Übersteigt unser App Scope)|[Nutzertest](../product-discovery/04-tests.md) |
+<br>
 |**Data Integration**| |
 | Projekt-Setup (venv, Flask) eingerichtet | [225830f](https://github.com/aylinRsl/FSWD-Team3/commit/225830fd8dd825cb8f98072aa3a1d55fb0716eac) |
 | `database.py` erstellt, `create_tables.sql` vervollständigt | [c08019a](https://github.com/aylinRsl/FSWD-Team3/commit/c08019a6ba3e497b8f89213034afa9f98bcdd7b5) |
@@ -128,7 +134,8 @@ I owned Portfolio **B** in our **4-person** team.
 |Filter nach eigenem Wohnheim, Kategorie und Status (done ausgeblendet) | [d28c171](https://github.com/aylinRsl/FSWD-Team3/commit/d28c171) |
 |JOINs auf `category` und `user` (Kategorie, Ersteller, Gegenleistung in Anfragen) | [e73572e](https://github.com/aylinRsl/FSWD-Team3/commit/e73572e) |
 |Testdaten in die SQLite-Datenbank eingepflegt | [f594f71](https://github.com/aylinRsl/FSWD-Team3/commit/f594f71), [7ecdcde](https://github.com/aylinRsl/FSWD-Team3/commit/7ecdcde) |
-
+|SQL-Query optimiert, nur die benötigten Spalten aus `post`, `category` und `user` ausgewählt| [9b28da7](https://github.com/aylinRsl/FSWD-Team3/commit/9b28da7c5e23261bc191b72036ef23247a9dd0c4) |
+|`drop_tables.sql` an  `create_tables` angepasst, um eine fehlerfreie Neuinitialisierung der DB zu ermöglichen| [cc4b4a3](https://github.com/aylinRsl/FSWD-Team3/commit/2046146c1157640f0496d35bfa4f749f196a4342) |
 ---
 
 ## Design Decisions that I led
