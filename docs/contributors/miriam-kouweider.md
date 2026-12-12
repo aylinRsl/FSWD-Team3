@@ -96,7 +96,7 @@ Ich habe das Feature "Anfragenübersicht und Filterung" vertikal von der DB bis 
 |Fehlerbehebung in der SQL-Abfrage,`/anfragen.html` anpassen, aufgefallen während eines Nutzertests |[bbae42c](https://github.com/aylinRsl/FSWD-Team3/commit/bbae42cf387b7d426acd06c5d25b7d6e70845281)| -| 
 |"Jetzt chatten" bei eigenen Beiträgen ausblenden, aufgrund von Nutzerfeedback|[be51661](https://github.com/aylinRsl/FSWD-Team3/commit/be51661e1a207b31ae75ce35eb09d38d8a2e7812), [Nutzertest](../product-discovery/04-tests.md)| -|
 |Kategorien dynamisch aus der Datenbank laden|[39f9f75](https://github.com/aylinRsl/FSWD-Team3/commit/39f9f7521beef593c3e65f4154059d8878712581)| -|
-|Bei ungültige Kategorien Warnung und weiterleitung zur ungefilterten Anfragenübersicht |[-](-)| -| 
+|Bei ungültige Kategorien Warnung und weiterleitung zur ungefilterten Anfragenübersicht |[e52441c](https://github.com/aylinRsl/FSWD-Team3/commit/e52441cb5d58beb8de21061f519d8ed06cf6c91f)| -| 
 
 
 
@@ -116,7 +116,7 @@ Ich habe das Feature "Anfragenübersicht und Filterung" vertikal von der DB bis 
 |Logo hinzugefügt| [3750743](https://github.com/aylinRsl/FSWD-Team3/commit/3750743c29e1724e675e576b21b82ceae56a1a3a) | Siehe KI-Verzeichnis 05|
 |Erstellung des Master- Layout `/layout.html` Navigationbar angepasst| [046ec37](https://github.com/aylinRsl/FSWD-Team3/commit/046ec37580ac2f65b855d26fb654352f7d7b619b) |[Bootstrap Dokumentation](https://getbootstrap.com/docs/5.2/getting-started/introduction/)|
 |Erstellung des Master- Layout `/layout.html` CSS-Gestaltung| [4c828f5](https://github.com/aylinRsl/FSWD-Team3/commit/4c828f52d35f107713354477c29f8092a7b9b3f3) |[FSWD-Notebook](https://hwrberlin.github.io/fswd/), siehe KI Verzeichnis 01|
-|Erstellung der Homepage| [1d91032](https://github.com/aylinRsl/FSWD-Team3/commit/1d9103226c214db7ce0ec69e35bc1b3a0cdc0fd0), [-](-) |[FSWD-Notebook](https://hwrberlin.github.io/fswd/), [Bootstrap Dokumentation](https://getbootstrap.com/docs/5.2/getting-started/introduction/), siehe KI Verzeichnis 04, 06|
+|Erstellung der Homepage| [1d91032](https://github.com/aylinRsl/FSWD-Team3/commit/1d9103226c214db7ce0ec69e35bc1b3a0cdc0fd0), [e52441c](https://github.com/aylinRsl/FSWD-Team3/commit/e52441cb5d58beb8de21061f519d8ed06cf6c91f) |[FSWD-Notebook](https://hwrberlin.github.io/fswd/), [Bootstrap Dokumentation](https://getbootstrap.com/docs/5.2/getting-started/introduction/), siehe KI Verzeichnis 04, 06|
 |Anpassung der Schriftgrößen in 'style.css' aufgrund von Nutzerfeedback| [Nutzertest](../product-discovery/04-tests.md), [d53a13e](https://github.com/aylinRsl/FSWD-Team3/commit/d53a13efec1688bc8d060cf19809b4c986bda11d) |-|
 |Entfernung der nicht verwendeten Tabelle `post_helper` aus `create_tables.sql` und Aktualisierung von Data-Model auf den aktuellen Implementierungsstand|[1baa628](https://github.com/aylinRsl/FSWD-Team3/commit/1baa6285c4b571d1c814e546a7c7be5f156e95e4) |-|
 --- 

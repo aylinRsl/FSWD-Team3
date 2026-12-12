@@ -29,11 +29,11 @@ Dabei muss Hilfe nicht immer auf einer sofortigen Gegenleistung beruhen, wer bei
 
 ### Solution for the Demand Side
 
-Hilfesuchende können ihr Anliegen als Beitrag einstellen und kategorisieren (z.B. Hilfe gesucht, Materialien gesucht, verlorener Gegenstand), statt einzelne Personen direkt ansprechen zu müssen. Über eine Suche finden sie passende Angebote und über einen Privatchat können sie Kontakt aufnehmen. So sparen sie Zeit und eventuell Geld und ihre Hemmschwelle sinkt, da die Hilfsbereitschaft durch die Plattform bereits sichtbar wird.
+Hilfesuchende können ihr Anliegen als Beitrag einstellen und kategorisieren (z.B. Hilfe gesucht, Materialien gesucht, verlorener Gegenstand), statt einzelne Personen direkt ansprechen zu müssen. Durch die Filterung nach Kategorien finden sie passende Angebote und über einen Privatchat können sie Kontakt aufnehmen. So sparen sie Zeit und eventuell Geld und ihre Hemmschwelle sinkt, da die Hilfsbereitschaft durch die Plattform bereits sichtbar wird.
 
 ### Solution for the Supply Side
 
-Hilfsbereite Personen sehen auf der Plattform, wo Hilfe gebraucht wird, und sie können gezielt nach passenden Beiträgen suchen. Sie können selbst Angebote erstellen oder gefundene Gegenstände melden. Über die Statusverwaltung (z.B. offen, erledigt) bleiben die Anzeigen übersichtlich und sie können Mitbewohner\*Innen kennenlernen und Teil einer unterstützenden Community werden.
+Hilfsbereite Personen sehen auf der Plattform, wo Hilfe gebraucht wird, und sie können Beiträge nach passenden Kategorien filtern. Sie können selbst Angebote erstellen oder gefundene Gegenstände melden. Über die Statusverwaltung (z.B. offen, erledigt) bleiben die Anzeigen übersichtlich und sie können Mitbewohner\*Innen kennenlernen und Teil einer unterstützenden Community werden.
 
 ### Mehrwert
 * __Hilfsbereitschaft__ wird sichtbar
@@ -44,9 +44,9 @@ Hilfsbereite Personen sehen auf der Plattform, wo Hilfe gebraucht wird, und sie 
 
 ### Kernfunktionen
 * __Registrierung und Login__
-* __Identitätsprüfung__
+* __Überprüfung der Zugangsberechtigung__
 * __Beiträge erstellen und kategorisieren__
-* __Beiträge suchen__
+* __Beiträge nach Kategorien filtern__
 * __Privatnachrichten verschicken__
 * __Statusverwaltung__
 
@@ -64,7 +64,7 @@ Hilfsbereite Personen sehen auf der Plattform, wo Hilfe gebraucht wird, und sie 
 
 ### Supply-Side Happy Path
 1. Bewohner*In registriert sich und loggt sich ein
-2. Die Person durchsucht die Beiträge, evtl. nach Kategorie
+2. Die Person sieht sich die Beiträge an und kann diese auch nach Kategorien filtern.
 3. Ein passender Beitrag wird gefunden, die Person schreibt eine Privatnachricht
 4. Nach Absprache hilft die Person vor Ort und erhält ggf. eine Gegenleistung (oder auch nicht)
 5. Optional: Die Person kann selber eigene Angebote einstellen
@@ -74,4 +74,28 @@ Hilfsbereite Personen sehen auf der Plattform, wo Hilfe gebraucht wird, und sie 
 
 ## Initial Target Scope (as per Assignment)
 
-<img src="assets/UI-Design/Ui-DesignKomplett.png" width="70%">
+Der ursprüngliche UI-Entwurf diente als Grundlage für die Festlegung des Funktionsumfangs und Design von StudyNet. Zu Beginn waren sechs Ansichten geplant:
+
+- **Registrierung:** Erstellung eines Benutzerkontos mit Vor- Nachname,Uni-Mail und Passwort.
+- **Login:** Anmeldung mit Uni-Mail und Passwort.
+- **Anfragenübersicht:** Darstellung aktueller Anfragen und Angebote mit einer Suchfunktion.
+- **Anfrage erstellen:** Möglichkeit Unterstützung zu suchen oder anzubieten. Anfrage mit Titel, Beschreibung, Standort und Datumsangabe. 
+- **Chat:** Kommunikation zwischen den Bewohner\*innen.
+- **Profil:** Übersicht über das eigene Benutzerkonto, eigene Anfragen, Angebote und Chats.
+
+<img src="assets/UI-Design/Ui-DesignKomplett.png" width="60%">
+
+
+## Final Scope
+
+Im laufe der Implementierung wurder der ursprüngliche geplante Umfang von StudyNet angepasst und erweitert. Die finale Anwenung umfasst folgende Ansichten und Funktionen:
+
+- **Startseite:** Öffentlich erreichbare Startseite, hier wird die Anwendung kurz vorgestellt. Navigationsleiste unterscheidet sich je nach Anmeldestatus.
+- **Registrierung:** Erstellung eines Benutzerkontos mit Username, Uni-Mail, Wohnheimauswahl, Wohnheimcode und Passwort.
+- **Login:** Anmeldung mit Uni-Mail und Passwort, möglichkeit angemeldet zu bleiben.
+- **Anfragenübersicht:** Darstellung aktueller Anfragen und Angebote mit Filterung nach vorgegebenen Kategorien und man kann direkt Kontakt aufnehmen
+- **Anfrage erstellen:** Möglichkeit Unterstützung zu suchen oder anzubieten. Anfrage mit Titel, Beschreibung, Kategorie, Gegenleistung und optional Details zur Gegenleistung.
+- **Meine Beiträge:** Übersicht über die eigenen Beiträge, filtern zwischen Suche und Angebot. Auch hat man die Möglichkeit die Anfrage zu Bearbeiten, löschen und als erledigt zu markieren.
+- **Chat:** Kommunikation zwischen den Bewohner\*innen.
+- **Profil:** Übersicht über das eigene Benutzerkonto, eigene Anfragen, Angebote und Chats und die Möglichekit sein Konto zu löschen
+- **Informationsseiten** Zusätzliche Informationen über StudyNet, Community-Richtlinien, Datenschutz, Impressum und ein Kontaktformular. 
