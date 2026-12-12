@@ -141,6 +141,7 @@ def anfrage():
                     JOIN user ON post.author_id = user.id
                     WHERE post.status !='done'
                     AND post.dormitory_id = ?
+                    And user.is_verified = 1
                 """
     kategorie = request.args.get('kategorie')
     parameter = [g.user['dormitory_id']]
