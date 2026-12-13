@@ -203,7 +203,7 @@ def start_chat(post_id):
         (post_id, g.user['dormitory_id'])
     ).fetchone()
     if post is None:
-        flash('Diese Anfrage existiert nicht mehr.', 'warning')
+        flash('Diese Anfrage existiert nicht.', 'warning')
         return redirect(url_for('home'))
 
     partner_id = post['author_id']
@@ -309,7 +309,7 @@ def kontaktformular():
         msg = Message(subject=subject, 
                       recipients=[admin['email']],
                       reply_to=email,
-                      body=f""""
+                      body=f"""
                         Von: {email}
                         Betreff: {subject}
                         Anliegen: {message}
