@@ -73,12 +73,18 @@ Mehr dazu in der [Dokumentation](docs/README.md) sowie in der  [Value Propositio
    ```
    flask init-db
    ```
-6. Optional, nur für das Kontaktformular: Datei `webapp/.env` anlegen:
+6. Optional, nur für das Kontaktformular: Die Datei `webapp/.env.example` kopieren und die Kopie in `.env` umbenennen. Dort müssen eigene Zugangsdaten eingetragen werden. Bitte Gmail benutzen.
    ```
-   SECRET_KEY=beliebiger-langer-zufallswert
    MAIL_USERNAME=adresse@gmail.com
    MAIL_PASSWORD=app-passwort
    ```
+
+   Das App-Passwort anschließend in `.env` eintragen. Nicht das normale Gmail-Passwort verwenden! Google App-Passwort beantragen:
+   ```
+   Google-Konto → Sicherheit → Bestätigung in zwei Schritten → App-Passwörter
+   ```   
+
+   Die `.env`-Datei darf nicht auf GitHub hochgeladen werden.
    Ohne `.env` läuft die App, nur das Kontaktformular kann keine E-Mails versenden.
 7. App starten:
    ```
