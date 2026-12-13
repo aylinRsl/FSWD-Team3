@@ -15,6 +15,8 @@
 
 **Narin Edebali**
 - [01: Status „offen / erledigt“ direkt in der Liste ändern](NarinE/dd-01.md)
+- [02: Bestätigungsseite vor dem Löschen eines Beitrags](NarinE/dd-02.md)
+- [03: Maximale Länge für Titel, Beschreibung und Gegenleistung](NarinE/dd-03.md)
 
 **Nastasya Bernadette**
 - [01: Username für gelöschte Konten bleibt eindeutig](NastasyaB/dd-01.md)
