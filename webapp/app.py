@@ -199,8 +199,8 @@ def send_chat_message(chat_id):
 @login_required
 def start_chat(post_id):
     post = database.get_db().execute(
-        'SELECT author_id FROM post WHERE id = ?;',
-        (post_id,)
+        'SELECT author_id FROM post WHERE id = ? AND dormitory_id = ?;',
+        (post_id, g.user['dormitory_id'])
     ).fetchone()
     if post is None:
         flash('Diese Anfrage existiert nicht mehr.', 'warning')
