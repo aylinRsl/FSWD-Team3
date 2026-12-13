@@ -85,8 +85,26 @@ input, button {
     gap: 12px;
 }
 
+.dormitory-selection form {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+}
+
 .dormitory-selection .form-select {
     width: 200px;
+}
+
+.btn-save-dormitory {
+    background-color: var(--color-button);
+    color: white;
+    border: none;
+}
+
+.btn-save-dormitory:hover {
+    background-color: var(--color-button-hover);
+    color: white;
 }
 
 .btn-startseite {

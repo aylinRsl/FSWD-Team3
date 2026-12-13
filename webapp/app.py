@@ -220,8 +220,6 @@ def start_chat(post_id):
 @app.route('/profile')
 @login_required
 def profile():
-    print("PROFILE ROUTE REACHED!")
-    
     sql_query = (
         'SELECT post.id, post.title, post.type '
         'FROM post '
@@ -241,7 +239,34 @@ def profile():
     offers = [post for post in posts if post['type'] == 'offer'][:3]
     chats = chat.get_user_chats(g.user['id'])[:3]
 
+    if g.user['status'] == 'admin':
+        dormitories = database.get_db().execute(
+            'SELECT id, name FROM dormitory ORDER BY name;'
+        ).fetchall()
+    else:
+        dormitories = database.get_db().execute(
+            'SELECT id, name FROM dormitory WHERE id = ?;',
+            (g.user['dormitory_id'],)
+        ).fetchall()
+
     return render_template('profile.html', user=g.user, requests=requests, offers=offers, chats=chats, dormitories=dormitories)
+
+@app.route('/profile/update-dormitory', methods=['POST'])
+@login_required
+def update_dormitory():
+    if g.user['status'] != 'admin':
+        flash('Du hast keine Berechtigung, das Wohnheim zu ändern.', 'danger')
+        return redirect(url_for('profile'))
+
+    dormitory_id = request.form.get('dormitory_id', type=int)
+    database.get_db().execute(
+        'UPDATE user SET dormitory_id = ? WHERE id = ?;',
+        (dormitory_id, g.user['id'])
+    )
+    database.get_db().commit()
+
+    flash('Dein Wohnheim wurde erfolgreich geändert.', 'success')
+    return redirect(url_for('profile'))
 
 @app.route('/delete-account', methods=['POST'])
 @login_required

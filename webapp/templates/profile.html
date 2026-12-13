@@ -21,16 +21,31 @@
                 <div class="col-md-6">
                     <div class="dormitory-selection">
                         <label for="dormitory_id">Wohnheim</label>
-                        <select
-                            name="dormitory_id"
-                            id="dormitory_id"
-                            class="form-select">
-                            {% for dormitory in dormitories %}
-                                <option value="{{ dormitory['id'] }}">
-                                    {{ dormitory['name'] }}
-                                </option>
-                            {% endfor %}
-                        </select>
+
+                        {% if g.user['status'] == 'admin' %}
+                        <form method="POST" action="{{ url_for('update_dormitory') }}">
+                        {% endif %}
+
+                            <select
+                                name="dormitory_id"
+                                id="dormitory_id"
+                                class="form-select"
+                                {% if g.user['status'] != 'admin' %}disabled{% endif %}>
+
+                                {% for dormitory in dormitories %}
+                                    <option value="{{ dormitory['id'] }}"
+                                        {% if dormitory['id'] == user['dormitory_id'] %}selected{% endif %}>
+                                        {{ dormitory['name'] }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+
+                        {% if g.user['status'] == 'admin' %}
+                            <button type="submit" class="btn btn-save-dormitory">
+                                Speichern
+                            </button>
+                        </form>
+                        {% endif %}
                     </div>
                 </div>
             </div>
