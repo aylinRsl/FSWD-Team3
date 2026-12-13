@@ -17,6 +17,7 @@ def load_logged_in_user():
                 user.email,
                 user.dormitory_id,
                 user.status,
+                user.is_verified,
                 dormitory.name AS dormitory_name
             FROM user
             JOIN dormitory ON user.dormitory_id = dormitory.id

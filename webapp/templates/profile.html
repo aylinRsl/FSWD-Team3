@@ -13,9 +13,15 @@
                 <div>
                     <h2>{{ user.username }}</h2>
                     <div class="dormitory-selection">
-                    <p class="small text-success mb-0">
-                        ● E-Mail-Adresse bestätigt
-                    </p>
+                    {% if g.user['is_verified'] == 1 %}
+                        <p class="small text-success mb-0">
+                            ● E-Mail-Adresse bestätigt
+                        </p>
+                    {% else %}
+                        <p class="small text-danger mb-0">
+                            ● E-Mail-Adresse nicht bestätigt
+                        </p>
+                    {% endif %}
                     </div>
                 </div>
                 <div class="col-md-6">
