@@ -1,6 +1,4 @@
 import os
-
-from click import Path
 import database 
 import sqlite3
 import auth, chat
