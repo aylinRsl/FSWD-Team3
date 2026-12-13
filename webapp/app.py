@@ -334,27 +334,44 @@ def community_richtlinien():
     return render_template('community-richtlinien.html')
 
 @app.route('/api/posts', methods=['GET'])
+@login_required
 @openapi_validated
 def get_posts():
     posts = database.get_db().execute(
-        """
-        SELECT id, title, description, type, status
-        FROM post;
-        """
+    """
+    SELECT
+        id,
+        title,
+        description,
+        type,
+        status,
+        dormitory_id
+    FROM post
+    WHERE dormitory_id = ?;
+    """,
+    (g.user['dormitory_id'],)
     ).fetchall()
 
     return jsonify([dict(post) for post in posts])
 
 @app.route('/api/posts/<int:post_id>', methods=['GET'])
+@login_required
 @openapi_validated
 def get_post(post_id):
     post = database.get_db().execute(
-        """
-        SELECT id, title, description, type, status
-        FROM post
-        WHERE id = ?;
-        """,
-        (post_id,)
+    """
+    SELECT
+        id,
+        title,
+        description,
+        type,
+        status,
+        dormitory_id
+    FROM post
+    WHERE dormitory_id = ?
+    AND id = ?;
+    """,
+        (post_id, g.user['dormitory_id'])
     ).fetchone()
 
     if post is None:
