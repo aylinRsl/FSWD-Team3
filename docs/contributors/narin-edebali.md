@@ -89,6 +89,8 @@ I owned Portfolio **C** in our **4-person** team.
 | Link „Meine Beiträge“ in der Navigation, damit man die eigenen Beiträge direkt findet | [f2bc681](https://github.com/aylinRsl/FSWD-Team3/commit/f2bc681) |
 | Profilseite: „+ Neue Anfrage“ / „+ Neues Angebot“ öffnen das Formular mit der richtigen Vorauswahl | [9ec6769](https://github.com/aylinRsl/FSWD-Team3/commit/9ec6769), *27.11.:* Änderung mit Nastasya abgesprochen |
 | | *29.11.:* Miriam geholfen, „Anfrage erstellen“ bei sich zum Laufen zu bringen (`git pull`, `flask init-db`, Login) |
+| Farben nach Feedback angepasst: Badge „offen“ gelb, „erledigt“ grün, Button „Als erledigt markieren“ grün | [25bae4e](https://github.com/aylinRsl/FSWD-Team3/commit/25bae4e), *14.12.:* Feedback von Miriam umgesetzt |
+
 | **Design + Code Coherence** | |
 | Werte im Formular passen zu den CHECK-Regeln im Datenmodell (`type`, `reward_type`) | [5ff9c5a](https://github.com/aylinRsl/FSWD-Team3/commit/5ff9c5a), [5dfce56](https://github.com/aylinRsl/FSWD-Team3/commit/5dfce56) |
 | Meine Templates erben von `layout.html`, damit alle Seiten gleich aussehen | [113eb94](https://github.com/aylinRsl/FSWD-Team3/commit/113eb94) |
