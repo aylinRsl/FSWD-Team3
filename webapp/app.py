@@ -360,9 +360,12 @@ def kontaktformular():
                         Betreff: {subject}
                         Anliegen: {message}
                       """)
-        mail.send(msg)
-        flash('Deine Nachricht wurde gesendet!', 'success')
-        return redirect(url_for('kontaktformular'))
+        try:
+            mail.send(msg)
+            flash('Deine Nachricht wurde gesendet!', 'success')
+
+        except Exception:
+            flash('E-Mail konnte nicht gesendet werden.', 'danger')
     return render_template('kontaktformular.html', form=form)
 
 @app.route('/impressum')
@@ -415,7 +418,7 @@ def get_post(post_id):
     WHERE dormitory_id = ?
     AND id = ?;
     """,
-        (post_id, g.user['dormitory_id'])
+        (g.user['dormitory_id'], post_id)
     ).fetchone()
 
     if post is None:

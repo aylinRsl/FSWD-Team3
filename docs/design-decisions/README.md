@@ -6,12 +6,12 @@
 
 **Aylin Rasul** 
 - [01: Privatchat](AylinRC/dd-01.md)
-- [02: Speicherung der post_helper in der DB](AylinRC/dd-02.md)
+- [02: Speicherung der post_helper in der DB](AylinRC/dd-02.md) 
 - [03: Wohnheim-Codes](AylinRC/dd-03.md)
 - [04: E-Mail Verifizierung beim Registrieren](AylinRC/dd-04.md)
 
 **Miriam Kouweider**
-- [01: Kategorien statt Suchleiste](MiriamK/dd-01.md)
+- [01: Kategorien statt Suchleiste](MiriamK/dd-01.md) 
 - [02: Bei Plain SQL bleiben oder auf SQL Alchemy wechseln](MiriamK/dd-02.md)
 - [03: Einführung der Startseite vor dem Login](MiriamK/dd-03.md)
 
