@@ -59,13 +59,13 @@ Mehr dazu in der [Dokumentation](docs/README.md) sowie in der  [Value Propositio
    python3 -m venv venv
    source venv/bin/activate
    ```
-3. In den App-Ordner wechseln:
-   ```
-   cd webapp
-   ```
-4. Abhängigkeiten installieren:
+3. Abhängigkeiten installieren (im Ordner `FSWD-Team3`):
    ```
    pip install -r requirements.txt
+   ```
+4. In den App-Ordner wechseln:
+   ```
+   cd webapp
    ```
 5. Datenbank: Die Datei `webapp/instance/studynet.sqlite` ist bereits mit Testdaten im Repository enthalten. Es ist **kein** weiterer Schritt nötig.
 
@@ -130,6 +130,7 @@ Wohnheim-Codes für eine eigene Registrierung (Projektkontext, keine echten Code
 FSWD-Team3/
 ├── README.md
 ├── LICENSE
+├── requirements.txt          # Abhängigkeiten
 ├── docs/                     # Projektdokumentation
 └── webapp/
     ├── app.py                # App, Konto-, Chat-, Profil-, API- und statische Routen
@@ -138,7 +139,6 @@ FSWD-Team3/
     ├── database.py           # DB-Verbindung, flask init-db
     ├── forms.py              # WTForms-Formulare
     ├── posts.py              # Blueprint: CRUD für Beiträge
-    ├── requirements.txt      # Abhängigkeiten
     ├── instance/
     │   └── studynet.sqlite   # Datenbank mit Testdaten
     ├── sql/                  # Schema und Stammdaten
@@ -147,6 +147,7 @@ FSWD-Team3/
     │   └── css/              # Stylesheets und Bilder
     └── templates/            # Jinja2-Templates
 ```
+
 ## Lizenz
 
 [MIT](LICENSE)
