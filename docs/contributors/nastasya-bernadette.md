@@ -73,18 +73,19 @@ Ich habe die Profilseite und die private Chat-Funktion erweitert. Angemeldete Nu
 |---|---|---|
 | Profilseite mit Benutzerinformationen, eigenen Beiträgen und letzten Chats implementieren. | [8af81ec](https://github.com/aylinRsl/FSWD-Team3/commit/8af81ecd891de39bbba80c59693946ff7e650ebf) | [FSWD Notebook](https://hwrberlin.github.io/fswd/flask.html), [Flask Documentation](https://flask.palletsprojects.com/en/stable/) |
 | Private Chat-Funktion mit Chat-Erstellung, Nachrichtenspeicherung, Nachrichtenabruf und Zugriffsschutz implementieren. | [f935b56](https://github.com/aylinRsl/FSWD-Team3/commit/f935b56865100b4006fea7a6149bbc3589b25e23), [9ffee29](https://github.com/aylinRsl/FSWD-Team3/commit/9ffee291c12c0b5d88492d3c230909558986e3f2)   | [Python – sqlite3](https://docs.python.org/3/library/sqlite3.html), [SQLite – Foreign Keys](https://www.sqlite.org/foreignkeys.html) |
-| Chat-Funktion gemeinsam mit der Anfragenübersicht verknüpfen (Shared Ownership). | [e579bbf](https://github.com/aylinRsl/FSWD-Team3/commit/e579bbf644c1681e2bb44b86229d77051b0362e4) | [FSWD Notebook](https://hwrberlin.github.io/fswd/), [Flask – Quickstart](https://flask.palletsprojects.com/en/stable/quickstart/) |
-| Funktion zur Anonymisierung von Benutzerkonten implementieren, wobei bestehende Beiträge und Nachrichten erhalten bleiben. | [1ec3f4a](https://github.com/aylinRsl/FSWD-Team3/commit/1ec3f4acc872cdfd107717e1dc2fc18a87978b33 ), [44faed1](https://github.com/aylinRsl/FSWD-Team3/commit/44faed1761070173c2b6b6508dfd3b600f22fd17)  | - |
-| Implementierung einer Admin-Funktion, mit der Administratoren ihr eigenes zugewiesenes Wohnheim wechseln können. . | [96e56bd](https://github.com/aylinRsl/FSWD-Team3/commit/96e56bd968d7976e72cf1f3c0aa4bfb8a1288257)  | Siehe KI-Verzeichnis |
+| Chat-Funktion gemeinsam mit der Anfragenübersicht verknüpfen (Shared Ownership). | [e579bbf](https://github.com/aylinRsl/FSWD-Team3/commit/e579bbf644c1681e2bb44b86229d77051b0362e4) | Siehe KI-Verzeichnis 1 |
+| Funktion zur Anonymisierung von Benutzerkonten implementieren, wobei bestehende Beiträge und Nachrichten erhalten bleiben. | [1ec3f4a](https://github.com/aylinRsl/FSWD-Team3/commit/1ec3f4acc872cdfd107717e1dc2fc18a87978b33 )  | [dd-01](NastasyaB/dd-01.md) |
+| Implementierung einer Checklistenfunktion zur Bestätigung der Löschung eines Kontos | [44faed1](https://github.com/aylinRsl/FSWD-Team3/commit/44faed1761070173c2b6b6508dfd3b600f22fd17)  | Siehe KI-Verzeichnis 4 |
+| Implementierung einer Admin-Funktion, mit der Administratoren ihr eigenes zugewiesenes Wohnheim wechseln können. . | [96e56bd](https://github.com/aylinRsl/FSWD-Team3/commit/96e56bd968d7976e72cf1f3c0aa4bfb8a1288257)  | [dd-03](NastasyaB/dd-03.md), Siehe KI-Verzeichnis 6 |
 
 
 ## Other Activities
 
 | Activities | Proof, e.g., git commits | Sources used |
 |---|---|---|
-| Kontaktformular mit automatischem E-Mail-Versand über Flask-Mail und SMTP implementieren. | [03a372f](https://github.com/aylinRsl/FSWD-Team3/commit/03a372f14e9bb5904dc60ab3bd09008c5603b17d), [46e9797](https://github.com/aylinRsl/FSWD-Team3/commit/46e9797e92151fe53ec97133a0da7bb17c9d5477), [54df3a4](https://github.com/aylinRsl/FSWD-Team3/commit/54df3a423afa8f961d7c0298dd51e653ca155955)    | [Flask-Mail Documentation](https://flask-mail.readthedocs.io/en/latest/), [Flask – Configuration](https://flask.palletsprojects.com/en/stable/config/) |
-| Umgebungsvariablen zur sicheren Verwaltung sensibler Anwendungseinstellungen mithilfe von `.env` konfigurieren. | [c404416](https://github.com/aylinRsl/FSWD-Team3/commit/c404416bcc7a00cbcae697046f297b529ab10bb5) | [python-dotenv Documentation](https://saurabh-kumar.com/python-dotenv/), Siehe KI Verzeichnis |
-| OpenAPI-Spezifikation erstellen und GET-Endpunkte zum Abrufen aller Beiträge sowie einzelner Beiträge im JSON-Format implementieren. | [790f84e](https://github.com/aylinRsl/FSWD-Team3/commit/790f84e16930c31cb3776b8fcb99548f356c2b4a)  | [FSWD Notebook](https://hwrberlin.github.io/fswd/), [OpenAPI Specification 3.0](https://spec.openapis.org/oas/v3.0.0), [Swagger – Paths and Operations](https://swagger.io/docs/specification/v3_0/paths-and-operations/), [Flask – API Responses](https://flask.palletsprojects.com/en/stable/quickstart/#about-responses), Siehe KI Verzeichnis |
+| Kontaktformular mit automatischem E-Mail-Versand über Flask-Mail und SMTP implementieren. | [03a372f](https://github.com/aylinRsl/FSWD-Team3/commit/03a372f14e9bb5904dc60ab3bd09008c5603b17d), [46e9797](https://github.com/aylinRsl/FSWD-Team3/commit/46e9797e92151fe53ec97133a0da7bb17c9d5477), [54df3a4](https://github.com/aylinRsl/FSWD-Team3/commit/54df3a423afa8f961d7c0298dd51e653ca155955)    | [Flask-Mail Documentation](https://flask-mail.readthedocs.io/en/latest/), [E-Mails mit Flask senden](https://youtu.be/OlVwN2THs3U?si=aUIKBMPk0O76d3KJ) |
+| Umgebungsvariablen zur sicheren Verwaltung sensibler Anwendungseinstellungen mithilfe von `.env` konfigurieren. | [c404416](https://github.com/aylinRsl/FSWD-Team3/commit/c404416bcc7a00cbcae697046f297b529ab10bb5) | [E-Mails mit Flask senden](https://youtu.be/OlVwN2THs3U?si=aUIKBMPk0O76d3KJ) |
+| OpenAPI-Spezifikation erstellen und GET-Endpunkte zum Abrufen aller Beiträge sowie einzelner Beiträge im JSON-Format implementieren. | [790f84e](https://github.com/aylinRsl/FSWD-Team3/commit/790f84e16930c31cb3776b8fcb99548f356c2b4a)  | [FSWD Notebook](https://hwrberlin.github.io/fswd/), [Swagger – Paths and Operations](https://swagger.io/docs/specification/v3_0/paths-and-operations/), [API Crashcourse](https://youtu.be/Ha3ls0EAtW8?si=EX7x_sqqYK2UnL42), Siehe KI Verzeichnis 5 |
 
 
 ## Portfolio Ownership
@@ -115,10 +116,12 @@ I owned Portfolio **A** in our **4-person** team.
 
 ## AI Directory
 
-[You must maintain a comprehensive AI Directory, as per [FB1 Regulations on Generative AI Use](../assets/pdf/FB1_KI_Regelung_DE_ENG.pdf). "Catch-all" disclosure (like "AI Tool used for bugfixing") is generally not sufficient. You may list an *AI Tool* multiple times, e.g., if you have used it for different purposes / in different parts of your project. Any use of Agentic AI is **strictly prohibited**.]
+| # | AI Tool | Purpose of Use | Affected Sections (Code + Docs) | Remarks, Procedure, Prompts |
+|---|---|---|---|---|
+| 01 | ChatGPT | Chat-Verknüpfung | `app.py`, `anfragen.html` | "ich habe chat funktionen erstellen jetzt wollte ich diese mit jetzt chatten button in anfragen verknüpfen damit beim klicken werden einen chat zwischen user erstellt" |
+| 02 | ChatGPT | Profil-Layout zentrieren. | `profile.html` | "diese war früher zentriert, wie kann ich das machen damit es wieder central ist?" |
+| 03 | ChatGPT | Kontoanonymisierung | `app.py`, `profile.html` | Unterstützung bei der dazugehörigen Bestätigungsfunktion mit Checkliste. |
+| 04 | ChatGPT | API-Dokumentation | `openapi.yaml` | Unterstützung bei der Erstellung und Strukturierung der OpenAPI-Spezifikation. |
+| 05 | ChatGPT | Admin-Funktion zum Dormitorieswechseln | `app.py`, `profile.html` | "ich erstelle eine dropdown funktion zum dormitorieswechseln, wie beschränke ich diese damit es nur für admin gilt?" |
+| 06 | ChatGPT | Grammatik- und Formulierungshilfe | Dokumentation | Unterstützung bei der Korrektur grammatikalischer Fehler und der Verbesserung von Satzformulierungen. |
 
-| #   | AI Tool | Purpose of Use | Affected Sections (Code + Docs) | Remarks, Procedure, Prompts |
-| :-- | :--     | :--            | :--                             | :--                         |
-| 01  |         |                |                                 |                             |
-| 02  |         |                |                                 |                             |
-| ... |         |                |                                 |                             |
