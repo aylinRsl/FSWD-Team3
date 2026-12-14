@@ -48,7 +48,7 @@ Ich habe das Feature „Beiträge“ vertikal von der Datenbank bis ins Frontend
 2. In der Navigation auf **„+ Anfrage erstellen“** klicken (URL: `/beitraege/neu?typ=request`).
 3. Ohne Eingaben auf **„Anfrage veröffentlichen“** klicken → unter „Titel“ erscheint rot „Bitte gib einen Titel ein.“
 4. Bei **„Gegenleistung“** den Punkt **„Kleiner Geldbetrag“** wählen und **„Details zur Gegenleistung“** leer lassen → Fehler „Bitte gib bei Geld kurz an, wie viel du anbietest.“
-5. Formular vollständig ausfüllen (z. B. „Ich suche …“, Titel „Hilfe beim Möbelaufbau“, Kategorie „Wohnen & WG“) und absenden → grüne Meldung „Dein Beitrag wurde veröffentlicht.“, Weiterleitung zu **„Meine Beiträge“** (`/beitraege/meine`). Der Beitrag steht dort mit gelben Badge **„offen“**.
+5. Formular vollständig ausfüllen (z. B. „Ich suche …“, Titel „Hilfe beim Möbelaufbau“, Kategorie „Wohnen & WG“) und absenden → grüne Meldung „Dein Beitrag wurde veröffentlicht.“, Weiterleitung zu **„Meine Beiträge“** (`/beitraege/meine`). Der Beitrag steht dort mit grünem Badge **„offen“**.
 6. Einen zweiten Beitrag mit **„Ich biete an …“** erstellen. Oben auf **„Ich suche“** bzw. **„Ich biete an“** klicken → die Liste zeigt nur Anfragen bzw. nur Angebote.
 7. Bei einem Beitrag auf **„Bearbeiten“** klicken → das Formular ist mit den alten Werten ausgefüllt. Titel ändern, **„Änderungen speichern“** → Meldung „Dein Beitrag wurde aktualisiert.“, der neue Titel wird angezeigt.
 8. Auf den grünen Button **„Als erledigt markieren“** klicken → das Badge wird grau **„erledigt“**, der Button heißt jetzt **„Wieder öffnen“**.
