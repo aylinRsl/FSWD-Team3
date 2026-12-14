@@ -73,18 +73,9 @@ Mehr dazu in der [Dokumentation](docs/README.md) sowie in der  [Value Propositio
    ```
    flask init-db
    ```
-6. Optional, für den E-Mail-Versand (Bestätigungslink bei der Registrierung, Kontaktformular): Im Ordner `webapp` eine Datei `.env` mit folgendem Inhalt anlegen und eigene Gmail-Zugangsdaten eintragen:
-   ```
-   MAIL_USERNAME=adresse@gmail.com
-   MAIL_PASSWORD=app-passwort
-   ```
-   Nicht das normale Gmail-Passwort verwenden, sondern ein App-Passwort:
-   ```
-   Google-Konto → Sicherheit → Bestätigung in zwei Schritten → App-Passwörter
-   ```
-   Die `.env`-Datei darf nicht auf GitHub hochgeladen werden.
+6. Optional, für den E-Mail-Versand (Registrierungsbestätigung und Kontaktformular): Die `.env`-Datei mit den Gmail-Zugangsdaten des Administratorkontos ist im Repository enthalten und kann bei Bedarf angepasst werden.
 
-   Ohne `.env` läuft die App trotzdem: Bei der Registrierung wird der Bestätigungslink im Terminal ausgegeben (Zeile `Verifizierungslink: ...`) und kann im Browser geöffnet werden. Die Test-Accounts unten sind bereits bestätigt.
+   Ohne `.env` läuft die App trotzdem: Bei der Registrierung wird der Bestätigungslink im Terminal ausgegeben (Zeile `Verifizierungslink: ...`) und kann im Browser geöffnet werden. Die Test-Accounts unten sind bereits bestätigt. 
 
 7. App starten:
    ```
