@@ -83,33 +83,34 @@ Ich habe die Profilseite und die private Chat-Funktion erweitert. Angemeldete Nu
 | Activities | Proof, e.g., git commits | Sources used |
 |---|---|---|
 | Kontaktformular mit automatischem E-Mail-Versand über Flask-Mail und SMTP implementieren. | [03a372f](https://github.com/aylinRsl/FSWD-Team3/commit/03a372f14e9bb5904dc60ab3bd09008c5603b17d), [46e9797](https://github.com/aylinRsl/FSWD-Team3/commit/46e9797e92151fe53ec97133a0da7bb17c9d5477), [54df3a4](https://github.com/aylinRsl/FSWD-Team3/commit/54df3a423afa8f961d7c0298dd51e653ca155955)    | [Flask-Mail Documentation](https://flask-mail.readthedocs.io/en/latest/), [Flask – Configuration](https://flask.palletsprojects.com/en/stable/config/) |
+| Umgebungsvariablen zur sicheren Verwaltung sensibler Anwendungseinstellungen mithilfe von `.env` konfigurieren. | [c404416](https://github.com/aylinRsl/FSWD-Team3/commit/c404416bcc7a00cbcae697046f297b529ab10bb5) | [python-dotenv Documentation](https://saurabh-kumar.com/python-dotenv/), Siehe KI Verzeichnis |
 | OpenAPI-Spezifikation erstellen und GET-Endpunkte zum Abrufen aller Beiträge sowie einzelner Beiträge im JSON-Format implementieren. | [790f84e](https://github.com/aylinRsl/FSWD-Team3/commit/790f84e16930c31cb3776b8fcb99548f356c2b4a)  | [FSWD Notebook](https://hwrberlin.github.io/fswd/), [OpenAPI Specification 3.0](https://spec.openapis.org/oas/v3.0.0), [Swagger – Paths and Operations](https://swagger.io/docs/specification/v3_0/paths-and-operations/), [Flask – API Responses](https://flask.palletsprojects.com/en/stable/quickstart/#about-responses), Siehe KI Verzeichnis |
 
 
 ## Portfolio Ownership
 
-[Indicate your [Portfolio Ownership](https://hwrberlin.github.io/fswd/assessment.html#vertical-feature-and-portfolio-ownership). Usually, it will be sufficicent to just write something like: "I owned Portfolio **B** in our **4-person** team."
+I owned Portfolio **A** in our **4-person** team.
 
 **In addition**, supply ample proof of ownership, primarily through work diary entries, git commit traces, and other useful artifacts. Maintain a table like this.]
 
 | Portfolio Task | Proof |
-| :-- | :-- |
+|---|---|
 | **Discovery Process** | |
-| Plan discovery activities | [Discovery Plan](../product-discovery/material/02-up/.todo) |
-| Maintain discovery evidence | *01.11.:* I reminded everybody to upload their discovery evidence |
-| | *05.11.:* I checked all uploads for completeness |
-**API** | |
-| Integrate API behavior | [74a6b7](https://github.com/hwrberlin/fswd/commit/74a6b7) |
-| | |
-| | |
+| Erste Ideen und Konzepte für StudyNet entwickelt, um mögliche Funktionen und Lösungsansätze für die Anwendung zu identifizieren. | [01-dc](https://github.com/aylinRsl/FSWD-Team3/blob/main/docs/product-discovery/material/01-dc/dc.jpeg) |
+| Nutzerumfrage konzipiert und durchgeführt, um Bedürfnisse, Erwartungen und Erfahrungen potenzieller Nutzer zu erfassen. Erstellt von: Miriam Kouweider  | [02-up](https://github.com/aylinRsl/FSWD-Team3/tree/main/docs/product-discovery/material/02-up), [Target Users + Problems](https://github.com/aylinRsl/FSWD-Team3/blob/main/docs/product-discovery/02-users-problems.md) |
+| Lösungsvorschläge und Empfehlungen auf Grundlage der identifizierten Nutzerprobleme und Rechercheergebnisse entwickelt. Erstellt von: Aylin Rasul Cervino | [Solution Elements](https://github.com/aylinRsl/FSWD-Team3/blob/main/docs/product-discovery/03-solution-elements.md) |
+| **API-Entwicklung** | |
+| OpenAPI-Spezifikation (`openapi.yaml`) erstellt, um die Struktur und Funktionalität der StudyNet-API zu dokumentieren. | [790f84e](https://github.com/aylinRsl/FSWD-Team3/commit/790f84e16930c31cb3776b8fcb99548f356c2b4a#diff-55f12a9f17b4ba61d3e37852150b7d78b8aedbe3629bc4ce8173d4b572297a54) |
+| Zwei GET-Endpunkte implementiert: `GET /api/posts` zum Abrufen aller Beiträge und `GET /api/posts/{post_id}` zum Abrufen eines einzelnen Beitrags. | [790f84e](https://github.com/aylinRsl/FSWD-Team3/commit/790f84e16930c31cb3776b8fcb99548f356c2b4a#diff-55f12a9f17b4ba61d3e37852150b7d78b8aedbe3629bc4ce8173d4b572297a54) |
+| Zugriff auf die API durch Login-Prüfungen und wohnheimbezogene Datenfilter eingeschränkt, sodass Nutzer ausschließlich Beiträge ihres eigenen Wohnheims abrufen können. | [1662eb8](https://github.com/aylinRsl/FSWD-Team3/commit/1662eb8fff6aec4fdd9987e9adb26645f4b692ca) |
 
 ---
 
 ## Design Decisions that I led
 
-- [01: Username für gelöschte Konten bleibt eindeutig](../design-decisions/NastasyaB/dd-01.md)
+- [01: Username und E-Mail für gelöschte Konten bleibt eindeutig](../design-decisions/NastasyaB/dd-01.md)
 - [02: Gemeinsames Admin-Konto](../design-decisions/NastasyaB/dd-02.md)
-
+- [03: Zentrale Administration mehrerer Wohnheime über ein Dropdown-Menü](../design-decisions/NastasyaB/dd-03.md)
 ---
 
 ## AI Directory

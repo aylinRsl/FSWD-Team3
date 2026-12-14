@@ -20,6 +20,7 @@
 - [03: Maximale Länge für Titel, Beschreibung und Gegenleistung](NarinE/dd-03.md)
 
 **Nastasya Bernadette**
-- [01: Username für gelöschte Konten bleibt eindeutig](NastasyaB/dd-01.md)
+- [01: Username und E-Mail für gelöschte Konten bleibt eindeutig](NastasyaB/dd-01.md)
 - [02: Gemeinsames Admin-Konto](NastasyaB/dd-02.md)
+- [03: Zentrale Administration mehrerer Wohnheime über ein Dropdown-Menü](NastasyaB/dd-03.md)
 
