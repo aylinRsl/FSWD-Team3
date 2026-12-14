@@ -73,7 +73,7 @@ Mehr dazu in der [Dokumentation](docs/README.md) sowie in der  [Value Propositio
    ```
    flask init-db
    ```
-6. Optional, nur für das Kontaktformular: Die Datei `webapp/.env.example` kopieren und die Kopie in `.env` umbenennen. Dort müssen eigene Zugangsdaten eingetragen werden. Bitte Gmail benutzen.
+6. Optional, nur für das Kontaktformular: Die Datei `webapp/.env .example` kopieren und die Kopie in `.env` umbenennen. Dort müssen eigene Zugangsdaten eingetragen werden. Bitte Gmail benutzen.
    ```
    MAIL_USERNAME=adresse@gmail.com
    MAIL_PASSWORD=app-passwort
