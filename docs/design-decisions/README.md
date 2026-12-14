@@ -12,6 +12,7 @@
 **Miriam Kouweider**
 - [01: Kategorien statt Suchleiste](MiriamK/dd-01.md) 
 - [02: Bei Plain SQL bleiben oder auf SQL Alchemy wechseln](MiriamK/dd-02.md)
+- [03: Bei Plain SQL bleiben oder auf SQL Alchemy wechseln](MiriamK/dd-03.md)
 
 **Narin Edebali**
 - [01: Status „offen / erledigt“ direkt in der Liste ändern](NarinE/dd-01.md)

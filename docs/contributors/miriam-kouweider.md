@@ -81,7 +81,10 @@ Ich habe das Feature "Anfragenübersicht und Filterung" vertikal von der DB bis 
 1. Im Test-Account 1 unter **"Meine Beiträge"** auf **"Als erledigt markieren"** klicken.
 2. Zurück zu **"Anfragen"** und dieser Beitrag wird nicht mehr angezeigt.
 
-
+**8. Beiträge gelöschter Konten werden ausgeblendet**
+1. Mit Test-Account 2 einen Beitrag erstellen und anschließend das Konto löschen.
+2. Test-Account 1 einloggen und "Anfragen" aufrufen.
+3. Der Beitrag des gelöschten Kontos wird nicht mehr angezeigt. 
 
 ### Proof of Ownership
 
