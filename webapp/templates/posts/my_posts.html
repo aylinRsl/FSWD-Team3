@@ -29,10 +29,11 @@
                 <div class="d-flex justify-content-between">
                     <h2 class="h5 card-title mb-1">{{ post['title'] }}</h2>
                     {% if post['status'] == 'open' %}
-                        <span class="badge text-bg-warning align-self-start">offen</span>
+                        <span class="badge text-bg-success align-self-start">offen</span>
                     {% else %}
-                        <span class="badge text-bg-success align-self-start">erledigt</span>
+                        <span class="badge text-bg-secondary align-self-start">erledigt</span>
                     {% endif %}
+                   
                 </div> 
 
 <p class="small text-muted mb-2">
@@ -59,9 +60,11 @@
 
                     <form method="POST" action="{{ url_for('posts.toggle_status', post_id=post['id']) }}">
                         {{ csrf_form.hidden_tag() }}
-                        <button type="submit" class="btn btn-sm btn-outline-secondary">
+                    
+                    <button type="submit" class="btn btn-sm {{ 'btn-outline-success' if post['status'] == 'open' else 'btn-outline-secondary' }}">
                             {{ 'Als erledigt markieren' if post['status'] == 'open' else 'Wieder öffnen' }}
                         </button>
+
                     </form>
 
                     <a class="btn btn-sm btn-outline-danger"

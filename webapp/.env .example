@@ -1,0 +1,10 @@
+# Bitte GMAIL nutzen, da andere Anbieter nicht unterstützt werden. Eigenen Zugangsdaten eingetragen werden müssen. 
+# Bitte beachten, dass die Nutzung von Gmail nur mit einem App-Passwort funktioniert. 
+# Das normale Passwort funktioniert nicht. Ein App-Passwort kann in den Google-Kontoeinstellungen unter "Sicherheit" -> "App-Passwörter" erstellt werden.
+# Bitte file umbenennen als .env
+
+# E-Mail-Adresse
+MAIL_USERNAME= your-email@gmail.com
+
+# Gmail App Password (nicht das normale Gmail-Passwort!)
+MAIL_PASSWORD= your-app-password

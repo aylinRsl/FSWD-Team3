@@ -59,13 +59,13 @@ Mehr dazu in der [Dokumentation](docs/README.md) sowie in der  [Value Propositio
    python3 -m venv venv
    source venv/bin/activate
    ```
-3. Abhängigkeiten installieren:
-   ```
-   pip install -r requirements.txt
-   ```
-4. In den App-Ordner wechseln:
+3. In den App-Ordner wechseln:
    ```
    cd webapp
+   ```
+4. Abhängigkeiten installieren:
+   ```
+   pip install -r requirements.txt
    ```
 5. Datenbank: Die Datei `webapp/instance/studynet.sqlite` ist bereits mit Testdaten im Repository enthalten. Es ist **kein** weiterer Schritt nötig.
 
@@ -73,19 +73,19 @@ Mehr dazu in der [Dokumentation](docs/README.md) sowie in der  [Value Propositio
    ```
    flask init-db
    ```
-6. Optional, nur für das Kontaktformular: Die Datei `webapp/.env .example` kopieren und die Kopie in `.env` umbenennen. Dort müssen eigene Zugangsdaten eingetragen werden. Bitte Gmail benutzen.
+6. Optional, für den E-Mail-Versand (Bestätigungslink bei der Registrierung, Kontaktformular): Im Ordner `webapp` eine Datei `.env` mit folgendem Inhalt anlegen und eigene Gmail-Zugangsdaten eintragen:
    ```
    MAIL_USERNAME=adresse@gmail.com
    MAIL_PASSWORD=app-passwort
    ```
-
-   Das App-Passwort anschließend in `.env` eintragen. Nicht das normale Gmail-Passwort verwenden! Google App-Passwort beantragen:
+   Nicht das normale Gmail-Passwort verwenden, sondern ein App-Passwort:
    ```
    Google-Konto → Sicherheit → Bestätigung in zwei Schritten → App-Passwörter
-   ```   
-
+   ```
    Die `.env`-Datei darf nicht auf GitHub hochgeladen werden.
-   Ohne `.env` läuft die App, nur das Kontaktformular kann keine E-Mails versenden.
+
+   Ohne `.env` läuft die App trotzdem: Bei der Registrierung wird der Bestätigungslink im Terminal ausgegeben (Zeile `Verifizierungslink: ...`) und kann im Browser geöffnet werden. Die Test-Accounts unten sind bereits bestätigt.
+
 7. App starten:
    ```
    flask run
@@ -130,26 +130,23 @@ Wohnheim-Codes für eine eigene Registrierung (Projektkontext, keine echten Code
 FSWD-Team3/
 ├── README.md
 ├── LICENSE
-├── requirements.txt
 ├── docs/                     # Projektdokumentation
 └── webapp/
-    ├── app.py                # App, Konto-, Chat-, Profil- und statische Routen
+    ├── app.py                # App, Konto-, Chat-, Profil-, API- und statische Routen
     ├── auth.py               # load_logged_in_user, @login_required
     ├── chat.py               # Datenbankzugriffe für den Chat
     ├── database.py           # DB-Verbindung, flask init-db
     ├── forms.py              # WTForms-Formulare
     ├── posts.py              # Blueprint: CRUD für Beiträge
+    ├── requirements.txt      # Abhängigkeiten
     ├── instance/
     │   └── studynet.sqlite   # Datenbank mit Testdaten
     ├── sql/                  # Schema und Stammdaten
-    ├── static/css/           # Stylesheets und Bilder
+    ├── static/
+    │   ├── api/              # OpenAPI-Spezifikation der REST-API
+    │   └── css/              # Stylesheets und Bilder
     └── templates/            # Jinja2-Templates
 ```
-
-## Dokumentation
-
-Die komplette Projektdokumentation liegt im Ordner [`docs/`](docs/README.md).
-
 ## Lizenz
 
 [MIT](LICENSE)
