@@ -15,7 +15,7 @@
         <p>Das Löschen kann nicht rückgängig gemacht werden.</p>
          <form method="POST" action="" class="d-flex gap-2">
             {{ form.hidden_tag() }}
-            {{ form.submit(class="btn btn-danger", value="Ja, endgültig löschen") }}
+            <button type="submit" class="btn btn-danger">Ja, endgültig löschen</button>
             <a class="btn btn-outline-secondary" href="{{ url_for('posts.my_posts') }}">Abbrechen</a>
         </form>
     </div>

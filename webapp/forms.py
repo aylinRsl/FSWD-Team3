@@ -69,10 +69,10 @@ class LoginForm(FlaskForm):
 
 class PostForm(FlaskForm):
     # "Ich suche ..." / "Ich biete an ..."
-    type = RadioField('Was möchtest du?',
-                      choices=[('request', 'Ich suche …'),
-                               ('offer', 'Ich biete an …')],
-                      validators=[InputRequired(message='Bitte wähle suchen oder anbieten.')])
+    type = SelectField('Was möchtest du?',
+                       choices=[('request', 'Ich suche …'),
+                                ('offer', 'Ich biete an …')],
+                       validators=[DataRequired(message='Bitte wähle suchen oder anbieten.')])
 
     title = StringField('Titel',
                         validators=[DataRequired(message='Bitte gib einen Titel ein.'),
@@ -83,7 +83,7 @@ class PostForm(FlaskForm):
 
     # Die Auswahl (choices) wird in posts.py aus der Tabelle category geladen
     category_id = SelectField('Kategorie', coerce=int,
-                              validators=[InputRequired()])
+                              validators=[DataRequired()])
 
     reward_type = SelectField('Gegenleistung',
                               choices=[('none', 'Keine'),

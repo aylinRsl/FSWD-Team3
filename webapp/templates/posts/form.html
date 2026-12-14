@@ -10,19 +10,14 @@
             {{ form.hidden_tag() }}
 
             <div class="mb-3">
-                <div class="form-label">{{ form.type.label.text }}</div>
-                {% for option in form.type %}
-                    
-     <div class="form-check form-check-inline">
-                        {{ option(class="form-check-input") }}
-                        {{ option.label(class="form-check-label") }}
-                    </div>
-                {% endfor %}
+                {{ form.type.label(class="form-label") }}
+                {{ form.type(class="form-select") }}
                 {% for error in form.type.errors %}
                     <div class="text-danger small">{{ error }}</div>
                 {% endfor %}
             </div>
-     <div class="mb-3">
+
+            <div class="mb-3">
                 {{ form.title.label(class="form-label") }}
                 {{ form.title(class="form-control", placeholder="z. B. Hilfe beim Möbelaufbau gesucht") }}
                 {% for error in form.title.errors %}
@@ -37,7 +32,6 @@
                     <div class="text-danger small">{{ error }}</div>
                 {% endfor %}
             </div>
-          
 
             <div class="mb-3">
                 {{ form.category_id.label(class="form-label") }}
@@ -59,11 +53,10 @@
                         <div class="text-danger small">{{ error }}</div>
                     {% endfor %}
                 </div>
-            </div>   
-           
-           
+            </div>
+
             <div class="d-flex gap-2">
-                {{ form.submit(class="btn btn-success") }}
+                <button type="submit" class="btn btn-success">{{ button_text }}</button>
                 <a class="btn btn-outline-secondary" href="{{ url_for('posts.my_posts') }}">Abbrechen</a>
             </div>
         </form>
@@ -71,4 +64,3 @@
 </div>
 </div>
 {% endblock content %}
-    

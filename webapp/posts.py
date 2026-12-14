@@ -14,7 +14,10 @@ bp = Blueprint('posts', __name__, url_prefix='/beitraege')
 def get_category_choices():
     """Liest alle Kategorien für das Auswahlfeld aus der DB."""
     rows = get_db().execute('SELECT id, name FROM category ORDER BY name').fetchall()
-    return [(row['id'], row['name']) for row in rows]
+    choices = []
+    for row in rows:
+        choices.append((row['id'], row['name']))
+    return choices
 
 
 def get_own_post(post_id):
@@ -82,7 +85,8 @@ def create():
         flash('Dein Beitrag wurde veröffentlicht.', 'success') 
         return redirect(url_for('posts.my_posts'))
 
-    return render_template('posts/form.html', form=form, heading='Anfrage erstellen')
+    return render_template('posts/form.html', form=form, heading='Anfrage erstellen',
+                           button_text='Anfrage veröffentlichen')
 
 
 
@@ -93,7 +97,8 @@ def edit(post_id):
     post = get_own_post(post_id)
     form = PostForm(data=dict(post))      # GET: mit alten Werten vorausfüllen
     form.category_id.choices = get_category_choices()
-    form.submit.label.text = 'Änderungen speichern'
+    return render_template('posts/form.html', form=form, post=post, heading='Beitrag bearbeiten',
+                           button_text='Änderungen speichern')
 
     if form.validate_on_submit():
         db = get_db()
