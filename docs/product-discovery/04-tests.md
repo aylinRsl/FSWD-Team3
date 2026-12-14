@@ -35,7 +35,7 @@
 | Kategoriefilter ändern| Der zuvor ersteller Beitrag wird nicht mehr angezeigt und es werden auch nur Beiträge der jeweiligen kategorie angezeigt | Funktioniert wie erwartet| keine|
 | Mit einer Person chatten | Nachricht wird erfolgreich übermittelt| Funktioniert wie erwartet | keine |
 | Anfrage bearbeiten | Veränderungen werden angezeigt |Funktioniert wie erwartet | keine |
-| Anfrage als erledigt markieren| Anfrage wird nicht mehr in der Anfragenübersicht angezeigt |Funktioniert wie erwartet. Besonders positiv empfand der Tester die Funktion, dass man die Anfrage wieder öffnen kann, falls eine Person kurzfristig abspringt, ohne das man nochmal alles neu schreiben muss. Anmerkung: "Als erledigt markieren" eine andere Farbe geben, grau geht etwas unter | Farbauswahl überdenken|
+| Anfrage als erledigt markieren| Anfrage wird nicht mehr in der Anfragenübersicht angezeigt |Funktioniert wie erwartet. Besonders positiv empfand der Tester die Funktion, dass man die Anfrage wieder öffnen kann, falls eine Person kurzfristig abspringt, ohne das man nochmal alles neu schreiben muss. Anmerkung: "Als erledigt markieren" eine andere Farbe geben, grau geht etwas unter |Farbe wurde von Grau auf Grün geändert [cdb6c25](https://github.com/aylinRsl/FSWD-Team3/commit/cdb6c256b799bd68144ed6c2eeb0c173252c8611)|
 | Anfragenübesicht erneut aufrufen| Erledigte Anfrage wird nicht mehr angezeigt. | Funktioniert wie erwartet| keine|
 
 <br>
@@ -62,6 +62,6 @@ Der Tester empfand die Anwendung als intuitiv und leicht verständlich. Durch di
 <br>
 <br>
 
-**(1)*** Zu Beginn des Nutzertest trat eine Fehlermeldung auf, als der Tester die Anfragenübersicht öffnen wollte. Nach der ersten Korrektur fiel mir auf, dass die Kategoriennamen nicht mehr angezeigt wurden. Beide Fehler waren durch eine kurz vor dem Nutzertest vorgenommene Optimierung der SQL-Abfrage entstanden. Ich hatte die Anwendung vergessen erneut zu prüfen. Die Fehler wurden während des Nutzertests behoben (siehe [bbae42c](https://github.com/aylinRsl/FSWD-Team3/commit/bbae42cf387b7d426acd06c5d25b7d6e70845281)
+**(1)*** Zu Beginn des Nutzertest trat eine Fehlermeldung auf, als der Tester die Anfragenübersicht öffnen wollte. Nach der ersten Korrektur fiel mir auf, dass die Kategoriennamen nicht mehr angezeigt wurden. Beide Fehler waren durch eine kurz vor dem Nutzertest vorgenommene Optimierung der SQL-Abfrage entstanden. Ich hatte die Anwendung vergessen erneut zu prüfen. Die Fehler wurden während des Nutzertests behoben (siehe [bbae42c](https://github.com/aylinRsl/FSWD-Team3/commit/bbae42cf387b7d426acd06c5d25b7d6e70845281))
 
 
