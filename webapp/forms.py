@@ -10,9 +10,12 @@ ALLOWED_DOMAINS = [
     'zedat.fu-berlin.de',      # FU
     'fu-berlin.de',            # FU 
     'student.hu-berlin.de',    # HU
+    'campus.tu-berlin.de',     # TU
+    'tu-berlin.de',            # TU
     'htw-berlin.de',           # HTW
     'student.htw-berlin.de',   # HTW 
     'bht-berlin.de',           # BHT
+    'ash-berlin.de',
     ]
 
 # Validator mit 2 Parametern die WTForms akzeptiert
@@ -44,6 +47,12 @@ class RegistrationForm(FlaskForm):
     confirm_password = PasswordField('Confirm Password',
                         validators=[InputRequired(), EqualTo('password')])
     submit = SubmitField('Registrieren')
+    
+    #"deleted_<id>" ist für anonymisierte Konten reserviert (database.anonymize_user),
+    # daher wird es hier als Username nicht erlaubt
+    def validate_username(self, field):
+        if field.data.startswith('deleted_'):
+            raise ValidationError('Dieser Username ist nicht erlaubt.')
 
 class LoginForm(FlaskForm):
     # filter aus dem selben Grund wie bei registerForm
