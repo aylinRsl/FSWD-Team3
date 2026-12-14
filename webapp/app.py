@@ -168,6 +168,13 @@ def logout():
 @login_required
 def anfrage():
     db_con = database.get_db()
+
+    kategorie = request.args.get('kategorie')
+    categories = db_con.execute('SELECT name FROM category ORDER By name').fetchall()
+
+    if kategorie and kategorie not in [c['name'] for c in categories]:
+        flash('Diese Kategorie existiert nicht.', 'warning')
+        return redirect(url_for('anfrage'))
   
     sql_query =""" SELECT 
                        post.id,
@@ -187,7 +194,6 @@ def anfrage():
                     AND post.dormitory_id = ?
                     And user.is_verified = 1
                 """
-    kategorie = request.args.get('kategorie')
     parameter = [g.user['dormitory_id']]
 
     if kategorie:
@@ -197,12 +203,6 @@ def anfrage():
     sql_query += ' ORDER BY post.created_at DESC'
 
     posts = db_con.execute(sql_query, parameter).fetchall()
-
-    categories = db_con.execute('SELECT name FROM category ORDER By name').fetchall()
-
-    if kategorie and kategorie not in [c['name'] for c in categories]:
-        flash('Diese Kategorie existiert nicht.', 'warning')
-        return redirect(url_for('anfrage'))
 
     return render_template('anfragen.html', posts=posts, kategorie= kategorie, categories= categories)
 

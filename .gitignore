@@ -8,5 +8,3 @@ venv/
 
 # Ignore secret key specifically
 webapp/instance/config.py
-
-.env
