@@ -62,6 +62,6 @@ Der Tester empfand die Anwendung als intuitiv und leicht verständlich. Durch di
 <br>
 <br>
 
-**(1)*** Zu Beginn des Nutzertest trat eine Fehlermeldung auf, als der Tester die Anfragenübersicht öffnen wollte. Nach der ersten Korrektur fiel mir auf, dass die Kategoriennamen nicht mehr angezeigt wurden. Beide Fehler waren durch eine kurz vor dem Nutzertest vorgenommene Optimierung der SQL-Abfrage entstanden. Ich hatte die Anwendung vergessen erneut zu prüfen. Die Fehler wurden während des Nutzertests behoben (siehe [bbae42c](https://github.com/aylinRsl/FSWD-Team3/commitbbae42cf387b7d426acd06c5d25b7d6e70845281))
+**(1)*** Zu Beginn des Nutzertest trat eine Fehlermeldung auf, als der Tester die Anfragenübersicht öffnen wollte. Nach der ersten Korrektur fiel mir auf, dass die Kategoriennamen nicht mehr angezeigt wurden. Beide Fehler waren durch eine kurz vor dem Nutzertest vorgenommene Optimierung der SQL-Abfrage entstanden. Ich hatte die Anwendung vergessen erneut zu prüfen. Die Fehler wurden während des Nutzertests behoben (siehe [bbae42c](https://github.com/aylinRsl/FSWD-Team3/commit/bbae42cf387b7d426acd06c5d25b7d6e70845281)
 
 

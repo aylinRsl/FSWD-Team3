@@ -48,10 +48,10 @@ Ich habe das Feature „Beiträge“ vertikal von der Datenbank bis ins Frontend
 2. In der Navigation auf **„+ Anfrage erstellen“** klicken (URL: `/beitraege/neu?typ=request`).
 3. Ohne Eingaben auf **„Anfrage veröffentlichen“** klicken → unter „Titel“ erscheint rot „Bitte gib einen Titel ein.“
 4. Bei **„Gegenleistung“** den Punkt **„Kleiner Geldbetrag“** wählen und **„Details zur Gegenleistung“** leer lassen → Fehler „Bitte gib bei Geld kurz an, wie viel du anbietest.“
-5. Formular vollständig ausfüllen (z. B. „Ich suche …“, Titel „Hilfe beim Möbelaufbau“, Kategorie „Wohnen & WG“) und absenden → gelben Meldung „Dein Beitrag wurde veröffentlicht.“, Weiterleitung zu **„Meine Beiträge“** (`/beitraege/meine`). Der Beitrag steht dort mit gelben Badge **„offen“**.
+5. Formular vollständig ausfüllen (z. B. „Ich suche …“, Titel „Hilfe beim Möbelaufbau“, Kategorie „Wohnen & WG“) und absenden → grüne Meldung „Dein Beitrag wurde veröffentlicht.“, Weiterleitung zu **„Meine Beiträge“** (`/beitraege/meine`). Der Beitrag steht dort mit grünem Badge **„offen“**.
 6. Einen zweiten Beitrag mit **„Ich biete an …“** erstellen. Oben auf **„Ich suche“** bzw. **„Ich biete an“** klicken → die Liste zeigt nur Anfragen bzw. nur Angebote.
 7. Bei einem Beitrag auf **„Bearbeiten“** klicken → das Formular ist mit den alten Werten ausgefüllt. Titel ändern, **„Änderungen speichern“** → Meldung „Dein Beitrag wurde aktualisiert.“, der neue Titel wird angezeigt.
-8. **„Als erledigt markieren“** klicken → das Badge wird grün **„erledigt“**, der Button heißt jetzt **„Wieder öffnen“**.
+8. Auf den grünen Button **„Als erledigt markieren“** klicken → das Badge wird grau **„erledigt“**, der Button heißt jetzt **„Wieder öffnen“**.
 9. **„Löschen“** klicken → Bestätigungsseite „Beitrag wirklich löschen?“. **„Abbrechen“** führt zurück, **„Ja, endgültig löschen“** löscht den Beitrag → Meldung „Dein Beitrag wurde gelöscht.“
 10. Mit einem zweiten Konto anmelden und `/beitraege/<id>/bearbeiten` von einem fremden Beitrag aufrufen → Fehler **403 Forbidden**.
 
@@ -89,6 +89,7 @@ I owned Portfolio **C** in our **4-person** team.
 | Link „Meine Beiträge“ in der Navigation, damit man die eigenen Beiträge direkt findet | [f2bc681](https://github.com/aylinRsl/FSWD-Team3/commit/f2bc681) |
 | Profilseite: „+ Neue Anfrage“ / „+ Neues Angebot“ öffnen das Formular mit der richtigen Vorauswahl | [9ec6769](https://github.com/aylinRsl/FSWD-Team3/commit/9ec6769), *27.11.:* Änderung mit Nastasya abgesprochen |
 | | *29.11.:* Miriam geholfen, „Anfrage erstellen“ bei sich zum Laufen zu bringen (`git pull`, `flask init-db`, Login) |
+| Button „Als erledigt markieren“ grün hervorgehoben, nach Feedback | [cdb6c25](https://github.com/aylinRsl/FSWD-Team3/commit/cdb6c25), [9f88828](https://github.com/aylinRsl/FSWD-Team3/commit/9f88828), *14.12.:* |
 | **Design + Code Coherence** | |
 | Werte im Formular passen zu den CHECK-Regeln im Datenmodell (`type`, `reward_type`) | [5ff9c5a](https://github.com/aylinRsl/FSWD-Team3/commit/5ff9c5a), [5dfce56](https://github.com/aylinRsl/FSWD-Team3/commit/5dfce56) |
 | Meine Templates erben von `layout.html`, damit alle Seiten gleich aussehen | [113eb94](https://github.com/aylinRsl/FSWD-Team3/commit/113eb94) |
