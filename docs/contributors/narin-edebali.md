@@ -95,7 +95,7 @@ I owned Portfolio **C** in our **4-person** team.
 | Portfolio Task | Proof |
 | :-- | :-- |
 | **User Experience** | |
-| Zentrale User Journey als Ablaufdiagramm dargestellt und an die echten Seiten der App angepasst | [Ablaufdiagramm](../assets/StudyNet-Ablaufdiagramm.pdf) |
+| Zentrale User Journey als Ablaufdiagramm dargestellt und an die echten Seiten der App angepasst | [Ablaufdiagramm](../assets/StudyNet-Ablaufdiagramm.png) |
 | Bestätigungsseite vor dem Löschen (ohne JavaScript), mit „Abbrechen“ | [4ea901b](https://github.com/aylinRsl/FSWD-Team3/commit/4ea901b), [DD 02](../design-decisions/NarinE/dd-02.md) |
 | Verständliche Fehlermeldungen direkt am jeweiligen Formularfeld | [4ca8ab7](https://github.com/aylinRsl/FSWD-Team3/commit/4ca8ab7), [58479f7](https://github.com/aylinRsl/FSWD-Team3/commit/58479f7) |
 | Hinweis bei leerer Liste, Filter „Ich suche“ / „Ich biete an“, Pagination mit „Weiter / Zurück“ | [c833e65](https://github.com/aylinRsl/FSWD-Team3/commit/c833e65), [a98ad23](https://github.com/aylinRsl/FSWD-Team3/commit/a98ad23) |

@@ -70,6 +70,7 @@ Hilfsbereite Personen sehen auf der Plattform, wo Hilfe gebraucht wird, und sie 
 ### Ablaufdiagramm
 
 ![Ablaufdiagramm StudyNet](assets/StudyNet-Ablaufdiagramm.png)
+
 ---
 
 ## Initial Target Scope (as per Assignment)
