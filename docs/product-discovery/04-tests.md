@@ -4,7 +4,7 @@
 
 ## Testvorgehen
 
-- **Datum:** 11.12.2026
+- **Datum:** Stand vom 11.12.2026 vor Einführung der E-Mail-Verifizierung [siehe DD-04 ](../design-decisions/AylinRC/dd-04.md)
 - **Durchführende Person:** Miriam K.
 - **Was wurde getestet:** Funktion, Benutzerfreundlichkeit und ob alle Kernfunktionen funktionieren. 
 - **Mit wem:** Mohammed K. (fachfremde Person ohne Vorkenntnisse über das Projekt, verfügt über eine der zugelassenen Uni-E-Mails). Dadurch soll überprüft werden, ob die Anwendung auch für Personen, die sie zum ersten Mal nutzen, verständlich und intuitiv bedienbar ist. 
