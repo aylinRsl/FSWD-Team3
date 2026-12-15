@@ -203,8 +203,9 @@ def anfrage():
     sql_query += ' ORDER BY post.created_at DESC'
 
     posts = db_con.execute(sql_query, parameter).fetchall()
+    chat_form = ConfirmForm()
 
-    return render_template('anfragen.html', posts=posts, kategorie= kategorie, categories= categories)
+    return render_template('anfragen.html', posts=posts, kategorie= kategorie, categories= categories, chat_form=chat_form)
 
 @app.route('/chat')
 @login_required

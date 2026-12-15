@@ -196,3 +196,14 @@ input, button {
     color: var(--color-main);
     font-weight: 600;
 }
+
+.btn-chat {
+    background-color: var(--color-button);
+    color: white;
+    border: none;
+}
+
+.btn-chat:hover {
+    background-color: var(--color-button-hover);
+    color: white;
+}
