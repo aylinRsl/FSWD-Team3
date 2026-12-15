@@ -57,7 +57,6 @@ Ich habe das Feature „Beiträge“ vertikal von der Datenbank bis ins Frontend
 
 
 ### Proof of Ownership
-### Proof of Ownership
 | Activities | Proof, e.g., git commits | Sources used |
 | :-- | :-- | :-- |
 | Formular `PostForm` (Art, Titel, Beschreibung, Kategorie, Gegenleistung) mit Validierung | [4070f4b](https://github.com/aylinRsl/FSWD-Team3/commit/4070f4b), [5ff9c5a](https://github.com/aylinRsl/FSWD-Team3/commit/5ff9c5a), [560fe19](https://github.com/aylinRsl/FSWD-Team3/commit/560fe19), [831bc6f](https://github.com/aylinRsl/FSWD-Team3/commit/831bc6f), [af9c352](https://github.com/aylinRsl/FSWD-Team3/commit/af9c352), [5dfce56](https://github.com/aylinRsl/FSWD-Team3/commit/5dfce56), [bfa8205](https://github.com/aylinRsl/FSWD-Team3/commit/bfa8205), [cdd3b56](https://github.com/aylinRsl/FSWD-Team3/commit/cdd3b56), [5f568d9](https://github.com/aylinRsl/FSWD-Team3/commit/5f568d9) | [FSWD Notebook User Interfaces 2.1 Formular-Klasse](https://hwrberlin.github.io/fswd/user-interfaces.html#21-a-minimal-example-form-to-create-a-new-to-do-item), [2.2 Fields und Validators](https://hwrberlin.github.io/fswd/user-interfaces.html#22-wtforms-fields-and-validators), [2.3 SelectField](https://hwrberlin.github.io/fswd/user-interfaces.html#23-another-example-form-to-edit-a-to-do-item) |
@@ -80,23 +79,32 @@ Ich habe das Feature „Beiträge“ vertikal von der Datenbank bis ins Frontend
 
 I owned Portfolio **C** in our **4-person** team.
 
+
 | Portfolio Task | Proof |
 | :-- | :-- |
 | **User Experience** | |
+| Zentrale User Journey als Ablaufdiagramm dargestellt und an die echten Seiten der App angepasst | [Ablaufdiagramm](../assets/StudyNet-Ablaufdiagramm.pdf) |
 | Bestätigungsseite vor dem Löschen (ohne JavaScript), mit „Abbrechen“ | [4ea901b](https://github.com/aylinRsl/FSWD-Team3/commit/4ea901b), [DD 02](../design-decisions/NarinE/dd-02.md) |
 | Verständliche Fehlermeldungen direkt am jeweiligen Formularfeld | [4ca8ab7](https://github.com/aylinRsl/FSWD-Team3/commit/4ca8ab7), [58479f7](https://github.com/aylinRsl/FSWD-Team3/commit/58479f7) |
-| Hinweis bei leerer Liste, Filter „Ich suche“ / „Ich biete an“ | [c833e65](https://github.com/aylinRsl/FSWD-Team3/commit/c833e65) |
+| Hinweis bei leerer Liste, Filter „Ich suche“ / „Ich biete an“, Pagination mit „Weiter / Zurück“ | [c833e65](https://github.com/aylinRsl/FSWD-Team3/commit/c833e65), [a98ad23](https://github.com/aylinRsl/FSWD-Team3/commit/a98ad23) |
 | Status „offen“ / „erledigt“ als farbiges Badge sichtbar und direkt in der Liste änderbar | [3bd38a2](https://github.com/aylinRsl/FSWD-Team3/commit/3bd38a2), [DD 01](../design-decisions/NarinE/dd-01.md) |
 | Link „Meine Beiträge“ in der Navigation, damit man die eigenen Beiträge direkt findet | [f2bc681](https://github.com/aylinRsl/FSWD-Team3/commit/f2bc681) |
 | Profilseite: „+ Neue Anfrage“ / „+ Neues Angebot“ öffnen das Formular mit der richtigen Vorauswahl | [9ec6769](https://github.com/aylinRsl/FSWD-Team3/commit/9ec6769), *27.11.:* Änderung mit Nastasya abgesprochen |
+| Button „Als erledigt markieren“ grün hervorgehoben | [cdb6c25](https://github.com/aylinRsl/FSWD-Team3/commit/cdb6c25), [9f88828](https://github.com/aylinRsl/FSWD-Team3/commit/9f88828), *14.12.:* Feedback umgesetzt |
+| Einheitliche Begriffe in App und Doku: „Gegenleistung“, „Ich suche / Ich biete an“, „offen / erledigt“ | [1c70541](https://github.com/aylinRsl/FSWD-Team3/commit/1c70541) |
 | | *29.11.:* Miriam geholfen, „Anfrage erstellen“ bei sich zum Laufen zu bringen (`git pull`, `flask init-db`, Login) |
-| Button „Als erledigt markieren“ grün hervorgehoben, nach Feedback | [cdb6c25](https://github.com/aylinRsl/FSWD-Team3/commit/cdb6c25), [9f88828](https://github.com/aylinRsl/FSWD-Team3/commit/9f88828), *14.12.:* |
+|  |  |
 | **Design + Code Coherence** | |
 | Werte im Formular passen zu den CHECK-Regeln im Datenmodell (`type`, `reward_type`) | [5ff9c5a](https://github.com/aylinRsl/FSWD-Team3/commit/5ff9c5a), [5dfce56](https://github.com/aylinRsl/FSWD-Team3/commit/5dfce56) |
 | Meine Templates erben von `layout.html`, damit alle Seiten gleich aussehen | [113eb94](https://github.com/aylinRsl/FSWD-Team3/commit/113eb94) |
+| Einheitliche Regeln für Login und Berechtigung nur eingeloggt (`login_required`), nur eigene Beiträge (404 / 403), CSRF-Token bei allen POST-Formularen | [d1bc49e](https://github.com/aylinRsl/FSWD-Team3/commit/d1bc49e), [6f7f271](https://github.com/aylinRsl/FSWD-Team3/commit/6f7f271), [ee7d6f1](https://github.com/aylinRsl/FSWD-Team3/commit/ee7d6f1) |
+| main lauffähig gehalten: Löschen nach dem Chat-Umbau angepasst (`message.post_id` gab es nicht mehr) | [7bbb158](https://github.com/aylinRsl/FSWD-Team3/commit/7bbb158) |
 | Merge-Konflikt in `forms.py` gelöst, Formulare von Aylin und Nastasya behalten | [eef0e6a](https://github.com/aylinRsl/FSWD-Team3/commit/eef0e6a) |
-| Doppelte Kategorien vermieden: meine `insert_categories.sql` entfernt, Kategorien kommen aus den gemeinsamen Stammdaten | [1a5bd6f](https://github.com/aylinRsl/FSWD-Team3/commit/1a5bd6f) |
+| Doppelte Kategorien vermieden meine `insert_categories.sql` entfernt, Kategorien kommen aus den gemeinsamen Stammdaten | [1a5bd6f](https://github.com/aylinRsl/FSWD-Team3/commit/1a5bd6f) |
 | Einheitliche Namen im Datenbankschema (`category_id`, `TEXT`, `ON DELETE`) | [be917e3](https://github.com/aylinRsl/FSWD-Team3/commit/be917e3), [2eaa7e6](https://github.com/aylinRsl/FSWD-Team3/commit/2eaa7e6), [4631758](https://github.com/aylinRsl/FSWD-Team3/commit/4631758) |
+
+
+---
 
 
 ## Design Decisions that I led
@@ -106,13 +114,7 @@ I owned Portfolio **C** in our **4-person** team.
 
 
 ## AI Directory
-
-[You must maintain a comprehensive AI Directory, as per [FB1 Regulations on Generative AI Use](../assets/pdf/FB1_KI_Regelung_DE_ENG.pdf). "Catch-all" disclosure (like "AI Tool used for bugfixing") is generally not sufficient. You may list an *AI Tool* multiple times, e.g., if you have used it for different purposes / in different parts of your project. Any use of Agentic AI is **strictly prohibited**.]
-
-## AI Directory
-
-| #   | AI Tool | Purpose of Use | Affected Sections (Code + Docs) | Remarks, Procedure, Prompts |
-| :-- | :--     | :--            | :--                             | :--                         |
+                      |
 | 01  | Claude | Hilfe bei Git, Terminal und Fehlermeldungen | Arbeit mit dem Branch `feature/beitraege-crud`, Merges in `main`, Merge-Konflikte in `webapp/forms.py` ([eef0e6a](https://github.com/aylinRsl/FSWD-Team3/commit/eef0e6a)) und `studynet.sqlite`, venv und `pip install -r requirements.txt` | 22.11.–15.12.2026. Ich habe Screenshots von Terminal-Ausgaben geschickt (z. B. „not a git repository“, `FileNotFoundError`, „rejected“, Merge-Konflikt, Vim-Editor, `ModuleNotFoundError`, falscher Ordner) und nach der Ursache und den nächsten Befehlen gefragt. Die Befehle habe ich selbst ausgeführt. |
 | 02  | Claude | Anleitung für kleine Verbesserungen und eine Fehlerbehebung | `webapp/templates/layout.html` (Link „Meine Beiträge“, [f2bc681](https://github.com/aylinRsl/FSWD-Team3/commit/f2bc681)), `webapp/posts.py` (Einrückungsfehler in `delete` behoben, [f39ea00](https://github.com/aylinRsl/FSWD-Team3/commit/f39ea00)), `webapp/templates/profile.html` (Profil-Links, [9ec6769](https://github.com/aylinRsl/FSWD-Team3/commit/9ec6769)) | 27.11.2026. Claude hat erklärt, wo ich die Links einfügen oder ändern muss und wie ich mit `git checkout origin/main -- posts.py` die richtige Version von `posts.py` zurückhole. Die Änderungen habe ich selbst gemacht, getestet und committet. |
 | 03  | Claude | Code Erklärung für Pagination | `webapp/posts.py` (`my_posts`, `delete`), `webapp/templates/posts/my_posts.html` ([ff391b0](https://github.com/aylinRsl/FSWD-Team3/commit/ff391b0), [e036304](https://github.com/aylinRsl/FSWD-Team3/commit/e036304), [7bbb158](https://github.com/aylinRsl/FSWD-Team3/commit/7bbb158), [a98ad23](https://github.com/aylinRsl/FSWD-Team3/commit/a98ad23)) | 09.12.2026. Prompts: „Erkläre mir genau wie ich Pagination einsetzen kann und das schritt für schritt“. Claude hat die Pagination nach Flask 5.3/5.4/8.1 und REST API 5.3/7.3 erklärt und neue Sachen vorgeschlagen. Ich habe den Code selbst eingefügt, Fehler beim Einfügen korrigiert, getestet und committet. |
