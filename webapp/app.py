@@ -4,8 +4,8 @@ import sqlite3
 import auth, chat
 from dotenv import load_dotenv
 from auth import login_required
-from forms import ContactForm, RegistrationForm, LoginForm
-from flask import Flask, render_template, url_for, flash, redirect, session, g, request, jsonify
+from forms import ChatMessageForm, ConfirmForm, ContactForm, RegistrationForm, LoginForm
+from flask import Flask, abort, render_template, url_for, flash, redirect, session, g, request, jsonify
 from flask_mail import Mail, Message
 from werkzeug.security import check_password_hash, generate_password_hash
 from datetime import timedelta
@@ -222,8 +222,9 @@ def chat_detail(chat_id):
     chats = chat.get_user_chats(g.user['id'])
     messages = chat.get_messages(chat_id)
     partner = chat.get_chat_partner(chat_id, g.user['id'])
+    form = ChatMessageForm()
 
-    return render_template('chat.html', chats=chats, messages=messages, partner=partner, active_chat_id=chat_id)
+    return render_template('chat.html', chats=chats, messages=messages, partner=partner, active_chat_id=chat_id, form=form)
 
 @app.route('/chat/<int:chat_id>/send', methods=['POST'])
 @login_required
@@ -232,18 +233,21 @@ def send_chat_message(chat_id):
         flash('Du hast keinen Zugriff auf diesen Chat.', 'danger')
         return redirect(url_for('nachrichten'))
 
-    body = request.form['body'].strip()
-    if not body:
-        flash('Deine Nachricht darf nicht leer sein.', 'warning')
-        return redirect(url_for('chat_detail', chat_id=chat_id))
+    form = ChatMessageForm()
+    if form.validate_on_submit():
+        body = form.body.data.strip()
 
     chat.send_message(chat_id, g.user['id'], body)
 
     return redirect(url_for('chat_detail', chat_id=chat_id))
 
-@app.route('/chat/start/<int:post_id>')
+@app.route('/chat/start/<int:post_id>', methods=['POST'])
 @login_required
 def start_chat(post_id):
+
+    form = ConfirmForm()
+    if not form.validate_on_submit():
+        abort(400)
     post = database.get_db().execute(
         'SELECT author_id FROM post WHERE id = ? AND dormitory_id = ?;',
         (post_id, g.user['dormitory_id'])
