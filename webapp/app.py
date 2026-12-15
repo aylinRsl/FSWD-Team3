@@ -175,6 +175,9 @@ def anfrage():
 
     page, per_page, offset = get_page_args( page_parameter= 'page', 
                                             per_page_parameter='per_page')
+
+    per_page = 10
+    offset= (page-1) * per_page
     
     kategorie = request.args.get('kategorie')
     categories = db_con.execute('SELECT name FROM category ORDER By name').fetchall()

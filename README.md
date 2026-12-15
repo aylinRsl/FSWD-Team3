@@ -88,13 +88,13 @@ Mehr dazu in der [Dokumentation](docs/README.md) sowie in der  [Value Propositio
 **Hinweis**
 - **Test-Account 1:** Einen Beitrag erstellen
 - **Test-Account 2:** Dem zuvor erstellten Beitrag suchen und einen Chat starten.
-- **Test-Account 3:** Einen Account in einem anderen Wohnheim registrieren, um die Wohnheimbeschränkung zu überprüfen. Der zuvor erstellte Beitrag darf dort nicht angezeigt werden.
+- **Test-Account 3:** Um die Wohnheimbeschränkung zu überprüfen. Der zuvor erstellte Beitrag darf dort nicht angezeigt werden.
 
 | E-Mail | Passwort | Wohnheim |
 | :-- | :-- | :-- |
 | test1@stud.hwr-berlin.de | 12345678 |Wohnheim Haus Unger |
 | test2@stud.hwr-berlin.de | 12345678 |Wohnheim Haus Unger |
-| Freiwählbar | Freiwählbar | Oberfeldstraße (Victor Jara), Wassertorplatz |
+| t_Müller25@stud.hwr-berlin.de | TischStuhl |Wohnheim Wassertorplatz |
 
 
 

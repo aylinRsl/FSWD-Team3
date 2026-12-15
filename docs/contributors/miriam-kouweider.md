@@ -10,7 +10,7 @@ Mein Ziel ist es, das Modul erfolgreich abzuschließen mit einer sehr guten Note
 
 ### Personal goals
 
-Genauso wichtig wie die Note ist mir auch, die Inhalte wirklich zu verstehen, sodass ich nach Abschluss des Moduls eigenständig eine Website mit Datenbankanbindung entwickeln kann. Dabei möchte ich insbesondere die technischen Zusammenhänge wirklich verstehen, da diese Kenntnisse schon bereits bei mir auf der Arbeit eine wichtige Rolle spielen. Außerdem sehe ich das Modul als Chance, ein eigenes GitHub-Portfolio aufzubauen.
+Genauso wichtig wie die Note ist mir auch, die Inhalte wirklich zu verstehen, sodass ich nach Abschluss des Moduls eigenständig eine Website mit Datenbankanbindung entwickeln kann. Dabei möchte ich insbesondere die technischen Zusammenhänge wirklich verstehen, da diese Kenntnisse bereits bei mir auf der Arbeit eine wichtige Rolle spielen. Außerdem sehe ich das Modul als Chance, ein eigenes GitHub-Portfolio aufzubauen.
 
 ---
 
@@ -38,11 +38,12 @@ Mir ist weiterhin bewusst, dass ich, sofern ich zur Erstellung dieser Arbeit KI-
 
 Ich habe das Feature "Anfragenübersicht und Filterung" vertikal von der DB bis ins Frontend umgesetzt. Angemeldete Bewohner\*innen können alle offenen Anfragen und Angebote ihres eigenen Wohnheims einsehen, diese nach vorgegebenen Kategorien filtern und über die Anfragenübersicht Kontakt zu den Ersteller\*innen aufnehmen.
 
-- **Datenbank:** Abruf der Beiträge aus der Tabelle `/post` mithilfe von SQL. Tabellen `/category`, `/user` werden über Joins verkünpft, damit werden die zugehörigen Kategorien und Benutzernamen abgerufen.
+- **Datenbank:** Abruf der Beiträge aus der Tabelle `/post` mithilfe von SQL. Tabellen `/category`, `/user` werden über Joins verknüpft, damit werden die zugehörigen Kategorien und Benutzernamen abgerufen.
 - **Backend:** Implementierung der Route `/anfragen` in `/app.py`. Abruf der passenden Beiträge aus der Datenbank und Übergabe dieser an das HTML-Template. Bei ungültigen Kategorien wird man wieder zur ungefilterten Anfragenübersicht mit Warnung weitergeleitet.
-- **Filterung:** Beschränkung der Beitragsanzeige auf das eigene Wohnheim, Filterung anhand vorgegebener Kategorien, ausblenden abgeschlossener Beiträge. Auch werden die Beiträge chronologisch absteigend sortiert nach Erstellungsdatum.
+- **Filterung:** Beschränkung der Beitragsanzeige auf das eigene Wohnheim, Filterung anhand vorgegebener Kategorien, Ausblenden abgeschlossener Beiträge. Auch werden die Beiträge chronologisch absteigend sortiert nach Erstellungsdatum.
 - **Frontend:** Erstellung des Templates `/anfragen.html`. Dynamische Darstellung der Beiträge mittels Jinja, Unterscheidung zwischen Anfragen und Angeboten, Anzeige der Gegenleistung und des Erstellungsdatums.
 - **UI-Gestaltung:** Erstellung des Templates `/anfragen.html` und `/layout.html`(diente als Grundlage für alle Seiten). Gestaltung der Beitragskarten und Kategorienavigation mittels Bootstrap und CSS, dynamische Hervorhebung der ausgewählten Kategorie, Anzeige eines Hinweises bei fehlenden Beiträgen sowie Einbindung der Kontaktaufnahme über den Chat.
+- **Pagination:** Beiträge werden auf mehrere Seiten verteilt, pro Seite werden nur noch zehn Beiträge angezeigt.
 
 
 ### Walkthrough
@@ -56,13 +57,14 @@ Ich habe das Feature "Anfragenübersicht und Filterung" vertikal von der DB bis 
 1. Mit Test-Account 1 [siehe Testzugänge](../../README.md) einloggen und in der Navigation auf **"Anfragen"** klicken.
 2. Es erscheinen alle offenen Anfragen ("Ich suche") und Angebote ("Ich biete an") aus dem eigenen Wohnheim, die neusten werden als erstes angezeigt. 
 3. Jede Beitragskarte zeigt Titel, Art, Kategorie, Datum, Beschreibung, ggf. Gegenleistung und den Username der Ersteller\*in und über **"Jetzt chatten"** kann man direkt mit der jeweiligen Ersteller\*in Kontakt aufnehmen. Bei eigenen Beiträgen wird **"Jetzt chatten"** ausgeblendet.
+4. Sind mehr als zehn Beiträge vorhanden, kann auf die nächste Seite geklickt werden.
 
 **3. Filter nach Kategorie**
 1. Auf **"Tools & Skills"** klicken.
 2. Nur Beiträge dieser Kategorie werden angezeigt, der Button wird dunkelgrün hervorgehoben. Die URL lautet `anfragen?kategorie=Tools+%26+Skills`.
-3. Falls es noch keine Beiträge in der Kategroie gibt, gibt es den Hinweis "Es gibt noch keine Beiträge."
+3. Falls es noch keine Beiträge in der Kategorie gibt, gibt es den Hinweis "Es gibt noch keine Beiträge."
 4. Auf **"Alle"** klicken für die vollständige Übersicht, damit wird der vorherige Kategorienfilter zurückgesetzt.
-5. Manuell eine Kategorie eingeben die nicht existiert, zb. über die URL `127.0.0.1:5000/anfragen?kategorie=Bücher`. 
+5. Manuell eine Kategorie eingeben, die nicht existiert, z.B. über die URL `127.0.0.1:5000/anfragen?kategorie=Bücher`. 
 6. Die Warnung "Diese Kategorie existiert nicht." erscheint und Nutzer wird zur ungefilterten Anfragenübersicht weitergeleitet.
 
 **4. Beitrag erstellen**
@@ -74,7 +76,7 @@ Ich habe das Feature "Anfragenübersicht und Filterung" vertikal von der DB bis 
 2. Der Chat mit Test-Account 1 öffnet sich.
 
 **6. Nur das eigene Wohnheim sichtbar**
-1. Du kannst dich aus dem Browser aus Schritt 5 abmelden, nun mit einem Account aus einem anderen Wohnheim einloggen, Testzugang dafür ist freiwählbar [siehe Testzugänge](../../README.md)
+1. Du kannst dich aus dem Browser aus Schritt 5 abmelden, logge dich mit dem Account Test-Account 3 ein [siehe Testzugänge](../../README.md)
 2. Der Beitrag aus Schritt 4 ist dort nicht sichtbar.
 
 **7. Erledigte Beiträge werden ausgeblendet**
@@ -82,9 +84,11 @@ Ich habe das Feature "Anfragenübersicht und Filterung" vertikal von der DB bis 
 2. Zurück zu **"Anfragen"** und dieser Beitrag wird nicht mehr angezeigt.
 
 **8. Beiträge gelöschter Konten werden ausgeblendet**
-1. Mit Test-Account 2 einen Beitrag erstellen und anschließend das Konto löschen.
-2. Test-Account 1 einloggen und "Anfragen" aufrufen.
-3. Der Beitrag des gelöschten Kontos wird nicht mehr angezeigt. 
+1. Registriere ein neues Konto im Wohnheim **Haus Unger** (Wohnheim-Code: `Unge-0Yww-RZHA`) mit einer Uni-E-Mail und bestätige sie über den Link. Falls du bereits ein Konto in **Haus Unger** angelegt hast, kannst du dich auch damit einloggen. **Nicht Test-Account 1 oder Test-Account 2 löschen!**
+2. Erstelle mit dem Account einen Beitrag.
+3. Logge dich mit Test-Account 1 ein und überprüfe, ob der Beitrag unter **"Anfragen"** angezeigt wird.
+4. Logge dich wieder mit dem neuen Konto ein und lösche es im Profil über **"Konto löschen"**.
+5. Logge dich erneut mit Test-Account 1 ein. Der Beitrag des gelöschten Kontos wird nicht mehr angezeigt.
 
 ### Proof of Ownership
 
@@ -99,10 +103,9 @@ Ich habe das Feature "Anfragenübersicht und Filterung" vertikal von der DB bis 
 |Fehlerbehebung in der SQL-Abfrage,`/anfragen.html` anpassen, aufgefallen während eines Nutzertests |[bbae42c](https://github.com/aylinRsl/FSWD-Team3/commit/bbae42cf387b7d426acd06c5d25b7d6e70845281)| -| 
 |"Jetzt chatten" bei eigenen Beiträgen ausblenden, aufgrund von Nutzerfeedback|[be51661](https://github.com/aylinRsl/FSWD-Team3/commit/be51661e1a207b31ae75ce35eb09d38d8a2e7812), [Nutzertest](../product-discovery/04-tests.md)| -|
 |Kategorien dynamisch aus der Datenbank laden|[39f9f75](https://github.com/aylinRsl/FSWD-Team3/commit/39f9f7521beef593c3e65f4154059d8878712581)| -|
-|Bei ungültige Kategorien Warnung und weiterleitung zur ungefilterten Anfragenübersicht |[e52441c](https://github.com/aylinRsl/FSWD-Team3/commit/e52441cb5d58beb8de21061f519d8ed06cf6c91f)| -| 
-
-
-
+|Bei ungültigen Kategorien Warnung und Weiterleitung zur ungefilterten Anfragenübersicht |[e52441c](https://github.com/aylinRsl/FSWD-Team3/commit/e52441cb5d58beb8de21061f519d8ed06cf6c91f)| -| 
+|Pagination in Anfragenübersicht implementiert |[8a82d1d](https://github.com/aylinRsl/FSWD-Team3/commit/8a82d1d58eb83498ff57ccbae6d44c0e84abf2d8)| [How to use flask-paginate.](https://gist.github.com/mozillazg/69fb40067ae6d80386e10e105e6803c9)| 
+|Fehlerbehebung bei Gegenleistung, dankeschön soll nicht leer bleiben dürfen|[256f873](https://github.com/aylinRsl/FSWD-Team3/commit/256f873503c179b552dfc2fbb469a2c39173f20d)| - | 
 
 **Anmerkung:** Das [FSWD-Notebook](https://hwrberlin.github.io/fswd/) diente als Grundlage für alle Schritte. Zusätzlich verwendete Quellen sind in der jeweiligen Tabellenzeile aufgeführt.
 
@@ -117,12 +120,13 @@ Ich habe das Feature "Anfragenübersicht und Filterung" vertikal von der DB bis 
 |Create Tables vervollständigt + Datenbankanbindung angefangen| [c08019a](https://github.com/aylinRsl/FSWD-Team3/commit/c08019a6ba3e497b8f89213034afa9f98bcdd7b5) | [FSWD-Notebook](https://hwrberlin.github.io/fswd/), [Flask-Dokumentation](https://flask.palletsprojects.com/en/stable/tutorial/database/)|
 |Datenbankanbindung, app.py & database.py vervollständigt| [d629045](https://github.com/aylinRsl/FSWD-Team3/commit/d6290450aa7b51bfc1098f744e4cf9a76300319a) | [FSWD-Notebook](https://hwrberlin.github.io/fswd/), Siehe KI-Verzeichnis 02|
 |Logo hinzugefügt| [3750743](https://github.com/aylinRsl/FSWD-Team3/commit/3750743c29e1724e675e576b21b82ceae56a1a3a) | Siehe KI-Verzeichnis 05|
-|Erstellung des Master- Layout `/layout.html` Navigationbar angepasst| [046ec37](https://github.com/aylinRsl/FSWD-Team3/commit/046ec37580ac2f65b855d26fb654352f7d7b619b) |[Bootstrap Dokumentation](https://getbootstrap.com/docs/5.2/getting-started/introduction/)|
-|Erstellung des Master- Layout `/layout.html` CSS-Gestaltung| [4c828f5](https://github.com/aylinRsl/FSWD-Team3/commit/4c828f52d35f107713354477c29f8092a7b9b3f3) |[FSWD-Notebook](https://hwrberlin.github.io/fswd/), siehe KI Verzeichnis 01|
+|Mitwirkung des Master-Layout `/layout.html` Navigationbar angepasst| [046ec37](https://github.com/aylinRsl/FSWD-Team3/commit/046ec37580ac2f65b855d26fb654352f7d7b619b) |[Bootstrap Dokumentation](https://getbootstrap.com/docs/5.2/getting-started/introduction/)|
+|Mitwirkung des Master- Layout `/layout.html` CSS-Gestaltung| [4c828f5](https://github.com/aylinRsl/FSWD-Team3/commit/4c828f52d35f107713354477c29f8092a7b9b3f3) |[FSWD-Notebook](https://hwrberlin.github.io/fswd/), siehe KI Verzeichnis 01|
 |Erstellung der Homepage| [1d91032](https://github.com/aylinRsl/FSWD-Team3/commit/1d9103226c214db7ce0ec69e35bc1b3a0cdc0fd0), [e52441c](https://github.com/aylinRsl/FSWD-Team3/commit/e52441cb5d58beb8de21061f519d8ed06cf6c91f) |[FSWD-Notebook](https://hwrberlin.github.io/fswd/), [Bootstrap Dokumentation](https://getbootstrap.com/docs/5.2/getting-started/introduction/), siehe KI Verzeichnis 04, 06|
 |Anpassung der Schriftgrößen in 'style.css' aufgrund von Nutzerfeedback| [Nutzertest](../product-discovery/04-tests.md), [d53a13e](https://github.com/aylinRsl/FSWD-Team3/commit/d53a13efec1688bc8d060cf19809b4c986bda11d) |-|
 |Entfernung der nicht verwendeten Tabelle `post_helper` aus `create_tables.sql` und Aktualisierung von Data-Model auf den aktuellen Implementierungsstand|[1baa628](https://github.com/aylinRsl/FSWD-Team3/commit/1baa6285c4b571d1c814e546a7c7be5f156e95e4) |-|
---- 
+
+
 ## Portfolio Ownership
 
 I owned Portfolio **B** in our **4-person** team.
@@ -136,7 +140,7 @@ I owned Portfolio **B** in our **4-person** team.
 |Technischen Umfang festgelegt: bei Plain SQL bleiben, kein Umstieg auf SQLAlchemy, um keine zusätzliche Technologie einzuführen | [f594f71](https://github.com/aylinRsl/FSWD-Team3/commit/f594f711962223773148ae0c731b448092c37ce8), [DD 02](../design-decisions/MiriamK/dd-02.md) |
 |Doch für eine öffentliche Startseite entschieden  | [1d91032](https://github.com/aylinRsl/FSWD-Team3/commit/1d9103226c214db7ce0ec69e35bc1b3a0cdc0fd0), [DD 03](../design-decisions/MiriamK/dd-03.md)|
 |Entscheidung für eine separate Startseite durch positives Nutzerfeedback gestützt | [Nutzertest](../product-discovery/04-tests.md), [03: Einführung der Startseite vor dem Login](../design-decisions/MiriamK/dd-03.md) |
-|Potenzielle Erweiterung für die Zukunft durch einer "Passwort vergessen" Funktion anhand von Nutzerfeedback (Übersteigt unser App Scope)|[Nutzertest](../product-discovery/04-tests.md) |
+|Potenzielle Erweiterung für die Zukunft durch eine "Passwort vergessen" Funktion anhand von Nutzerfeedback (Übersteigt unser App Scope)|[Nutzertest](../product-discovery/04-tests.md) |
 |**Data Integration**| |
 | Projekt-Setup (venv, Flask) eingerichtet | [225830f](https://github.com/aylinRsl/FSWD-Team3/commit/225830fd8dd825cb8f98072aa3a1d55fb0716eac) |
 | `database.py` erstellt, `create_tables.sql` vervollständigt | [c08019a](https://github.com/aylinRsl/FSWD-Team3/commit/c08019a6ba3e497b8f89213034afa9f98bcdd7b5) |
@@ -169,4 +173,5 @@ I owned Portfolio **B** in our **4-person** team.
 | 05 | Claude | Logo erstellen | Images |"Generiere mir dieses Logo (UI-Design), verwende dafür grüne Farben"|
 | 06 | Claude |BildHomepage | Images |"Generiere mir eine Anfragenansicht für meine Homepage"|
 | 07 | ChatGPT |Wohnheimfiltern | app.py |"Wie kann ich in Flask die Beiträge aus meiner Datenbank so filtern, dass nur Beiträge aus dem Wohnheim des angemeldeten Nutzers angezeigt werden?"|
+| 08 | ChatGPT |Rechtschreibung| miriam-kouweider.md, dd-01 bis dd.03 (MiriamK), 04-test |"Überprüfe auf Grammatik und Rechtschreibfehler"|
 

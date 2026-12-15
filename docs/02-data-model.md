@@ -78,11 +78,11 @@ erDiagram
     }
 ```
 
-### Änderungen während der Implementierung 
+### Entity-Relationship nach der Implementierung 
 
 **"User"** wurde um das Attribut `status` erweitert.
 
-**"PostHelper"** wurde aus dem Datenbankmodell entfernt, da auf die ursprüngliche geplante Helferfunktion verzichtet wurde. Siehe [02 Speicherung der post_helper in der DB](design-decisions/AylinRC/dd-02.md)
+**"PostHelper"** wurde aus dem Datenbankmodell entfernt, da auf die ursprünglich geplante Helferfunktion verzichtet wurde. Siehe [02 Speicherung der post_helper in der DB](design-decisions/AylinRC/dd-02.md)
 
 **"Chat"** wurde als neue Entität eingeführt. Ursprünglich war vorgesehen, Unterhaltungen einzelnen Beiträgen zuzuordnen. Während der Implementierung wurde entschieden, einen gemeinsamen Chatverlauf zwischen zwei Nutzer\*innen unabhängig von ihren Beiträgen zu ermöglichen. Dadurch bleiben Unterhaltungen auch nach dem Löschen eines Beitrags erhalten. Siehe [01 Privatchat](design-decisions/AylinRC/dd-01.md)
 
@@ -159,7 +159,7 @@ erDiagram
     }
 ```
 
-### Entities and Relationships vor der Implementierung 
+### Entity-Relationship vor der Implementierung
 
 **Dormitory** grenzt die Plattform ab. Nutzer*innen sehen nur Beiträge aus ihrem eigenen Wohnheim. Der `verification_code` dient der Identitätsprüfung, wer bei der Registrierung den richtigen Code seines Wohnheims eingibt, wird als verifiziert markiert (`is_verified`).
 
@@ -177,6 +177,11 @@ erDiagram
 
 - [01 Privatchat](design-decisions/AylinRC/dd-01.md)
 - [02 Speicherung der post_helper in der DB](design-decisions/AylinRC/dd-02.md)
+- [03 Wohnheimcodes](design-decisions/AylinRC/dd-03.md)
+- [04 E-Mail Verifizierung beim Registrieren](design-decisions/AylinRC/dd-04.md)
+- [02 Bei Plain SQL bleiben oder auf SQLAlchemy wechseln](design-decisions/MiriamK/dd-02.md)
+- [01 Username und E-Mail für gelöschte Konten bleibt eindeutig](design-decisions/NastasyaB/dd-01.md)
+
 
 
 
