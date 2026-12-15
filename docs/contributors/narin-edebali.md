@@ -41,6 +41,7 @@ Ich habe das Feature „Beiträge“ vertikal von der Datenbank bis ins Frontend
 - **Backend:** Flask Blueprint `posts.py` mit den Routen `/beitraege/neu`, `/beitraege/meine`, `/beitraege/<id>/bearbeiten`, `/beitraege/<id>/status`, `/beitraege/<id>/loeschen`, Prüfung „nur eigene Beiträge“ (404 / 403)
 - **Frontend:** Templates `posts/form.html` (Erstellen + Bearbeiten), `posts/my_posts.html`, `posts/delete.html` (Bestätigungsseite ohne JavaScript), Link „Meine Beiträge“ in `layout.html`, Links „+ Neue Anfrage“ / „+ Neues Angebot“ in `profile.html`
 
+Mein Feature nutzt Teile aus dem Team: die Datenbankverbindung `get_db()` aus `database.py` (Miriam), `login_required` und den eingeloggten Benutzer `g.user` aus `auth.py` (Aylin), das Grundgerüst `layout.html` (Aylin, Nastasya, Miriam) und die Kategorien aus `insert_base_data.sql` (Aylin).
 
 ### Walkthrough
 
@@ -74,9 +75,7 @@ Ich habe das Feature „Beiträge“ vertikal von der Datenbank bis ins Frontend
 | Template `my_posts.html` | [3c265ab](https://github.com/aylinRsl/FSWD-Team3/commit/3c265ab), [c833e65](https://github.com/aylinRsl/FSWD-Team3/commit/c833e65), [ff8096d](https://github.com/aylinRsl/FSWD-Team3/commit/ff8096d), [3bd38a2](https://github.com/aylinRsl/FSWD-Team3/commit/3bd38a2), [027a236](https://github.com/aylinRsl/FSWD-Team3/commit/027a236), [a98ad23](https://github.com/aylinRsl/FSWD-Team3/commit/a98ad23), [cdb6c25](https://github.com/aylinRsl/FSWD-Team3/commit/cdb6c25), [9f88828](https://github.com/aylinRsl/FSWD-Team3/commit/9f88828), [5f568d9](https://github.com/aylinRsl/FSWD-Team3/commit/5f568d9) | [FSWD Notebook Full-stack 4.1 Base Template](https://hwrberlin.github.io/fswd/fswd-intro.html#41-the-base-template), [FSWD Notebook User Interfaces 3.2 Bootstrap](https://hwrberlin.github.io/fswd/user-interfaces.html#32-apply-bootstrap-to-web-app-via-bootstrap-flask) |
 | Template `delete.html` (Bestätigung ohne JavaScript) | [4ea901b](https://github.com/aylinRsl/FSWD-Team3/commit/4ea901b), [46167fd](https://github.com/aylinRsl/FSWD-Team3/commit/46167fd), [5f568d9](https://github.com/aylinRsl/FSWD-Team3/commit/5f568d9) | [FSWD Notebook User Interfaces 3.2 Bootstrap](https://hwrberlin.github.io/fswd/user-interfaces.html#32-apply-bootstrap-to-web-app-via-bootstrap-flask), [FSWD Notebook Flask 6.2 Submit-Button im POST-Formular](https://hwrberlin.github.io/fswd/flask.html#62-html-form-http-post-request), [DD 02 Bestätigungsseite](../design-decisions/NarinE/dd-02.md) |
 
-### Other Activities
-| Activities | Proof, e.g., git commits | Sources used |
-| :-- | :-- | :-- |
+
 ### Other Activities
 
 | Activities | Proof, e.g., git commits | Sources used |
