@@ -52,8 +52,6 @@ Hilfsbereite Personen sehen auf der Plattform, wo Hilfe gebraucht wird, und sie 
 
 ## Happy Paths
 
-> (TODO Screenshots ergänzen!) ?
-
 ### Demand-Side Happy Path
 
 1. Bewohner\*In registriert sich und loggt sich ein

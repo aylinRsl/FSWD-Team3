@@ -17,7 +17,7 @@ Mehr dazu in der [Dokumentation](docs/README.md) sowie in der  [Value Propositio
 
 ## Features
 
-* Registrierung nur mit Uni-E-Mail und Wohnheim-Code (Identitätsprüfung)
+* Registrierung nur mit Uni-E-Mail und Wohnheim-Code (Identitätsprüfung), Verifizierung der Email via Link
 * Login, Logout, „Anmeldung speichern“ (14 Tage)
 * Beiträge („Ich suche“ / „Ich biete an“) erstellen, bearbeiten, löschen
 * Status offen / erledigt
