@@ -74,6 +74,19 @@ Ich habe das Feature „Beiträge“ vertikal von der Datenbank bis ins Frontend
 | Template `my_posts.html` | [3c265ab](https://github.com/aylinRsl/FSWD-Team3/commit/3c265ab), [c833e65](https://github.com/aylinRsl/FSWD-Team3/commit/c833e65), [ff8096d](https://github.com/aylinRsl/FSWD-Team3/commit/ff8096d), [3bd38a2](https://github.com/aylinRsl/FSWD-Team3/commit/3bd38a2), [027a236](https://github.com/aylinRsl/FSWD-Team3/commit/027a236), [a98ad23](https://github.com/aylinRsl/FSWD-Team3/commit/a98ad23), [cdb6c25](https://github.com/aylinRsl/FSWD-Team3/commit/cdb6c25), [9f88828](https://github.com/aylinRsl/FSWD-Team3/commit/9f88828), [5f568d9](https://github.com/aylinRsl/FSWD-Team3/commit/5f568d9) | [FSWD Notebook Full-stack 4.1 Base Template](https://hwrberlin.github.io/fswd/fswd-intro.html#41-the-base-template), [FSWD Notebook User Interfaces 3.2 Bootstrap](https://hwrberlin.github.io/fswd/user-interfaces.html#32-apply-bootstrap-to-web-app-via-bootstrap-flask) |
 | Template `delete.html` (Bestätigung ohne JavaScript) | [4ea901b](https://github.com/aylinRsl/FSWD-Team3/commit/4ea901b), [46167fd](https://github.com/aylinRsl/FSWD-Team3/commit/46167fd), [5f568d9](https://github.com/aylinRsl/FSWD-Team3/commit/5f568d9) | [FSWD Notebook User Interfaces 3.2 Bootstrap](https://hwrberlin.github.io/fswd/user-interfaces.html#32-apply-bootstrap-to-web-app-via-bootstrap-flask), [FSWD Notebook Flask 6.2 Submit-Button im POST-Formular](https://hwrberlin.github.io/fswd/flask.html#62-html-form-http-post-request), [DD 02 Bestätigungsseite](../design-decisions/NarinE/dd-02.md) |
 
+### Other Activities
+| Activities | Proof, e.g., git commits | Sources used |
+| :-- | :-- | :-- |
+### Other Activities
+
+| Activities | Proof, e.g., git commits | Sources used |
+| :-- | :-- | :-- |
+| Testdaten: Beiträge und Testkonten in Haus Unger und Wassertorplatz angelegt (mit Testkonten von Miriam) | [33332f4](https://github.com/aylinRsl/FSWD-Team3/commit/33332f4), [f4a218c](https://github.com/aylinRsl/FSWD-Team3/commit/f4a218c) |
+| Nastasya auf JavaScript beim „Konto löschen“ hingewiesen (`confirm()` in `profile.html`), danach ohne JavaScript umgebaut | *09.12.:* Hinweis in der Gruppe |
+| Testkonten und Testbeiträge selbst durchgeklickt und Walkthrough mit der App abgeglichen | *15.12.* | – |
+
+---
+
 
 ## Portfolio Ownership
 
