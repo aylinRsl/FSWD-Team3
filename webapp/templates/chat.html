@@ -67,15 +67,12 @@
                 <form class="message-input"
                     method="POST"
                     action="{{ url_for('send_chat_message', chat_id=active_chat_id) }}">
-
-                    <input
-                        type="text"
-                        name="body"
+                    {{ form.hidden_tag() }}
+                    {{ form.body(
+                        class="form-control",
                         placeholder="Nachricht schreiben..."
-                        required
-                    >
-
-                    <button type="submit">Senden</button>
+                    ) }}
+                    {{ form.submit() }}
                 </form>
             {% endif %}
         </div>

@@ -111,3 +111,13 @@ class ContactForm(FlaskForm):
     subject = StringField('Betreff', validators=[DataRequired()])
     message = TextAreaField('Dein Anliegen', validators=[DataRequired()])
     submit = SubmitField('Absenden')
+
+class ChatMessageForm(FlaskForm):
+    body = TextAreaField(
+        'Nachricht',
+        validators=[
+            DataRequired(),
+            Length(max=2000)
+        ]
+    )
+    submit = SubmitField('Senden')
