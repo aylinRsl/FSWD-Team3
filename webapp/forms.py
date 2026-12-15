@@ -101,8 +101,13 @@ class PostForm(FlaskForm):
 
     # Eigener Validator: WTForms ruft validate_<feldname> automatisch auf
     def validate_reward_note(self, field):
-        if self.reward_type.data == 'money' and not field.data:
-            raise ValidationError('Bitte gib bei Geld kurz an, wie viel du anbietest.')
+        if self.reward_type.data == 'money' and not field.data.strip():
+            raise ValidationError('Bitte gib bei Geld kurz an, wie viel du anbietest.'
+            )
+       
+        if self.reward_type.data == 'thanks' and not field.data.strip():
+            raise ValidationError('Bitte gib an, was du als Dankeschön anbietest.')
+        
 
 class ConfirmForm(FlaskForm):
     """Leeres Formular nur für das CSRF-Token (Löschen, Status ändern)."""
