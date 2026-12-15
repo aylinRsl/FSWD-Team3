@@ -30,7 +30,7 @@
 
                         {% if g.user['status'] == 'admin' %}
                         <form method="POST" action="{{ url_for('update_dormitory') }}">
-                        {% endif %}
+                        {{ form.hidden_tag() }}
 
                             <select
                                 name="dormitory_id"
@@ -46,7 +46,6 @@
                                 {% endfor %}
                             </select>
 
-                        {% if g.user['status'] == 'admin' %}
                             <button type="submit" class="btn btn-save-dormitory">
                                 Speichern
                             </button>
@@ -105,6 +104,7 @@
      <div class="profile-delete-section">
         <hr>
             <form action="{{ url_for('delete_account') }}" method="POST">
+            {{ form.hidden_tag() }}
                 <div class="form-check mb-3">
                     <input
                         class="form-check-input"

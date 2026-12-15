@@ -293,7 +293,9 @@ def profile():
             (g.user['dormitory_id'],)
         ).fetchall()
 
-    return render_template('profile.html', user=g.user, requests=requests, offers=offers, chats=chats, dormitories=dormitories)
+    form = ConfirmForm()
+
+    return render_template('profile.html', user=g.user, requests=requests, offers=offers, chats=chats, dormitories=dormitories, form=form)
 
 @app.route('/profile/update-dormitory', methods=['POST'])
 @login_required
@@ -301,6 +303,10 @@ def update_dormitory():
     if g.user['status'] != 'admin':
         flash('Du hast keine Berechtigung, das Wohnheim zu ändern.', 'danger')
         return redirect(url_for('profile'))
+
+    form = ConfirmForm()
+    if not form.validate_on_submit():
+        abort(400)
 
     dormitory_id = request.form.get('dormitory_id', type=int)
     database.get_db().execute(
@@ -315,6 +321,10 @@ def update_dormitory():
 @app.route('/delete-account', methods=['POST'])
 @login_required
 def delete_account():
+    form = ConfirmForm()
+    if not form.validate_on_submit():
+        abort(400)
+
     if request.form.get('confirm_delete') != 'yes':
         flash('Bitte bestätige zuerst die Kontoanonymisierung.', 'warning')
         return redirect(url_for('profile'))
