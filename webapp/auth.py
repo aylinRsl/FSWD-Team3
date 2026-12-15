@@ -6,10 +6,13 @@ import database
 
 # vor Requests sollen eingeloggte User aus Session geladen werden
 def load_logged_in_user():
+    # user_id wird in login() in session gespeichert, wenn User sich einloggt
     user_id = session.get('user_id')
     if user_id is None:
+        #nicht eingeloggt
         g.user = None
     else:
+        # g gilt nur für diesen einen Request, JOIN liefert Wohnheimnamen für das Profil
         g.user = database.get_db().execute(
             """SELECT 
                 user.id,
@@ -26,7 +29,7 @@ def load_logged_in_user():
             [user_id]
         ).fetchone()
 
-# neuer decorator, sodass nur eingeloggte User die Route verwenden können
+# neuer decorator, sodass nur eingeloggte User die Route verwenden können, Decorator aus Flask Dokumentation
 def login_required(view):
     @functools.wraps(view)
     def wrapped_view(**kwargs):

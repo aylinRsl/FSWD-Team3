@@ -16,7 +16,8 @@ from openapi_core.contrib.flask.decorators import FlaskOpenAPIViewDecorator
 
 load_dotenv()
 
-app = Flask(__name__)
+#instance_relative_config=True: config.py liegt im Ordner instance, nicht im Repo
+app = Flask(__name__, instance_relative_config=True)
 
 assert app.static_folder is not None
 
@@ -46,6 +47,7 @@ app.config.from_pyfile('config.py', silent=True)
 
 app.config.from_mapping(
     DATABASE=os.path.join(app.instance_path, 'studynet.sqlite'),
+    #Gültigkeit des Session-Cookies: 14 Tage, sonst bis Browser geschlossen wird
     PERMANENT_SESSION_LIFETIME=timedelta(days=14)
 )
 app.cli.add_command(database.init_db)
@@ -93,6 +95,7 @@ def register():
                 db_con.execute(
                     'INSERT INTO user (username, email, password_hash, is_verified, dormitory_id) '
                     'VALUES (?, ?, ?, 0, ?);',
+                    #Passwort nicht im Klartext, Werkzeug erzeugt einen scrypt Hash mit Salt
                     [form.username.data, email,
                      generate_password_hash(form.password.data), form.dormitory.data]
                 )

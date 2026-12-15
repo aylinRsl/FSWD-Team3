@@ -35,6 +35,7 @@ class RegistrationForm(FlaskForm):
                         filters=[lambda x: x.strip() if x is not None else x],
                         validators=[InputRequired(), Email(), uni_email])
     
+    #choices werden aus der DB geladen, coerce=int: SelectField liefert Strings, aber wir brauchen int für die DB
     dormitory = SelectField('Wohnheim', coerce=int,
                         validators=[InputRequired()])
     
@@ -44,11 +45,12 @@ class RegistrationForm(FlaskForm):
     password = PasswordField('Password',
                         validators=[InputRequired(), Length(min=8)])
     
+    #EqualTo: password muss gleich confirm_password sein, sonst ValidationError
     confirm_password = PasswordField('Confirm Password',
                         validators=[InputRequired(), EqualTo('password')])
     submit = SubmitField('Registrieren')
     
-    #"deleted_<id>" ist für anonymisierte Konten reserviert (database.anonymize_user),
+    #"deleted_<id>" ist für anonymisierte Konten reserviert (database.delete_user),
     # daher wird es hier als Username nicht erlaubt
     def validate_username(self, field):
         if field.data.startswith('deleted_'):
