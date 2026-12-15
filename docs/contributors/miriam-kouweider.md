@@ -104,7 +104,7 @@ Ich habe das Feature "Anfragenübersicht und Filterung" vertikal von der DB bis 
 |"Jetzt chatten" bei eigenen Beiträgen ausblenden, aufgrund von Nutzerfeedback|[be51661](https://github.com/aylinRsl/FSWD-Team3/commit/be51661e1a207b31ae75ce35eb09d38d8a2e7812), [Nutzertest](../product-discovery/04-tests.md)| -|
 |Kategorien dynamisch aus der Datenbank laden|[39f9f75](https://github.com/aylinRsl/FSWD-Team3/commit/39f9f7521beef593c3e65f4154059d8878712581)| -|
 |Bei ungültigen Kategorien Warnung und Weiterleitung zur ungefilterten Anfragenübersicht |[e52441c](https://github.com/aylinRsl/FSWD-Team3/commit/e52441cb5d58beb8de21061f519d8ed06cf6c91f)| -| 
-|Pagination in Anfragenübersicht implementiert |[8a82d1d](https://github.com/aylinRsl/FSWD-Team3/commit/8a82d1d58eb83498ff57ccbae6d44c0e84abf2d8)| [How to use flask-paginate.](https://gist.github.com/mozillazg/69fb40067ae6d80386e10e105e6803c9)| 
+|Pagination in Anfragenübersicht implementiert und Seitenkapazität fest auf zehn Beiträge begrenzt|[8a82d1d](https://github.com/aylinRsl/FSWD-Team3/commit/8a82d1d58eb83498ff57ccbae6d44c0e84abf2d8), [539ac1d](https://github.com/aylinRsl/FSWD-Team3/commit/539ac1d9e3960bfcefd56068a49a9f099d926bc4)| [How to use flask-paginate.](https://gist.github.com/mozillazg/69fb40067ae6d80386e10e105e6803c9)| 
 |Fehlerbehebung bei Gegenleistung, dankeschön soll nicht leer bleiben dürfen|[256f873](https://github.com/aylinRsl/FSWD-Team3/commit/256f873503c179b552dfc2fbb469a2c39173f20d)| - | 
 
 **Anmerkung:** Das [FSWD-Notebook](https://hwrberlin.github.io/fswd/) diente als Grundlage für alle Schritte. Zusätzlich verwendete Quellen sind in der jeweiligen Tabellenzeile aufgeführt.
