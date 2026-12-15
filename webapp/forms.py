@@ -87,14 +87,14 @@ class PostForm(FlaskForm):
     category_id = SelectField('Kategorie', coerce=int,
                               validators=[DataRequired()])
 
-    reward_type = SelectField('Gegenleistung',
+    reward_type = SelectField('Gegenleistung (optional)',
                               choices=[('none', 'Keine'),
                                        ('thanks', 'Ein Dankeschön (z. B. Essen)'),
                                        ('money', 'Kleiner Geldbetrag')],
                               default='none')
 
     # bewusst kein Optional(): sonst würde validate_reward_note nicht laufen
-    reward_note = StringField('Details zur Gegenleistung (optional)',
+    reward_note = StringField('Details zur Gegenleistung (bei Geld oder Dankeschön Pflicht)',
                               validators=[Length(max=200)])
 
     submit = SubmitField('Anfrage veröffentlichen')
