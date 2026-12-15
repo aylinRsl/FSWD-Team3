@@ -240,8 +240,8 @@ def send_chat_message(chat_id):
     form = ChatMessageForm()
     if form.validate_on_submit():
         body = form.body.data.strip()
-
-    chat.send_message(chat_id, g.user['id'], body)
+        if body:
+            chat.send_message(chat_id, g.user['id'], body)
 
     return redirect(url_for('chat_detail', chat_id=chat_id))
 

@@ -93,14 +93,18 @@ def create():
 # UPDATE: eigenen Beitrag bearbeiten
 @bp.route('/<int:post_id>/bearbeiten', methods=['GET', 'POST'])
 @login_required
+
 def edit(post_id):
     post = get_own_post(post_id)
-    form = PostForm(data=dict(post))      # GET: mit alten Werten vorausfüllen
+    form = PostForm(data=post)
     form.category_id.choices = get_category_choices()
-    return render_template('posts/form.html', form=form, post=post, heading='Beitrag bearbeiten',
-                           button_text='Änderungen speichern')
 
-    if form.validate_on_submit():
+    if request.method == 'GET':
+        return render_template('posts/form.html', form=form, post=post,
+                               heading='Beitrag bearbeiten',
+                               button_text='Änderungen speichern')
+
+    if form.validate():
         db = get_db()
         db.execute(
             'UPDATE post SET title = ?, description = ?, type = ?, reward_type = ?, '
@@ -113,8 +117,9 @@ def edit(post_id):
         db.commit()
         flash('Dein Beitrag wurde aktualisiert.', 'success')
         return redirect(url_for('posts.my_posts'))
-
-    return render_template('posts/form.html', form=form, post=post, heading='Beitrag bearbeiten')
+    else:
+        flash('Beitrag wurde nicht geändert: ungültige Eingabe.', 'warning')
+        return redirect(url_for('posts.edit', post_id=post_id))
 
 # UPDATE: Status offen <-> erledigt
 @bp.route('/<int:post_id>/status', methods=['POST'])
