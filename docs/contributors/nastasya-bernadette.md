@@ -124,4 +124,5 @@ I owned Portfolio **A** in our **4-person** team.
 | 04 | ChatGPT | API-Dokumentation | `openapi.yaml` | Unterstützung bei der Erstellung und Strukturierung der OpenAPI-Spezifikation. |
 | 05 | ChatGPT | Admin-Funktion zum Dormitorieswechseln | `app.py`, `profile.html` | "ich erstelle eine dropdown funktion zum dormitorieswechseln, wie beschränke ich diese damit es nur für admin gilt?" |
 | 06 | ChatGPT | Grammatik- und Formulierungshilfe | Dokumentation | Unterstützung bei der Korrektur grammatikalischer Fehler und der Verbesserung von Satzformulierungen. |
+| 07 | ChatGPT | CSRF-Schutz | `app.py`, `profile.html`, `anfragen.html` | "was ich mich immer so verwirre ist mit dem csrf schutz. hast du gesehen wo diese woanders implementiert werden und mir erklären?" |
 
