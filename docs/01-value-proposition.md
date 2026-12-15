@@ -67,7 +67,9 @@ Hilfsbereite Personen sehen auf der Plattform, wo Hilfe gebraucht wird, und sie 
 4. Nach Absprache hilft die Person vor Ort und erhält ggf. eine Gegenleistung (oder auch nicht)
 5. Optional: Die Person kann selber eigene Angebote einstellen
 
+### Ablaufdiagramm
 
+![Ablaufdiagramm StudyNet](assets/StudyNet-Ablaufdiagramm.png)
 ---
 
 ## Initial Target Scope (as per Assignment)
