@@ -13,6 +13,7 @@ from itsdangerous import URLSafeTimedSerializer, BadSignature
 from pathlib import Path
 from openapi_core import OpenAPI
 from openapi_core.contrib.flask.decorators import FlaskOpenAPIViewDecorator
+from flask_paginate import Pagination, get_page_args
 
 load_dotenv()
 
@@ -172,6 +173,9 @@ def logout():
 def anfrage():
     db_con = database.get_db()
 
+    page, per_page, offset = get_page_args( page_parameter= 'page', 
+                                            per_page_parameter='per_page')
+    
     kategorie = request.args.get('kategorie')
     categories = db_con.execute('SELECT name FROM category ORDER By name').fetchall()
 
@@ -206,9 +210,15 @@ def anfrage():
     sql_query += ' ORDER BY post.created_at DESC'
 
     posts = db_con.execute(sql_query, parameter).fetchall()
+
+    total = len(posts)
+    posts = posts[offset:offset + per_page]
+
+    pagination = Pagination( page=page, per_page=per_page, total=total, css_framework='bootstrap5')
+
     chat_form = ConfirmForm()
 
-    return render_template('anfragen.html', posts=posts, kategorie= kategorie, categories= categories, chat_form=chat_form)
+    return render_template('anfragen.html', posts=posts, kategorie= kategorie, categories= categories, chat_form=chat_form, pagination = pagination)
 
 @app.route('/chat')
 @login_required
